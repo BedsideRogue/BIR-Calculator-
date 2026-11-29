@@ -89,7 +89,7 @@
             transform: rotate(180deg);
         }
 
-        /* Keyframe Glow & Pulse Animation for $30+ Membership Threshold, Free Plus Promo & Highlighted Pitch */
+        /* Keyframe Glow & Pulse Animation for $30+ Membership Threshold & Highlighted Pitch */
         @keyframes glowThrob {
             0%, 100% {
                 box-shadow: 0 0 12px rgba(0, 70, 190, 0.45), 0 0 24px rgba(255, 242, 0, 0.35);
@@ -155,7 +155,7 @@
                 <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90 transition-opacity">
                     <span class="bg-bb-yellow text-black text-[9px] md:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center justify-center text-center">BIR Calculator</span>
                     <span class="block text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-tight">Black Friday Deals Are Here!</span>
-                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: November 29, 2026 @ 12:00 AM Local Time</span>
+                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 1, 2026 @ 12:00 AM Local Time</span>
                 </button>
                 <button type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs md:text-sm font-bold py-1.5 px-3 md:px-4 lg:px-5 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95 shrink-0">
                     Reset App
@@ -185,28 +185,12 @@
                         <input id="global-membership" type="checkbox" class="shrink-0" onchange="calculate()">
                     </label>
 
-                    <!-- BLACK FRIDAY PROMO: FREE PLUS WITH APPLE/BEATS + APPLECARE+ (EXTENDED THRU NOV 28, STROBING AT ALL TIMES) -->
-                    <div id="free-plus-apple-container" class="p-3 rounded-xl border-2 border-bb-blue rewards-glow-active transition-all duration-300">
-                        <label class="flex items-center justify-between cursor-pointer gap-3">
-                            <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5 mb-1 flex-wrap">
-                                    <span class="bg-slate-950 text-bb-yellow text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">🖤 BLACK FRIDAY PROMO (THRU NOV 28)</span>
-                                    <span class="bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">FREE PLUS ($29.99 VALUE)</span>
-                                </div>
-                                <span class="text-xs lg:text-sm font-extrabold text-slate-950 block leading-snug">Apple/Beats Hardware + Paid Upfront AppleCare+?</span>
-                                <p class="text-[10px] lg:text-xs text-blue-950 font-medium leading-snug mt-0.5">FREE 1st yr My Best Buy Plus™ (New Plus members only) • Incl. AirPods ($29 AC+) & Open Box • Excl. Refurb, Monthly & Loss/Theft • Add Plus manually at POS</p>
-                            </div>
-                            <input id="toggle-free-plus-apple" type="checkbox" class="shrink-0" onchange="handleFreePlusAppleChange()">
-                        </label>
-                    </div>
-
-                    <!-- 50% OFF PLUS MEMBERSHIP PROMO QUALIFIER TOGGLE (SUPERSEDED BY FREE PLUS APPLE PROMO) -->
+                    <!-- 50% OFF PLUS MEMBERSHIP PROMO QUALIFIER TOGGLE -->
                     <div id="plus-promo-container" class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80 transition-all duration-300">
                         <label class="flex items-center justify-between cursor-pointer gap-3">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
                                     <span class="bg-amber-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">50% OFF PLUS PROMO</span>
-                                    <span id="plus-promo-superseded-badge" class="hidden bg-slate-200 text-slate-700 text-[9px] font-black px-1.5 py-0.5 rounded uppercase">Superseded by Free Plus</span>
                                     <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">Product $499.99+ & Any Protection Plan Added?</span>
                                 </div>
                                 <p class="text-[10px] lg:text-xs text-amber-900 font-medium leading-snug">Saves 50% ($15.00 off $29.99) on 1st yr My Best Buy Plus™ • Ends 1/30/27</p>
@@ -886,7 +870,7 @@
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-[9px] font-bold text-slate-400 uppercase block">Auto-Cutoff</span>
-                        <span class="text-[11px] font-black text-blue-300">Nov 29, 2026</span>
+                        <span class="text-[11px] font-black text-blue-300">Dec 1, 2026</span>
                     </div>
                 </div>
 
@@ -932,16 +916,9 @@
                 <div class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider">Instant Savings & Certificates</span>
-                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">4 Active</span>
+                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">3 Active</span>
                     </div>
                     <div class="space-y-2 text-[11px] leading-snug">
-                        <div class="bg-white p-2.5 rounded-xl border-2 border-bb-blue shadow-sm">
-                            <div class="flex justify-between items-start gap-2">
-                                <span class="font-extrabold text-slate-950">🖤 Free 1st Yr My Best Buy Plus™ (Apple)</span>
-                                <span class="bg-slate-950 text-bb-yellow text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Nov 27 – Nov 28</span>
-                            </div>
-                            <p class="text-slate-700 mt-0.5"><strong>$29.99 Instant Savings (Free)</strong> w/ any Apple or Beats hardware + paid upfront AppleCare+ (incl. $29 AirPods & Open Box). <strong>New Plus members only</strong>; excl. refurb, monthly & Loss/Theft. Add Plus manually at POS. <em>Supersedes 50% Off Plus.</em></p>
-                        </div>
                         <div class="bg-white p-2.5 rounded-xl border border-indigo-100">
                             <div class="flex justify-between items-start gap-2">
                                 <span class="font-bold text-slate-900">💻 Microsoft 365 (12-Mo) Bundle</span>
@@ -1007,10 +984,10 @@
         const FORCE_KILL = false; 
         let selectedFinancingTitle = null;
         
-        // Kill Switch Check - Deactivation Date: November 29, 2026 @ 12:00 AM Local Time
+        // Kill Switch Check - Deactivation Date: December 1, 2026 @ 12:00 AM Local Time
         function checkKillSwitch() {
             const now = new Date();
-            const expirationDate = new Date(2026, 10, 29, 0, 0, 0); // Month 10 = November
+            const expirationDate = new Date(2026, 11, 1, 0, 0, 0); // Month 11 = December
             if (FORCE_KILL || now >= expirationDate) {
                 document.getElementById('kill-switch-screen').classList.remove('hidden');
                 document.getElementById('app-content').classList.add('hidden');
@@ -1032,15 +1009,6 @@
 
         function closePromoCheckInModal() {
             document.getElementById('promo-checkin-modal').classList.add('hidden');
-        }
-
-        // One-way sync: Checking Black Friday Free Plus Apple promo automatically checks Membership
-        function handleFreePlusAppleChange() {
-            const isFreePlusChecked = document.getElementById('toggle-free-plus-apple').checked;
-            if (isFreePlusChecked) {
-                document.getElementById('global-membership').checked = true;
-            }
-            calculate();
         }
 
         // Microsoft 365 3-Option Selector
@@ -1254,24 +1222,8 @@
 
         function calculate() {
             const hasMembership = document.getElementById('global-membership').checked;
-            const isFreePlusAppleChecked = document.getElementById('toggle-free-plus-apple').checked;
-            const plusPromoCheckbox = document.getElementById('toggle-plus-promo');
+            const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
             const plusPromoBoxEl = document.getElementById('plus-promo-container');
-            const plusSupersededBadge = document.getElementById('plus-promo-superseded-badge');
-
-            // Free Plus (Apple Black Friday Promo) supersedes 50% Off Plus Promo
-            if (isFreePlusAppleChecked) {
-                plusPromoCheckbox.checked = false;
-                plusPromoCheckbox.disabled = true;
-                plusPromoBoxEl.classList.add('opacity-50');
-                plusSupersededBadge.classList.remove('hidden');
-            } else {
-                plusPromoCheckbox.disabled = false;
-                plusPromoBoxEl.classList.remove('opacity-50');
-                plusSupersededBadge.classList.add('hidden');
-            }
-
-            const isPlusPromoChecked = plusPromoCheckbox.checked;
             const cardStatus = document.getElementById('global-card').value;
             const isFinancing = document.getElementById('global-financing').checked;
             
@@ -1422,8 +1374,8 @@
                 outputRewardsEl.classList.remove('rewards-text-pulse');
             }
 
-            // Strobing Glow for 50% Off Plus Promo Box on Subtotal >= $499.99 (only when NOT superseded by Free Plus)
-            if (!isFreePlusAppleChecked && totalSubtotal >= 499.99) {
+            // Strobing Glow for 50% Off Plus Promo Box on Subtotal >= $499.99
+            if (totalSubtotal >= 499.99) {
                 plusPromoBoxEl.classList.add('rewards-glow-active');
             } else {
                 plusPromoBoxEl.classList.remove('rewards-glow-active');
@@ -1434,17 +1386,7 @@
             const upsellNudgeText = document.getElementById('footer-upsell-text');
             const upsellGoalBadge = document.getElementById('footer-upsell-goal-badge');
 
-            if (isFreePlusAppleChecked) {
-                // Free Plus already supersedes 50% Off Plus, so only nudge for 18-Mo Financing ($499.00)
-                if (totalSubtotal >= 400.00 && totalSubtotal < 499.00) {
-                    const diffTo499 = (499.00 - totalSubtotal).toFixed(2);
-                    upsellNudgeText.innerHTML = `Add <span class="text-bb-yellow font-black">$${diffTo499}</span> more to unlock <span class="underline">18-Mo Financing</span>!`;
-                    upsellGoalBadge.innerText = "$499 Goal";
-                    upsellNudgeBanner.classList.remove('hidden');
-                } else {
-                    upsellNudgeBanner.classList.add('hidden');
-                }
-            } else if (totalSubtotal >= 400.00 && totalSubtotal < 499.99) {
+            if (totalSubtotal >= 400.00 && totalSubtotal < 499.99) {
                 const diffTo49999 = (499.99 - totalSubtotal).toFixed(2);
                 upsellGoalBadge.innerText = "$499.99 Goal";
                 if (totalSubtotal < 499.00) {
@@ -1457,18 +1399,14 @@
                 upsellNudgeBanner.classList.add('hidden');
             }
 
-            // UNCONFLATED INSTANT SAVINGS LOGIC (Free Plus supersedes 50% Off Plus; stacks with M365)
-            const isHalfOffPlusQualified = !isFreePlusAppleChecked && isPlusPromoChecked && totalSubtotal >= 499.99;
-            const plusSavings = isFreePlusAppleChecked ? 29.99 : (isHalfOffPlusQualified ? 15.00 : 0);
+            // UNCONFLATED INSTANT SAVINGS LOGIC (50% Off Plus stacks with M365)
+            const isHalfOffPlusQualified = isPlusPromoChecked && totalSubtotal >= 499.99;
+            const plusSavings = isHalfOffPlusQualified ? 15.00 : 0;
             const totalInstantSavings = plusSavings + m365Savings;
 
             // Update Profile Badge
             const plusDiscountBadge = document.getElementById('plus-discount-badge');
-            if (isFreePlusAppleChecked) {
-                plusDiscountBadge.innerText = "FREE PLUS ($29.99 SAVINGS)";
-                plusDiscountBadge.className = "bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider";
-                plusDiscountBadge.classList.remove('hidden');
-            } else if (isHalfOffPlusQualified) {
+            if (isHalfOffPlusQualified) {
                 plusDiscountBadge.innerText = "50% OFF PLUS ($15.00 SAVINGS)";
                 plusDiscountBadge.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider";
                 plusDiscountBadge.classList.remove('hidden');
@@ -1496,17 +1434,11 @@
                 presSavingsAmount.innerText = formattedInstant;
 
                 if (plusSavings > 0 && m365Savings > 0) {
-                    const plusPart = isFreePlusAppleChecked ? "Free $29.99 Plus™" : "50% Off $29.99 Plus™";
                     const m365Part = `$${m365Savings.toFixed(0)} Off M365 ${m365PlanLabel}`;
                     footerSavingsTitle.innerText = "Combined Instant Savings:";
-                    footerSavingsDetail.innerText = `(${plusPart} + ${m365Part})`;
+                    footerSavingsDetail.innerText = `(50% Off $29.99 Plus™ + ${m365Part})`;
                     presSavingsLabel.innerHTML = `<span>🏷️</span> Combined Instant Savings`;
-                    presSavingsSubdetail.innerText = `${plusPart} + ${m365Part}`;
-                } else if (isFreePlusAppleChecked) {
-                    footerSavingsTitle.innerText = "Free Plus™ Membership Savings:";
-                    footerSavingsDetail.innerText = "(100% Off $29.99 1st Yr Plus™ • Black Friday Apple Promo)";
-                    presSavingsLabel.innerHTML = `<span>🏷️</span> Free Plus™ Membership`;
-                    presSavingsSubdetail.innerText = "100% Off 1st Yr My Best Buy Plus™ (Apple + AppleCare+)";
+                    presSavingsSubdetail.innerText = `50% Off $29.99 Plus™ + ${m365Part}`;
                 } else if (isHalfOffPlusQualified) {
                     footerSavingsTitle.innerText = "My Best Buy Plus™ Membership Savings:";
                     footerSavingsDetail.innerText = "(50% Off $29.99)";
@@ -1731,10 +1663,7 @@
         function clearBasket() {
             selectedFinancingTitle = null;
             document.getElementById('global-membership').checked = false;
-            document.getElementById('toggle-free-plus-apple').checked = false;
-            const plusPromoCheckbox = document.getElementById('toggle-plus-promo');
-            plusPromoCheckbox.disabled = false;
-            plusPromoCheckbox.checked = false;
+            document.getElementById('toggle-plus-promo').checked = false;
 
             const finCheckbox = document.getElementById('global-financing');
             if (finCheckbox) {
