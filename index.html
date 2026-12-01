@@ -185,12 +185,27 @@
                         <input id="global-membership" type="checkbox" class="shrink-0" onchange="calculate()">
                     </label>
 
+                    <!-- NINTENDO SWITCH 2 BUNDLE FREE PLUS PROMO (DEC 1 - DEC 5) -->
+                    <div id="free-plus-switch2-container" class="p-3 rounded-xl border-2 border-red-500 rewards-glow-active transition-all duration-300">
+                        <label class="flex items-center justify-between cursor-pointer gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                                    <span class="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">🎮 SWITCH 2 PROMO (12/1 – 12/5)</span>
+                                    <span class="bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">FREE PLUS ($29.99 VALUE)</span>
+                                </div>
+                                <p class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">Nintendo Switch 2 + Mario Kart World Bundle ($499.99)?</p>
+                                <p class="text-[10px] lg:text-xs text-slate-700 font-medium leading-snug mt-0.5">Free 1st yr My Best Buy Plus™ ($29.99 value) • Auto-adds $499.99 to basket • SKU: 6689812 • Same receipt</p>
+                            </div>
+                            <input id="toggle-free-plus-switch2" type="checkbox" class="shrink-0" onchange="handleFreePlusSwitch2Change()">
+                        </label>
+                    </div>
+
                     <!-- 50% OFF PLUS MEMBERSHIP PROMO QUALIFIER TOGGLE -->
                     <div id="plus-promo-container" class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80 transition-all duration-300">
                         <label class="flex items-center justify-between cursor-pointer gap-3">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                    <span class="bg-amber-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">50% OFF PLUS PROMO</span>
+                                    <span id="plus-promo-badge" class="bg-amber-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">50% OFF PLUS PROMO</span>
                                     <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">Product $499.99+ & Any Protection Plan Added?</span>
                                 </div>
                                 <p class="text-[10px] lg:text-xs text-amber-900 font-medium leading-snug">Saves 50% ($15.00 off $29.99) on 1st yr My Best Buy Plus™ • Ends 1/30/27</p>
@@ -817,9 +832,16 @@
                 <div class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider">Instant Savings & Certificates</span>
-                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">2 Active</span>
+                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">3 Active</span>
                     </div>
                     <div class="space-y-2 text-[11px] leading-snug">
+                        <div class="bg-white p-2.5 rounded-xl border border-red-200">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-slate-900">🎮 Free 1st Yr My Best Buy Plus™ (Switch 2 Bundle)</span>
+                                <span class="bg-red-600 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Dec 1 – Dec 5</span>
+                            </div>
+                            <p class="text-slate-600 mt-0.5"><strong>$29.99 instant savings</strong> (1st yr free) with Nintendo Switch 2 + Mario Kart World Bundle ($499.99, SKU: 6689812) on same receipt.</p>
+                        </div>
                         <div class="bg-white p-2.5 rounded-xl border border-amber-100">
                             <div class="flex justify-between items-start gap-2">
                                 <span class="font-bold text-slate-900">🏷️ 50% Off 1st Yr My Best Buy Plus™</span>
@@ -904,6 +926,15 @@
 
         function closePromoCheckInModal() {
             document.getElementById('promo-checkin-modal').classList.add('hidden');
+        }
+
+        // One-way sync: Checking Switch 2 Free Plus auto-enables Plus/Total Membership
+        function handleFreePlusSwitch2Change() {
+            const isSwitch2Checked = document.getElementById('toggle-free-plus-switch2').checked;
+            if (isSwitch2Checked) {
+                document.getElementById('global-membership').checked = true;
+            }
+            calculate();
         }
 
         // Section 1 -> Section 3 Adaptive Snap Navigation
@@ -1100,8 +1131,30 @@
 
         function calculate() {
             const hasMembership = document.getElementById('global-membership').checked;
-            const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
+            const isFreePlusSwitch2Checked = document.getElementById('toggle-free-plus-switch2').checked;
+            const plusPromoCheckbox = document.getElementById('toggle-plus-promo');
+            const plusPromoBadge = document.getElementById('plus-promo-badge');
             const plusPromoBoxEl = document.getElementById('plus-promo-container');
+
+            // Supersede 50% Off Plus Promo when Switch 2 Free Plus Promo is active
+            if (isFreePlusSwitch2Checked) {
+                plusPromoCheckbox.checked = false;
+                plusPromoCheckbox.disabled = true;
+                plusPromoBoxEl.classList.add('opacity-50');
+                if (plusPromoBadge) {
+                    plusPromoBadge.innerText = "SUPERSEDED BY FREE PLUS";
+                    plusPromoBadge.className = "bg-slate-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                }
+            } else {
+                plusPromoCheckbox.disabled = false;
+                plusPromoBoxEl.classList.remove('opacity-50');
+                if (plusPromoBadge) {
+                    plusPromoBadge.innerText = "50% OFF PLUS PROMO";
+                    plusPromoBadge.className = "bg-amber-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                }
+            }
+
+            const isPlusPromoChecked = plusPromoCheckbox.checked;
             const cardStatus = document.getElementById('global-card').value;
             const isFinancing = document.getElementById('global-financing').checked;
             
@@ -1109,6 +1162,7 @@
             const generalAmt = Math.max(0, parseFloat(document.getElementById('amt-general').value) || 0);
             const appliancesAmt = Math.max(0, parseFloat(document.getElementById('amt-appliances').value) || 0);
             const games5packAmt = Math.max(0, parseFloat(document.getElementById('amt-games-5pack').value) || 0);
+            const switch2Amt = isFreePlusSwitch2Checked ? 499.99 : 0;
 
             // Gaming Line Items
             const hasGamersBeta = document.getElementById('toggle-gamers-beta').checked;
@@ -1117,8 +1171,7 @@
                 gamersQrContainer.classList.toggle('hidden', !hasGamersBeta);
             }
 
-            const totalSubtotal = generalAmt + appliancesAmt + games5packAmt;
-
+            const totalSubtotal = generalAmt + appliancesAmt + games5packAmt + switch2Amt;
             // Standard Base Credit Card Rate
             let cardRate = 0;
             if (cardStatus !== 'none' && !isFinancing) {
@@ -1154,10 +1207,10 @@
             const generalReward = generalAmt * generalRate;
             const appliancesReward = appliancesAmt * appliancesRate;
             const games5packReward = games5packAmt * games5packRate;
+            const switch2Reward = switch2Amt * generalRate;
 
             // POINT-BASED REWARDS (Converts to Points & Partner eGift Cards)
-            const pointBasedRewards = generalReward + appliancesReward + games5packReward;
-
+            const pointBasedRewards = generalReward + appliancesReward + games5packReward + switch2Reward;
             // DIRECT PROMOTIONAL CERTIFICATES (Issued directly as Best Buy Certificates; Not Reward Points)
             let directPromoCerts = 0;
             if (hasGamersBeta) {
@@ -1170,30 +1223,24 @@
             document.getElementById('reward-appliances').innerText = "$" + appliancesReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('reward-games-5pack').innerText = "$" + games5packReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
+            // Update Sticky Footer Totals & Gamers Beta Callout Badge
             document.getElementById('output-subtotal').innerText = "$" + totalSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            
-            const outputRewardsEl = document.getElementById('output-rewards');
-            const rewardsBoxEl = document.getElementById('rewards-output-box');
-            const rewardsLabelEl = document.getElementById('rewards-output-label');
-            const gamersCalloutBadge = document.getElementById('gamers-5-callout-badge');
+            document.getElementById('output-rewards').innerText = "$" + totalCombinedRewards.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('gamers-5-callout-badge').classList.toggle('hidden', !hasGamersBeta);
 
-            outputRewardsEl.innerText = "$" + totalCombinedRewards.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-
-            // Callout badges for Direct Promo Certificates
-            rewardsLabelEl.innerText = "Combined Rewards";
-            gamersCalloutBadge.classList.toggle('hidden', !hasGamersBeta);
-
-            // Dynamic Pulsing Glow Effect for $30+ ($29.99 Threshold) Member Wash Trigger
+            // Strobing Glow on Combined Rewards Box when Rewards >= $29.99
+            const rewardsOutputBox = document.getElementById('rewards-output-box');
+            const outputRewardsText = document.getElementById('output-rewards');
             if (totalCombinedRewards >= 29.99) {
-                rewardsBoxEl.classList.add('rewards-glow-active');
-                outputRewardsEl.classList.add('rewards-text-pulse');
+                rewardsOutputBox.classList.add('rewards-glow-active');
+                outputRewardsText.classList.add('rewards-text-pulse');
             } else {
-                rewardsBoxEl.classList.remove('rewards-glow-active');
-                outputRewardsEl.classList.remove('rewards-text-pulse');
+                rewardsOutputBox.classList.remove('rewards-glow-active');
+                outputRewardsText.classList.remove('rewards-text-pulse');
             }
 
-            // Strobing Glow for 50% Off Plus Promo Box on Subtotal >= $499.99
-            if (totalSubtotal >= 499.99) {
+            // Strobing Glow for 50% Off Plus Promo Box on Subtotal >= $499.99 (unless superseded by Switch 2 Free Plus)
+            if (totalSubtotal >= 499.99 && !isFreePlusSwitch2Checked) {
                 plusPromoBoxEl.classList.add('rewards-glow-active');
             } else {
                 plusPromoBoxEl.classList.remove('rewards-glow-active');
@@ -1204,7 +1251,16 @@
             const upsellNudgeText = document.getElementById('footer-upsell-text');
             const upsellGoalBadge = document.getElementById('footer-upsell-goal-badge');
 
-            if (totalSubtotal >= 400.00 && totalSubtotal < 499.99) {
+            if (isFreePlusSwitch2Checked) {
+                if (totalSubtotal >= 400.00 && totalSubtotal < 499.00) {
+                    const diffTo499 = (499.00 - totalSubtotal).toFixed(2);
+                    upsellGoalBadge.innerText = "$499 Goal";
+                    upsellNudgeText.innerHTML = `Add <span class="text-bb-yellow font-black">$${diffTo499}</span> more to unlock <span class="underline">18-Mo Financing</span>!`;
+                    upsellNudgeBanner.classList.remove('hidden');
+                } else {
+                    upsellNudgeBanner.classList.add('hidden');
+                }
+            } else if (totalSubtotal >= 400.00 && totalSubtotal < 499.99) {
                 const diffTo49999 = (499.99 - totalSubtotal).toFixed(2);
                 upsellGoalBadge.innerText = "$499.99 Goal";
                 if (totalSubtotal < 499.00) {
@@ -1217,12 +1273,16 @@
                 upsellNudgeBanner.classList.add('hidden');
             }
 
-            // UNCONFLATED INSTANT SAVINGS LOGIC (50% Off Plus)
-            const isHalfOffPlusQualified = isPlusPromoChecked && totalSubtotal >= 499.99;
+            // UNCONFLATED INSTANT SAVINGS LOGIC (Switch 2 Free Plus supersedes 50% Off Plus)
+            const isHalfOffPlusQualified = !isFreePlusSwitch2Checked && isPlusPromoChecked && totalSubtotal >= 499.99;
 
             // Update Profile Badge
             const plusDiscountBadge = document.getElementById('plus-discount-badge');
-            if (isHalfOffPlusQualified) {
+            if (isFreePlusSwitch2Checked) {
+                plusDiscountBadge.innerText = "FREE PLUS ($29.99 SAVINGS)";
+                plusDiscountBadge.className = "bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider";
+                plusDiscountBadge.classList.remove('hidden');
+            } else if (isHalfOffPlusQualified) {
                 plusDiscountBadge.innerText = "50% OFF PLUS ($15.00 SAVINGS)";
                 plusDiscountBadge.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider";
                 plusDiscountBadge.classList.remove('hidden');
@@ -1241,7 +1301,18 @@
             const presSavingsSubdetail = document.getElementById('pres-savings-subdetail');
             const presSavingsAmount = document.getElementById('pres-savings-amount');
 
-            if (isHalfOffPlusQualified) {
+            if (isFreePlusSwitch2Checked) {
+                footerSavingsBanner.classList.remove('hidden');
+                presSavingsRow.classList.remove('hidden');
+
+                footerSavingsTitle.innerText = "My Best Buy Plus™ Membership Savings:";
+                footerSavingsAmount.innerText = "-$29.99 INSTANT";
+                footerSavingsDetail.innerText = "(Free 1st Yr w/ Switch 2 Mario Kart World Bundle)";
+
+                presSavingsLabel.innerHTML = `<span>🏷️</span> Instant Member Savings`;
+                presSavingsSubdetail.innerText = "Free 1st Yr My Best Buy Plus™ (Switch 2 Bundle)";
+                presSavingsAmount.innerText = "-$29.99";
+            } else if (isHalfOffPlusQualified) {
                 footerSavingsBanner.classList.remove('hidden');
                 presSavingsRow.classList.remove('hidden');
 
@@ -1329,6 +1400,15 @@
 
                 if (hasGamersBeta) {
                     parts.push(`• 🏆 Best Buy Gamers™ [BETA]: $5.00 Direct Best Buy Promo Certificate (Free My Best Buy™ Signup)`);
+                }
+
+                if (switch2Amt > 0) {
+                    let text = `• 🎮 Switch 2 + Mario Kart World Bundle ($499.99): $${switch2Reward.toFixed(2)}`;
+                    let details = [];
+                    if (hasMembership) details.push("2% Member Promo");
+                    if (cardRate > 0) details.push(`${(cardRate*100).toFixed(0)}% Card`);
+                    if (details.length > 0) text += ` (${details.join(' + ')})`;
+                    parts.push(text);
                 }
 
                 if (generalAmt > 0) {
@@ -1446,6 +1526,7 @@
         function clearBasket() {
             selectedFinancingTitle = null;
             document.getElementById('global-membership').checked = false;
+            document.getElementById('toggle-free-plus-switch2').checked = false;
             document.getElementById('toggle-plus-promo').checked = false;
 
             const finCheckbox = document.getElementById('global-financing');
