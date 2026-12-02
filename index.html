@@ -206,9 +206,9 @@
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
                                     <span id="plus-promo-badge" class="bg-amber-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">50% OFF PLUS PROMO</span>
-                                    <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">Product $499.99+ & Any Protection Plan Added?</span>
+                                    <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">Added Protection or AppleCare+?</span>
                                 </div>
-                                <p class="text-[10px] lg:text-xs text-amber-900 font-medium leading-snug">Saves 50% ($15.00 off $29.99) on 1st yr My Best Buy Plus™ • Ends 1/30/27</p>
+                                <p class="text-[10px] lg:text-xs text-amber-900 font-medium leading-snug">Saves 50% ($15.00 off $29.99) on 1st yr My Best Buy Plus™ • No min. purchase • Ends 1/30/27</p>
                             </div>
                             <input id="toggle-plus-promo" type="checkbox" class="shrink-0" onchange="calculate()">
                         </label>
@@ -632,19 +632,10 @@
 
         </main>
 
-        <!-- FLOATING BOTTOM RESULTS FOOTER WITH SMART NUDGE & UNCONFLATED INSTANT SAVINGS BANNER -->
+        <!-- FLOATING BOTTOM RESULTS FOOTER WITH UNCONFLATED INSTANT SAVINGS BANNER -->
         <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3 z-40">
             <div class="max-w-md md:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2">
                 
-                <!-- FEATURE #1: SMART THRESHOLD UPSELL NUDGE BANNER ($400 - $499.98) -->
-                <div id="footer-upsell-nudge" class="hidden bg-slate-900 text-white text-[11px] lg:text-xs font-bold py-2 px-3.5 rounded-xl flex items-center justify-between shadow-sm border border-slate-800">
-                    <span class="flex items-center gap-2 leading-snug">
-                        <span class="text-sm">💡</span>
-                        <span id="footer-upsell-text">Add $0.00 more to unlock 50% Off Plus & 18-Mo Financing!</span>
-                    </span>
-                    <span id="footer-upsell-goal-badge" class="bg-bb-yellow text-slate-950 text-[9px] font-black px-2 py-0.5 rounded uppercase tracking-wider shrink-0 ml-2">$499.99 Goal</span>
-                </div>
-
                 <!-- UNCONFLATED INSTANT SAVINGS BANNER (TWO-ROW LAYOUT FOR CLEAN MOBILE WRAP) -->
                 <div id="footer-plus-savings-banner" class="hidden bg-emerald-600 text-white py-2 px-3.5 rounded-xl shadow-sm space-y-0.5">
                     <div class="flex items-center justify-between gap-2">
@@ -847,7 +838,7 @@
                                 <span class="font-bold text-slate-900">🏷️ 50% Off 1st Yr My Best Buy Plus™</span>
                                 <span class="bg-amber-600 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Ends Jan 30</span>
                             </div>
-                            <p class="text-slate-600 mt-0.5"><strong>$15.00 instant savings</strong> (off $29.99) with a $499.99+ product & any Protection Plan.</p>
+                            <p class="text-slate-600 mt-0.5"><strong>$15.00 instant savings</strong> (off $29.99) with any Protection Plan or AppleCare+ purchase (no minimum purchase required).</p>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-violet-100">
                             <div class="flex justify-between items-start gap-2">
@@ -1239,42 +1230,15 @@
                 outputRewardsText.classList.remove('rewards-text-pulse');
             }
 
-            // Strobing Glow for 50% Off Plus Promo Box on Subtotal >= $499.99 (unless superseded by Switch 2 Free Plus)
-            if (totalSubtotal >= 499.99 && !isFreePlusSwitch2Checked) {
+            // Highlight glow for 50% Off Plus Promo Box when selected (and not superseded by Switch 2 Free Plus)
+            if (isPlusPromoChecked && !isFreePlusSwitch2Checked) {
                 plusPromoBoxEl.classList.add('rewards-glow-active');
             } else {
                 plusPromoBoxEl.classList.remove('rewards-glow-active');
             }
 
-            // FEATURE #1: SMART THRESHOLD UPSELL NUDGE ($400.00 - $499.98)
-            const upsellNudgeBanner = document.getElementById('footer-upsell-nudge');
-            const upsellNudgeText = document.getElementById('footer-upsell-text');
-            const upsellGoalBadge = document.getElementById('footer-upsell-goal-badge');
-
-            if (isFreePlusSwitch2Checked) {
-                if (totalSubtotal >= 400.00 && totalSubtotal < 499.00) {
-                    const diffTo499 = (499.00 - totalSubtotal).toFixed(2);
-                    upsellGoalBadge.innerText = "$499 Goal";
-                    upsellNudgeText.innerHTML = `Add <span class="text-bb-yellow font-black">$${diffTo499}</span> more to unlock <span class="underline">18-Mo Financing</span>!`;
-                    upsellNudgeBanner.classList.remove('hidden');
-                } else {
-                    upsellNudgeBanner.classList.add('hidden');
-                }
-            } else if (totalSubtotal >= 400.00 && totalSubtotal < 499.99) {
-                const diffTo49999 = (499.99 - totalSubtotal).toFixed(2);
-                upsellGoalBadge.innerText = "$499.99 Goal";
-                if (totalSubtotal < 499.00) {
-                    upsellNudgeText.innerHTML = `Add <span class="text-bb-yellow font-black">$${diffTo49999}</span> more to unlock the <span class="underline">50% Off Plus Promo</span> & <span class="underline">18-Mo Financing</span>!`;
-                } else {
-                    upsellNudgeText.innerHTML = `Add <span class="text-bb-yellow font-black">$${diffTo49999}</span> more to unlock the <span class="underline">50% Off Plus Promo</span>!`;
-                }
-                upsellNudgeBanner.classList.remove('hidden');
-            } else {
-                upsellNudgeBanner.classList.add('hidden');
-            }
-
-            // UNCONFLATED INSTANT SAVINGS LOGIC (Switch 2 Free Plus supersedes 50% Off Plus)
-            const isHalfOffPlusQualified = !isFreePlusSwitch2Checked && isPlusPromoChecked && totalSubtotal >= 499.99;
+            // UNCONFLATED INSTANT SAVINGS LOGIC (Switch 2 Free Plus supersedes 50% Off Plus; no $499.99 minimum required)
+            const isHalfOffPlusQualified = !isFreePlusSwitch2Checked && isPlusPromoChecked;
 
             // Update Profile Badge
             const plusDiscountBadge = document.getElementById('plus-discount-badge');
