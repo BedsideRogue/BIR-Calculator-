@@ -155,7 +155,7 @@
                 <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90 transition-opacity">
                     <span class="bg-bb-yellow text-black text-[9px] md:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center justify-center text-center">BIR Calculator</span>
                     <span class="block text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-tight">Cyber Week Deals</span>
-                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 3, 2026 @ 12:00 AM Local Time</span>
+                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 6, 2026 @ 12:00 AM Local Time</span>
                 </button>
                 <button type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs md:text-sm font-bold py-1.5 px-3 md:px-4 lg:px-5 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95 shrink-0">
                     Reset App
@@ -180,7 +180,7 @@
                                 <p class="text-sm lg:text-base font-bold text-blue-950 font-sans">Plus or Total Member?</p>
                                 <span id="plus-discount-badge" class="hidden bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">50% OFF PLUS ($15.00 SAVINGS)</span>
                             </div>
-                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">2% Storewide • 5% All Appliances • 20% 5-Game Pack</p>
+                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">2% Storewide • 10% Select Laundry • 20% 5-Game Pack</p>
                         </div>
                         <input id="global-membership" type="checkbox" class="shrink-0" onchange="calculate()">
                     </label>
@@ -277,10 +277,10 @@
                     <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
                         <button type="button" onclick="toggleAccordion('dept-general')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left transition-colors cursor-pointer">
                             <div class="flex items-center gap-2">
-                                <span class="text-base">🍳</span>
+                                <span class="text-base">🧺</span>
                                 <div>
-                                    <h3 class="text-xs lg:text-sm font-bold text-slate-900">Major & Small Appliances</h3>
-                                    <p class="text-[10px] text-slate-500 font-medium">5% All Major and Small Appliances (Nov 4 - Dec 2)</p>
+                                    <h3 class="text-xs lg:text-sm font-bold text-slate-900">Appliances</h3>
+                                    <p class="text-[10px] text-slate-500 font-medium">10% Select Electrolux & Frigidaire Laundry (Dec 3 - Jan 6)</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
@@ -290,15 +290,15 @@
                         </button>
                         <div id="dept-general" class="accordion-content open p-3 space-y-3 border-t border-slate-100">
                             
-                            <!-- 5% Rewards on All Appliances Promo -->
+                            <!-- 10% Rewards on Select Electrolux & Frigidaire Laundry Promo -->
                             <div class="p-3 bg-red-50/40 rounded-xl border border-red-200 space-y-1.5">
                                 <div class="flex justify-between items-start gap-2">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                            <span class="bg-red-600 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">5% MEMBER PROMO</span>
-                                            <label class="text-xs lg:text-sm font-bold text-slate-900 block leading-snug break-words">All Major & Small Appliances</label>
+                                            <span class="bg-red-600 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">10% MEMBER PROMO</span>
+                                            <label class="text-xs lg:text-sm font-bold text-slate-900 block leading-snug break-words">Select Electrolux & Frigidaire Laundry</label>
                                         </div>
-                                        <span class="text-[10px] lg:text-xs text-red-700 font-medium font-sans block leading-snug break-words">5% Back in Rewards for Plus/Total Members (normally 1%) • Valid Nov 4 - Dec 2</span>
+                                        <span class="text-[10px] lg:text-xs text-red-700 font-medium font-sans block leading-snug break-words">10% Back in Rewards for Plus/Total Members (normally 1%) • Activate in App/Online • Valid Dec 3 - Jan 6</span>
                                     </div>
                                     <span id="rate-appliances" class="shrink-0 whitespace-nowrap text-[10px] lg:text-xs font-black text-red-700 bg-red-100 border border-red-200 px-2 py-0.5 rounded-md self-start inline-flex items-center justify-center text-center">Rate: 0%</span>
                                 </div>
@@ -784,7 +784,7 @@
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-[9px] font-bold text-slate-400 uppercase block">Auto-Cutoff</span>
-                        <span class="text-[11px] font-black text-blue-300">Dec 3, 2026</span>
+                        <span class="text-[11px] font-black text-blue-300">Dec 6, 2026</span>
                     </div>
                 </div>
 
@@ -804,10 +804,10 @@
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-red-100">
                             <div class="flex justify-between items-start gap-2">
-                                <span class="font-bold text-slate-900">🍳 5% All Major & Small Appliances</span>
-                                <span class="bg-red-600 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Nov 4 – Dec 2</span>
+                                <span class="font-bold text-slate-900">🧺 10% Select Electrolux & Frigidaire Laundry</span>
+                                <span class="bg-red-600 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Dec 3 – Jan 6</span>
                             </div>
-                            <p class="text-slate-600 mt-0.5">5% back in rewards (normally 1%) for Plus/Total members.</p>
+                            <p class="text-slate-600 mt-0.5">10% back in rewards (normally 1%) for Plus/Total members. Requires activation online or in the Mobile App.</p>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-emerald-100">
                             <div class="flex justify-between items-start gap-2">
@@ -892,10 +892,10 @@
         const FORCE_KILL = false; 
         let selectedFinancingTitle = null;
 
-        // Kill Switch Check - Deactivation Date: December 3, 2026 @ 12:00 AM Local Time
+        // Kill Switch Check - Deactivation Date: December 6, 2026 @ 12:00 AM Local Time
         function checkKillSwitch() {
             const now = new Date();
-            const expirationDate = new Date(2026, 11, 3, 0, 0, 0); // Month 11 = December
+            const expirationDate = new Date(2026, 11, 6, 0, 0, 0); // Month 11 = December
             if (FORCE_KILL || now >= expirationDate) {
                 document.getElementById('kill-switch-screen').classList.remove('hidden');
                 document.getElementById('app-content').classList.add('hidden');
@@ -1171,7 +1171,7 @@
 
             // Calculate Effective Rates
             const generalRate = (hasMembership ? 0.02 : 0) + cardRate;
-            const appliancesRate = (hasMembership ? 0.05 : 0) + cardRate;
+            const appliancesRate = (hasMembership ? 0.10 : 0) + cardRate;
             const games5packRate = (hasMembership ? 0.20 : 0) + cardRate;
 
             const formatRate = (r) => (r * 100) % 1 === 0 ? (r * 100).toFixed(0) : (r * 100).toFixed(1);
@@ -1385,9 +1385,9 @@
                 }
 
                 if (appliancesAmt > 0) {
-                    let text = `• All Major & Small Appliances: $${appliancesReward.toFixed(2)}`;
+                    let text = `• 🧺 Select Electrolux & Frigidaire Laundry: $${appliancesReward.toFixed(2)}`;
                     let details = [];
-                    if (hasMembership) details.push("5% Member Promo");
+                    if (hasMembership) details.push("10% Member Promo");
                     if (cardRate > 0) details.push(`${(cardRate*100).toFixed(0)}% Card`);
                     if (details.length > 0) text += ` (${details.join(' + ')})`;
                     parts.push(text);
