@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>Best Buy BIR Calculator</title>
+    <!-- PWA Manifest & iOS Home Screen Support -->
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="BIR Calc">
+    <meta name="theme-color" content="#0046be">
     <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -13,6 +21,14 @@
         .text-bb-yellow { color: #fff200; }
         .bg-bb-navy { background-color: #001e73; }
         
+        /* Safe-area support for iOS standalone status bar & home indicator */
+        #main-app-header {
+            padding-top: max(0.875rem, env(safe-area-inset-top));
+        }
+        #sticky-results-footer {
+            padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+        }
+
         html {
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
@@ -157,9 +173,16 @@
                     <span class="block text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-tight">Cyber Week Deals</span>
                     <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 6, 2026 @ 12:00 AM Local Time</span>
                 </button>
-                <button type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs md:text-sm font-bold py-1.5 px-3 md:px-4 lg:px-5 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95 shrink-0">
-                    Reset App
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <!-- One-Tap Android PWA Install Button (Hidden by default until beforeinstallprompt fires) -->
+                    <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" class="hidden bg-bb-yellow hover:bg-yellow-300 text-slate-950 text-xs md:text-sm font-black py-1.5 px-2.5 md:px-3.5 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95 items-center gap-1 shrink-0">
+                        <span>📲</span>
+                        <span>Install App</span>
+                    </button>
+                    <button type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs md:text-sm font-bold py-1.5 px-3 md:px-4 lg:px-5 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95 shrink-0">
+                        Reset App
+                    </button>
+                </div>
             </div>
         </header>
 
@@ -633,9 +656,44 @@
         </main>
 
         <!-- FLOATING BOTTOM RESULTS FOOTER WITH UNCONFLATED INSTANT SAVINGS BANNER -->
-        <div class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3 z-40">
+        <div id="sticky-results-footer" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3 z-40">
             <div class="max-w-md md:max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2">
                 
+                <!-- DISMISSIBLE iOS INSTALL BANNER (Shown only on iPhone/iPad outside standalone mode) -->
+                <div id="ios-install-banner" class="hidden bg-slate-900 text-white py-2.5 px-3.5 rounded-xl border border-slate-700 shadow-lg">
+                    <div class="flex items-start justify-between gap-2.5">
+                        <div class="min-w-0 flex-1 space-y-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider shrink-0">Install App</span>
+                                <span id="ios-install-headline" class="text-xs font-extrabold text-white leading-tight">Add BIR Calculator to Home Screen</span>
+                            </div>
+                            <!-- Safari 2-Step Visual Cue -->
+                            <div id="ios-safari-steps" class="hidden flex items-center flex-wrap gap-1.5 text-[11px] text-slate-200 leading-snug pt-0.5">
+                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-md font-semibold text-white">
+                                    <span>1. Tap</span>
+                                    <svg class="w-3.5 h-3.5 text-blue-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0-12l-4 4m4-4l4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"></path>
+                                    </svg>
+                                    <span>Share</span>
+                                </span>
+                                <span class="text-slate-400 font-bold">→</span>
+                                <span class="inline-flex items-center gap-1 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded-md font-semibold text-white">
+                                    <span>2. Tap</span>
+                                    <span class="text-bb-yellow font-black">+</span>
+                                    <span>Add to Home Screen</span>
+                                </span>
+                            </div>
+                            <!-- In-App Browser (Teams, Messages, Outlook, etc.) Prompt -->
+                            <p id="ios-inapp-prompt" class="hidden text-[11px] text-slate-200 leading-snug">
+                                Opened in an in-app browser? Tap <strong class="text-bb-yellow">Open in Safari</strong> (compass 🧭 or <strong class="text-white">•••</strong> menu) first to install.
+                            </p>
+                        </div>
+                        <button type="button" onclick="dismissIosInstallBanner()" aria-label="Dismiss install banner" class="w-6 h-6 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold flex items-center justify-center text-xs transition shrink-0 cursor-pointer">
+                            ✕
+                        </button>
+                    </div>
+                </div>
+
                 <!-- UNCONFLATED INSTANT SAVINGS BANNER (TWO-ROW LAYOUT FOR CLEAN MOBILE WRAP) -->
                 <div id="footer-plus-savings-banner" class="hidden bg-emerald-600 text-white py-2 px-3.5 rounded-xl shadow-sm space-y-0.5">
                     <div class="flex items-center justify-between gap-2">
@@ -1515,7 +1573,115 @@
             });
         }
 
+        // ============================================================
+        // PWA INSTALLATION & SERVICE WORKER SUPPORT
+        // ============================================================
+        let deferredInstallPrompt = null;
+        const IOS_BANNER_DISMISS_KEY = 'bir_ios_install_dismissed_v1';
+
+        function isRunningStandalone() {
+            return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                   window.navigator.standalone === true;
+        }
+
+        function initPwaSupport() {
+            // 1. Register strictly network-first Service Worker on page load
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js').catch(() => {
+                        // Silently ignore registration errors in local/preview sandboxes
+                    });
+                });
+            }
+
+            const installBtn = document.getElementById('pwa-install-btn');
+            const standalone = isRunningStandalone();
+
+            // 2. Android / Chromium One-Tap Install Prompt Listener
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (!standalone && installBtn) {
+                    installBtn.classList.remove('hidden');
+                    installBtn.classList.add('inline-flex');
+                }
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                if (installBtn) {
+                    installBtn.classList.add('hidden');
+                    installBtn.classList.remove('inline-flex');
+                }
+            });
+
+            // 3. iOS / iPadOS Smart Install Banner (Only outside standalone mode & if not dismissed)
+            if (!standalone) {
+                const ua = navigator.userAgent || '';
+                const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                if (isIos) {
+                    let isDismissed = false;
+                    try {
+                        isDismissed = localStorage.getItem(IOS_BANNER_DISMISS_KEY) === 'true';
+                    } catch (err) {
+                        isDismissed = false;
+                    }
+
+                    if (!isDismissed) {
+                        // Detect true Safari vs iOS in-app/third-party browsers (Teams, Outlook, Messages, Chrome, etc.)
+                        const isIosSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Teams|Outlook|FBAN|FBAV|Instagram|LinkedInApp|Snapchat|Twitter|MicroMessenger/i.test(ua);
+                        const banner = document.getElementById('ios-install-banner');
+                        const headline = document.getElementById('ios-install-headline');
+                        const safariSteps = document.getElementById('ios-safari-steps');
+                        const inAppPrompt = document.getElementById('ios-inapp-prompt');
+
+                        if (banner && headline && safariSteps && inAppPrompt) {
+                            if (isIosSafari) {
+                                headline.innerText = 'Install BIR Calculator on iPhone';
+                                safariSteps.classList.remove('hidden');
+                                inAppPrompt.classList.add('hidden');
+                            } else {
+                                headline.innerText = 'Open in Safari to Install App';
+                                inAppPrompt.classList.remove('hidden');
+                                safariSteps.classList.add('hidden');
+                            }
+                            banner.classList.remove('hidden');
+                        }
+                    }
+                }
+            }
+        }
+
+        async function triggerPwaInstall() {
+            if (!deferredInstallPrompt) return;
+            const installBtn = document.getElementById('pwa-install-btn');
+            try {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (outcome === 'accepted' && installBtn) {
+                    installBtn.classList.add('hidden');
+                    installBtn.classList.remove('inline-flex');
+                }
+            } catch (err) {
+                deferredInstallPrompt = null;
+            }
+        }
+
+        function dismissIosInstallBanner() {
+            const banner = document.getElementById('ios-install-banner');
+            if (banner) {
+                banner.classList.add('hidden');
+            }
+            try {
+                localStorage.setItem(IOS_BANNER_DISMISS_KEY, 'true');
+            } catch (err) {
+                // Ignore storage quota/privacy mode errors
+            }
+        }
+
         // Initialize Application
+        initPwaSupport();
         handleCardChange();
         calculate();
     </script>
