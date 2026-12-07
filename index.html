@@ -167,8 +167,8 @@
                 <!-- Invisible Header Trigger Button for Employee Promo Check-In Modal -->
                 <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90 transition-opacity">
                     <span class="bg-bb-yellow text-black text-[9px] md:text-[10px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center justify-center text-center">BIR Calculator</span>
-                    <span class="block text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-tight">Cyber Week Deals</span>
-                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 7, 2026 @ 12:00 AM Local Time</span>
+                    <span class="block text-lg md:text-xl lg:text-2xl font-bold tracking-tight leading-tight">Holiday Deals</span>
+                    <span class="block text-[10px] md:text-xs text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 18, 2026 @ 12:00 AM Local Time</span>
                 </button>
                 <div class="flex items-center gap-2 shrink-0">
                     <!-- One-Tap Android PWA Install Button (Hidden by default until beforeinstallprompt fires) -->
@@ -200,10 +200,27 @@
                                 <p class="text-sm lg:text-base font-bold text-blue-950 font-sans">Plus or Total Member?</p>
                                 <span id="plus-discount-badge" class="hidden bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">50% OFF PLUS ($15.00 SAVINGS)</span>
                             </div>
-                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">2% Storewide • 10% Select Laundry • 20% 5-Game Pack</p>
+                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">1% Storewide • 10% Select Laundry • 20% 5-Game Pack</p>
                         </div>
-                        <input id="global-membership" type="checkbox" class="shrink-0" onchange="calculate()">
+                        <input id="global-membership" type="checkbox" class="shrink-0" onchange="handleMembershipToggleChange()">
                     </label>
+
+                    <!-- $25 MEMBER BONUS CERTIFICATE ($500+ PURCHASE • DEC 7 - 17) -->
+                    <div id="member-bonus-25-container" class="p-3 bg-indigo-50/60 rounded-xl border border-indigo-200/90 transition-all duration-300">
+                        <label class="flex items-center justify-between cursor-pointer gap-3">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                                    <span class="bg-bb-blue text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase">🎁 $25 MEMBER BONUS (12/7 – 12/17)</span>
+                                    <span id="member-bonus-25-status-pill" class="hidden bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black px-1.5 py-0.5 rounded uppercase"></span>
+                                </div>
+                                <p class="text-xs lg:text-sm font-bold text-slate-900 leading-snug">$25 Promo Certificate w/ $500+ Purchase?</p>
+                                <p class="text-[10px] lg:text-xs text-indigo-900 font-medium leading-snug mt-0.5">
+                                    <strong class="text-indigo-950">Must activate offer in App/Online prior to purchase</strong> • Show barcode in store or sign in online • 1x per member (uncheck if already claimed)
+                                </p>
+                            </div>
+                            <input id="toggle-member-bonus-25" type="checkbox" class="shrink-0" onchange="handleMemberBonus25Change()">
+                        </label>
+                    </div>
 
                     <!-- 50% OFF PLUS MEMBERSHIP PROMO QUALIFIER TOGGLE -->
                     <div id="plus-promo-container" class="p-3 bg-amber-50/70 rounded-xl border border-amber-200/80 transition-all duration-300">
@@ -257,17 +274,14 @@
                         <span id="active-promo-count-badge" class="text-[10px] font-bold text-blue-700 bg-blue-50 border border-blue-100 px-2 py-0.5 rounded-full">0 Promos Active</span>
                     </div>
 
-                    <!-- STANDALONE STOREWIDE PURCHASE FIELD (2% MEMBER PROMO NOV 19 - DEC 6) -->
-                    <div class="p-3 bg-blue-50/50 border border-blue-200 rounded-xl space-y-1.5">
+                    <!-- STANDALONE STOREWIDE PURCHASE FIELD (STANDARD 1% MEMBER BASE RATE) -->
+                    <div class="p-3 bg-slate-50/80 border border-slate-200 rounded-xl space-y-1.5">
                         <div class="flex justify-between items-start gap-2">
                             <div class="min-w-0 flex-1">
-                                <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                    <span class="bg-bb-blue text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">2% MEMBER PROMO</span>
-                                    <label class="text-xs lg:text-sm font-bold text-slate-900 block leading-snug break-words">All Other Storewide Purchases</label>
-                                </div>
-                                <span class="text-[10px] lg:text-xs text-blue-700 font-medium font-sans block leading-snug break-words">Double Rewards (2% back, normally 1%) for Plus/Total Members • Valid Nov 19 - Dec 6</span>
+                                <label class="text-xs lg:text-sm font-bold text-slate-900 block leading-snug break-words">All Other Storewide Purchases</label>
+                                <span class="text-[10px] lg:text-xs text-slate-500 font-medium font-sans block leading-snug break-words">Standard 1% Base Rewards for Plus/Total Members • Plus Credit Card rewards</span>
                             </div>
-                            <span id="rate-general" class="shrink-0 whitespace-nowrap text-[10px] lg:text-xs font-black text-blue-700 bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-md self-start inline-flex items-center justify-center text-center">Rate: 0%</span>
+                            <span id="rate-general" class="shrink-0 whitespace-nowrap text-[10px] lg:text-xs font-black text-slate-700 bg-slate-200/80 border border-slate-300/70 px-2 py-0.5 rounded-md self-start inline-flex items-center justify-center text-center">Rate: 0%</span>
                         </div>
                         <div class="flex space-x-2">
                             <div class="relative flex-1">
@@ -701,7 +715,10 @@
                     <div id="rewards-output-box" class="bg-blue-50/70 p-2.5 lg:p-3 rounded-xl text-center border border-blue-200 transition-all duration-300">
                         <p id="rewards-output-label" class="text-[9px] md:text-[10px] lg:text-xs uppercase font-bold text-blue-700">Combined Rewards</p>
                         <p id="output-rewards" class="text-lg md:text-2xl lg:text-3xl font-black text-bb-blue transition-all duration-300">$0.00</p>
-                        <span id="gamers-5-callout-badge" class="hidden mt-1 inline-block bg-violet-700 text-white text-[9px] lg:text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide shadow-sm leading-tight text-balance">🏆 INCLUDES $5<br class="sm:hidden"> GAMERS BETA CERT</span>
+                        <div class="flex flex-col items-center gap-1 mt-1">
+                            <span id="bonus-25-callout-badge" class="hidden inline-block bg-bb-yellow text-slate-950 text-[9px] lg:text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide shadow-sm leading-tight text-balance">🎁 INCLUDES $25 MEMBER BONUS</span>
+                            <span id="gamers-5-callout-badge" class="hidden inline-block bg-violet-700 text-white text-[9px] lg:text-[10px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide shadow-sm leading-tight text-balance">🏆 INCLUDES $5<br class="sm:hidden"> GAMERS BETA CERT</span>
+                        </div>
                     </div>
                 </div>
 
@@ -757,7 +774,12 @@
                         <span class="text-xs text-slate-600 font-semibold">Total Value Earned:</span>
                         <span id="pres-rewards" class="text-3xl font-black text-bb-blue tracking-tight">$0.00</span>
                     </div>
-                    <div id="pres-bonus-badge" class="hidden pt-1 space-y-1">
+                    <div id="pres-bonus-badge" class="hidden pt-1 space-y-1.5">
+                        <div id="pres-bonus-25-pill" class="hidden">
+                            <span class="bg-bb-yellow text-slate-950 text-[9.5px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider inline-flex items-center gap-1 shadow-sm">
+                                <span>🎁</span> Includes $25 Member Bonus Cert ($500+ • Activate First)
+                            </span>
+                        </div>
                         <div id="pres-bonus-5-gamers-pill" class="hidden">
                             <span class="bg-violet-700 text-white text-[9.5px] font-black px-2.5 py-1 rounded-md uppercase tracking-wider inline-flex items-center gap-1 shadow-sm">
                                 <span>🏆</span> Includes $5 Best Buy Gamers™ Beta Certificate
@@ -820,11 +842,11 @@
                 <div class="p-3 bg-slate-900 text-white rounded-2xl border border-slate-800 flex justify-between items-center gap-2">
                     <div>
                         <span class="text-[9.5px] font-extrabold text-bb-yellow uppercase tracking-wider block">Active Event Cycle</span>
-                        <span class="text-xs font-bold text-white block mt-0.5">Cyber Week Deals</span>
+                        <span class="text-xs font-bold text-white block mt-0.5">Holiday Deals</span>
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-[9px] font-bold text-slate-400 uppercase block">Auto-Cutoff</span>
-                        <span class="text-[11px] font-black text-blue-300">Dec 7, 2026</span>
+                        <span class="text-[11px] font-black text-blue-300">Dec 18, 2026</span>
                     </div>
                 </div>
 
@@ -832,16 +854,9 @@
                 <div class="p-3.5 bg-blue-50/60 rounded-2xl border border-blue-200 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-extrabold text-blue-800 uppercase tracking-wider">Member Rewards (Plus & Total)</span>
-                        <span class="text-[9.5px] font-black text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-full">3 Active</span>
+                        <span class="text-[9.5px] font-black text-blue-900 bg-white border border-blue-200 px-2 py-0.5 rounded-full">2 Active</span>
                     </div>
                     <div class="space-y-2 text-[11px] leading-snug">
-                        <div class="bg-white p-2.5 rounded-xl border border-blue-100">
-                            <div class="flex justify-between items-start gap-2">
-                                <span class="font-bold text-slate-900">2% Storewide Double Rewards</span>
-                                <span class="bg-bb-blue text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Nov 19 – Dec 6</span>
-                            </div>
-                            <p class="text-slate-600 mt-0.5">2% back (normally 1%) on all other storewide purchases.</p>
-                        </div>
                         <div class="bg-white p-2.5 rounded-xl border border-red-100">
                             <div class="flex justify-between items-start gap-2">
                                 <span class="font-bold text-slate-900">🧺 10% Select Electrolux & Frigidaire Laundry</span>
@@ -856,6 +871,7 @@
                             </div>
                             <p class="text-slate-600 mt-0.5">20% back in rewards when purchasing 5 qualifying titles.</p>
                         </div>
+                        <p class="text-[10px] text-blue-800 font-medium px-1">All other storewide purchases earn the standard <strong>1% base rate</strong> for Plus/Total members.</p>
                     </div>
                 </div>
 
@@ -863,9 +879,16 @@
                 <div class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider">Instant Savings & Certificates</span>
-                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">2 Active</span>
+                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">3 Active</span>
                     </div>
                     <div class="space-y-2 text-[11px] leading-snug">
+                        <div class="bg-white p-2.5 rounded-xl border border-indigo-200">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-slate-900">🎁 $25 Member Bonus Certificate ($500+)</span>
+                                <span class="bg-bb-blue text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Dec 7 – Dec 17</span>
+                            </div>
+                            <p class="text-slate-600 mt-0.5"><strong>$25 Direct Promo Certificate</strong> for Plus/Total members on $500+ qualifying purchase. <strong>Must activate in App/Online prior to purchase</strong> (show barcode in store). 1x per member; issued ~12/25/26.</p>
+                        </div>
                         <div class="bg-white p-2.5 rounded-xl border border-amber-100">
                             <div class="flex justify-between items-start gap-2">
                                 <span class="font-bold text-slate-900">🏷️ 50% Off 1st Yr My Best Buy Plus™</span>
@@ -925,10 +948,10 @@
         const FORCE_KILL = false; 
         let selectedFinancingTitle = null;
 
-        // Kill Switch Check - Deactivation Date: December 7, 2026 @ 12:00 AM Local Time
+        // Kill Switch Check - Deactivation Date: December 18, 2026 @ 12:00 AM Local Time
         function checkKillSwitch() {
             const now = new Date();
-            const expirationDate = new Date(2026, 11, 7, 0, 0, 0); // Month 11 = December
+            const expirationDate = new Date(2026, 11, 18, 0, 0, 0); // Month 11 = December
             if (FORCE_KILL || now >= expirationDate) {
                 document.getElementById('kill-switch-screen').classList.remove('hidden');
                 document.getElementById('app-content').classList.add('hidden');
@@ -941,6 +964,25 @@
             const chevron = document.getElementById('chevron-' + id);
             content.classList.toggle('open');
             chevron.classList.toggle('open');
+        }
+
+        // One-way sync: Checking $25 Member Bonus automatically selects Membership
+        function handleMemberBonus25Change() {
+            const bonus25Checked = document.getElementById('toggle-member-bonus-25').checked;
+            if (bonus25Checked) {
+                document.getElementById('global-membership').checked = true;
+            }
+            calculate();
+        }
+
+        // Selecting Membership does NOT auto-check $25 Bonus (customer may have already claimed 1x offer).
+        // Unchecking Membership cleanly unchecks the member-exclusive $25 Bonus.
+        function handleMembershipToggleChange() {
+            const hasMembership = document.getElementById('global-membership').checked;
+            if (!hasMembership) {
+                document.getElementById('toggle-member-bonus-25').checked = false;
+            }
+            calculate();
         }
 
         // Employee Promo Check-In Modal Controls
@@ -1146,6 +1188,9 @@
 
         function calculate() {
             const hasMembership = document.getElementById('global-membership').checked;
+            const memberBonus25BoxEl = document.getElementById('member-bonus-25-container');
+            const memberBonus25StatusPill = document.getElementById('member-bonus-25-status-pill');
+            const isMemberBonus25Checked = document.getElementById('toggle-member-bonus-25').checked;
             const plusPromoBoxEl = document.getElementById('plus-promo-container');
             const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
             const cardStatus = document.getElementById('global-card').value;
@@ -1164,6 +1209,36 @@
             }
 
             const totalSubtotal = generalAmt + appliancesAmt + games5packAmt;
+
+            // $25 Member Bonus ($500+ Subtotal, Dec 7 - 17, Must Activate Prior to Purchase)
+            const meets500Threshold = totalSubtotal >= 500;
+            const qualifiesMemberBonus25 = isMemberBonus25Checked && hasMembership && meets500Threshold;
+
+            // Strobe the $25 Member Bonus card whenever subtotal >= $500
+            if (meets500Threshold) {
+                memberBonus25BoxEl.classList.add('rewards-glow-active');
+            } else {
+                memberBonus25BoxEl.classList.remove('rewards-glow-active');
+            }
+
+            // Status pill feedback on the $25 Member Bonus card
+            if (qualifiesMemberBonus25) {
+                memberBonus25StatusPill.innerText = "✓ $25 BONUS APPLIED";
+                memberBonus25StatusPill.className = "bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                memberBonus25StatusPill.classList.remove('hidden');
+            } else if (isMemberBonus25Checked && !meets500Threshold) {
+                const remaining = (500 - totalSubtotal).toFixed(2);
+                memberBonus25StatusPill.innerText = `ADD $${remaining} TO REACH $500`;
+                memberBonus25StatusPill.className = "bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                memberBonus25StatusPill.classList.remove('hidden');
+            } else if (!isMemberBonus25Checked && meets500Threshold) {
+                memberBonus25StatusPill.innerText = "$500+ ELIGIBLE";
+                memberBonus25StatusPill.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                memberBonus25StatusPill.classList.remove('hidden');
+            } else {
+                memberBonus25StatusPill.classList.add('hidden');
+            }
+
             // Standard Base Credit Card Rate
             let cardRate = 0;
             if (cardStatus !== 'none' && !isFinancing) {
@@ -1171,7 +1246,7 @@
             }
 
             // Calculate Effective Rates
-            const generalRate = (hasMembership ? 0.02 : 0) + cardRate;
+            const generalRate = (hasMembership ? 0.01 : 0) + cardRate;
             const appliancesRate = (hasMembership ? 0.10 : 0) + cardRate;
             const games5packRate = (hasMembership ? 0.20 : 0) + cardRate;
 
@@ -1183,7 +1258,6 @@
 
             // Update Active Category Accordion Badges
             let activePromosCount = 0;
-            if (generalAmt > 0) activePromosCount += 1;
 
             const hasAppliancesActive = appliancesAmt > 0;
             if (hasAppliancesActive) activePromosCount += 1;
@@ -1204,6 +1278,9 @@
             const pointBasedRewards = generalReward + appliancesReward + games5packReward;
             // DIRECT PROMOTIONAL CERTIFICATES (Issued directly as Best Buy Certificates; Not Reward Points)
             let directPromoCerts = 0;
+            if (qualifiesMemberBonus25) {
+                directPromoCerts += 25.00;
+            }
             if (hasGamersBeta) {
                 directPromoCerts += 5.00;
             }
@@ -1214,9 +1291,10 @@
             document.getElementById('reward-appliances').innerText = "$" + appliancesReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('reward-games-5pack').innerText = "$" + games5packReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
-            // Update Sticky Footer Totals & Gamers Beta Callout Badge
+            // Update Sticky Footer Totals & Bonus Certificate Callout Badges
             document.getElementById('output-subtotal').innerText = "$" + totalSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('output-rewards').innerText = "$" + totalCombinedRewards.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            document.getElementById('bonus-25-callout-badge').classList.toggle('hidden', !qualifiesMemberBonus25);
             document.getElementById('gamers-5-callout-badge').classList.toggle('hidden', !hasGamersBeta);
 
             // Strobing Glow on Combined Rewards Box when Rewards >= $29.99
@@ -1281,7 +1359,7 @@
             // Dynamic subdetail showing point certificates vs direct promo certificates
             const bbSubdetailEl = document.getElementById('redemption-bb-subdetail');
             if (directPromoCerts > 0) {
-                bbSubdetailEl.innerText = `$${pointBasedRewards.toFixed(2)} from points + $${directPromoCerts.toFixed(2)} Direct Promo Cert`;
+                bbSubdetailEl.innerText = `$${pointBasedRewards.toFixed(2)} from points + $${directPromoCerts.toFixed(2)} Direct Promo Cert${(qualifiesMemberBonus25 && hasGamersBeta) ? 's' : ''}`;
             } else {
                 bbSubdetailEl.innerText = `$0.02 / point • 250 points = $5.00`;
             }
@@ -1306,7 +1384,8 @@
             document.getElementById('pres-rewards').innerText = "$" + totalCombinedRewards.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('pres-points-badge').innerText = `${totalPoints.toLocaleString()} Points`;
             
-            document.getElementById('pres-bonus-badge').classList.toggle('hidden', !hasGamersBeta);
+            document.getElementById('pres-bonus-badge').classList.toggle('hidden', !(qualifiesMemberBonus25 || hasGamersBeta));
+            document.getElementById('pres-bonus-25-pill').classList.toggle('hidden', !qualifiesMemberBonus25);
             document.getElementById('pres-bonus-5-gamers-pill').classList.toggle('hidden', !hasGamersBeta);
             document.getElementById('pres-gamers-qr-row').classList.toggle('hidden', !hasGamersBeta);
 
@@ -1325,8 +1404,13 @@
             // FEATURE #5: DYNAMIC PROMOTIONAL CERTIFICATE NOTICE IN PARTNER VIEW
             const promoCertNoticeEl = document.getElementById('partner-promo-cert-notice');
             const promoCertTextEl = document.getElementById('partner-promo-cert-text');
-            if (hasGamersBeta) {
-                promoCertTextEl.innerHTML = `<span class="font-bold">Promotional Certificate Notice:</span> The <span class="font-bold text-amber-950">$5 Best Buy Gamers™ Beta Cert</span> is issued directly as a promotional certificate and can only be redeemed at Best Buy (not eligible for Partner eGift Card conversion).`;
+            let promoCertLabels = [];
+            if (qualifiesMemberBonus25) promoCertLabels.push('<span class="font-bold text-amber-950">$25 Member Bonus Cert</span>');
+            if (hasGamersBeta) promoCertLabels.push('<span class="font-bold text-amber-950">$5 Best Buy Gamers™ Beta Cert</span>');
+
+            if (promoCertLabels.length > 0) {
+                const isPlural = promoCertLabels.length > 1;
+                promoCertTextEl.innerHTML = `<span class="font-bold">Promotional Certificate Notice:</span> The ${promoCertLabels.join(' & ')} ${isPlural ? 'are issued directly as promotional certificates' : 'is issued directly as a promotional certificate'} and can only be redeemed at Best Buy (not eligible for Partner eGift Card conversion).`;
                 promoCertNoticeEl.classList.remove('hidden');
             } else {
                 promoCertNoticeEl.classList.add('hidden');
@@ -1337,8 +1421,12 @@
             const breakdownBox = document.getElementById('reward-breakdown-box');
             const breakdownText = document.getElementById('reward-breakdown-text');
 
-            if (totalCombinedRewards > 0 || totalSubtotal > 0 || hasGamersBeta) {
+            if (totalCombinedRewards > 0 || totalSubtotal > 0 || hasGamersBeta || qualifiesMemberBonus25) {
                 let parts = [];
+
+                if (qualifiesMemberBonus25) {
+                    parts.push(`• 🎁 Dec 7–17 Member Bonus: $25.00 Direct Best Buy Promo Certificate ($500+ • Must Activate Prior to Purchase)`);
+                }
 
                 if (hasGamersBeta) {
                     parts.push(`• 🏆 Best Buy Gamers™ [BETA]: $5.00 Direct Best Buy Promo Certificate (Free My Best Buy™ Signup)`);
@@ -1347,7 +1435,7 @@
                 if (generalAmt > 0) {
                     let text = `• Storewide Purchases: $${generalReward.toFixed(2)}`;
                     let details = [];
-                    if (hasMembership) details.push("2% Member Promo");
+                    if (hasMembership) details.push("1% Base Member");
                     if (cardRate > 0) details.push(`${(cardRate*100).toFixed(0)}% Card`);
                     if (details.length > 0) text += ` (${details.join(' + ')})`;
                     parts.push(text);
@@ -1459,6 +1547,7 @@
         function clearBasket() {
             selectedFinancingTitle = null;
             document.getElementById('global-membership').checked = false;
+            document.getElementById('toggle-member-bonus-25').checked = false;
             document.getElementById('toggle-plus-promo').checked = false;
 
             const finCheckbox = document.getElementById('global-financing');
