@@ -200,7 +200,7 @@
                                 <p class="text-sm lg:text-base font-bold text-blue-950 font-sans">Plus or Total Member?</p>
                                 <span id="plus-discount-badge" class="hidden bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">50% OFF PLUS ($15.00 SAVINGS)</span>
                             </div>
-                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">1% Storewide • 10% Select Laundry • 20% 5-Game Pack</p>
+                            <p class="text-[10px] lg:text-xs text-blue-700 leading-snug">1% Storewide • 10% Select Laundry • 20% 5-Game Pack • $40 Off M365</p>
                         </div>
                         <input id="global-membership" type="checkbox" class="shrink-0" onchange="handleMembershipToggleChange()">
                     </label>
@@ -238,7 +238,10 @@
 
                     <!-- CREDIT CARD STATUS -->
                     <div>
-                        <label class="block text-[10px] lg:text-xs font-bold text-slate-500 uppercase mb-1.5">Best Buy Credit Card</label>
+                        <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                            <label class="block text-[10px] lg:text-xs font-bold text-slate-500 uppercase">Best Buy Credit Card</label>
+                            <span class="bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">🔥 20% Back New Card (12/14 – 12/25)</span>
+                        </div>
                         <input type="hidden" id="global-card" value="none">
                         <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
                             <button id="btn-card-none" type="button" onclick="setCardStatus('none')" class="py-2.5 px-1 text-center text-xs lg:text-sm font-bold rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer leading-tight active:scale-95">
@@ -248,7 +251,7 @@
                                 Existing (5%)
                             </button>
                             <button id="btn-card-new" type="button" onclick="setCardStatus('new')" class="py-2.5 px-1 text-center text-xs lg:text-sm font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer leading-tight active:scale-95">
-                                New Approved (10%)
+                                New Approved (20%)
                             </button>
                         </div>
                     </div>
@@ -392,6 +395,61 @@
                                         <input id="amt-games-5pack" type="number" pattern="[0-9]*" inputmode="decimal" placeholder="0.00" class="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2 text-sm lg:text-base outline-none focus:border-emerald-500 font-semibold" oninput="calculate()">
                                     </div>
                                     <div class="w-20 lg:w-24 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-xs lg:text-sm font-extrabold text-emerald-800 shrink-0 text-center" id="reward-games-5pack">$0.00</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- DEPARTMENT 3: PC & SOFTWARE -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                        <button type="button" onclick="toggleAccordion('dept-computers')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left transition-colors cursor-pointer">
+                            <div class="flex items-center gap-2">
+                                <span class="text-base">💻</span>
+                                <div>
+                                    <h3 class="text-xs lg:text-sm font-bold text-slate-900">PC & Software</h3>
+                                    <p class="text-[10px] text-slate-500 font-medium">Microsoft 365 Bundle ($40 Off Member / $10 Off Non-Member)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="badge-dept-computers" class="hidden text-[10px] font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Active</span>
+                                <span id="chevron-dept-computers" class="chevron text-slate-400 text-xs">▼</span>
+                            </div>
+                        </button>
+                        <div id="dept-computers" class="accordion-content p-3 space-y-3 border-t border-slate-100">
+
+                            <!-- Microsoft 365 (12-Mo) Bundle Promo Card -->
+                            <div id="m365-promo-card" class="p-3 bg-sky-50/60 rounded-xl border border-sky-200 space-y-2.5 transition-all duration-300">
+                                <div class="flex justify-between items-start gap-2">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                                            <span id="m365-promo-badge" class="bg-slate-700 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">SAVE $10 (NON-MEMBER)</span>
+                                            <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug break-words">Microsoft 365 (12-Mo) Bundle</span>
+                                        </div>
+                                        <p class="text-[10px] lg:text-xs text-sky-900 font-medium leading-snug break-words">With purchase of select PC or Apple device • Same receipt • Valid Dec 11 – Dec 24</p>
+                                    </div>
+                                    <span id="rate-m365" class="shrink-0 whitespace-nowrap text-[10px] lg:text-xs font-black text-sky-800 bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-md self-start inline-flex items-center justify-center text-center">Rate: 0%</span>
+                                </div>
+
+                                <input type="hidden" id="selected-m365-plan" value="none">
+                                <div class="grid grid-cols-3 gap-1.5 bg-white/90 p-1 rounded-xl border border-sky-200/80">
+                                    <button id="btn-m365-none" type="button" onclick="setM365Plan('none')" class="py-2 px-1.5 text-center rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95">
+                                        <span class="block text-xs font-bold leading-tight">None</span>
+                                        <span class="block text-[9.5px] opacity-80 font-medium mt-0.5">Not Added</span>
+                                    </button>
+                                    <button id="btn-m365-personal" type="button" onclick="setM365Plan('personal')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
+                                        <span class="block text-xs font-bold leading-tight">Personal</span>
+                                        <span id="m365-personal-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$89.99</span>
+                                    </button>
+                                    <button id="btn-m365-family" type="button" onclick="setM365Plan('family')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
+                                        <span class="block text-xs font-bold leading-tight">Family</span>
+                                        <span id="m365-family-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$119.99</span>
+                                    </button>
+                                </div>
+
+                                <div id="m365-selected-summary" class="hidden flex items-center justify-between bg-white border border-sky-200 rounded-lg px-2.5 py-1.5 text-[10.5px] lg:text-xs">
+                                    <span id="m365-summary-label" class="font-bold text-slate-700">Added to basket</span>
+                                    <span id="reward-m365" class="font-extrabold text-bb-blue">+$0.00 rewards</span>
                                 </div>
                             </div>
 
@@ -879,9 +937,16 @@
                 <div class="p-3.5 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-2.5">
                     <div class="flex justify-between items-center">
                         <span class="text-[10px] font-extrabold text-emerald-800 uppercase tracking-wider">Instant Savings & Certificates</span>
-                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">3 Active</span>
+                        <span class="text-[9.5px] font-black text-emerald-900 bg-white border border-emerald-200 px-2 py-0.5 rounded-full">4 Active</span>
                     </div>
                     <div class="space-y-2 text-[11px] leading-snug">
+                        <div class="bg-white p-2.5 rounded-xl border border-sky-200">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="font-bold text-slate-900">💻 Microsoft 365 (12-Mo) Bundle</span>
+                                <span class="bg-sky-700 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Dec 11 – Dec 24</span>
+                            </div>
+                            <p class="text-slate-600 mt-0.5">Save <strong>$40</strong> (Plus/Total Members: Personal $59.99 / Family $89.99) or <strong>$10</strong> (Non-Members: Personal $89.99 / Family $119.99) w/ select PC or Apple device.</p>
+                        </div>
                         <div class="bg-white p-2.5 rounded-xl border border-indigo-200">
                             <div class="flex justify-between items-start gap-2">
                                 <span class="font-bold text-slate-900">🎁 $25 Member Bonus Certificate ($500+)</span>
@@ -910,7 +975,7 @@
                 <div class="p-3.5 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-2">
                     <span class="text-[10px] font-extrabold text-amber-900 uppercase tracking-wider block">Credit Card & Redemption</span>
                     <div class="space-y-1.5 text-[11px] leading-snug text-slate-700">
-                        <p>• <strong>Best Buy Credit Card:</strong> 5% back (Existing) or 10% back (New Approved first-day) when not financing.</p>
+                        <p>• <strong>Best Buy Credit Card (🔥 20% Back Promo Dec 14 – Dec 25):</strong> <strong>20% back</strong> (New Approved first-day purchases, 10 pts/$1; <strong>21% total</strong> w/ Plus or Total) or <strong>5% back</strong> (Existing) when using Standard Credit (not financing).</p>
                         <p>• <strong>40% Off Partner eGift Cards (Thru Dec 30):</strong> 300 pts = $5.00 on Starbucks, Sephora, Xbox Cash, AMC, Roblox, Ulta, Panera & more (500 pts = $5.00 standard).</p>
                     </div>
                 </div>
@@ -924,7 +989,7 @@
                     <ul class="space-y-1 text-[11px] text-slate-700 leading-snug">
                         <li>• <strong>24-Mo Storewide:</strong> $699+ (Ends 12/25/26)</li>
                         <li>• <strong>18-Mo Storewide:</strong> $499+ (Ends 12/25/26)</li>
-                        <li>• <strong>12-Mo Storewide:</strong> $299+ (Ends 12/25/26)</li>
+                        <li>• <strong>12-Mo Storewide:</strong> $299+ (Everyday)</li>
                         <li>• <strong>6-Mo Storewide:</strong> $149+ (Ends 12/25/26)</li>
                         <li>• <strong>24-Mo PS5 Console:</strong> $599.99+ (Ends 12/25/26)</li>
                         <li>• <strong>24-Mo Unlocked Phone:</strong> $649+ (Everyday)</li>
@@ -948,13 +1013,22 @@
         const FORCE_KILL = false; 
         let selectedFinancingTitle = null;
 
+        const FINANCING_OFFERS = [
+            { title: "24 Month Financing on Storewide Purchases", min: 699, exp: "12/25/26", tag: "Limited Time" },
+            { title: "18 Month Financing on Storewide Purchases", min: 499, exp: "12/25/26", tag: "Limited Time" },
+            { title: "12 Month Financing on Storewide Purchases", min: 299, exp: "Everyday Offer", tag: "Standard" },
+            { title: "6 Month Financing on Storewide Purchases", min: 149, exp: "12/25/26", tag: "Limited Time" },
+            { title: "24 Month Financing on PlayStation 5 Console Purchases", min: 599.99, exp: "12/25/26", tag: "Limited Time" },
+            { title: "24 Month Financing on Unlocked Phone Purchases", min: 649, exp: "Everyday Offer", tag: "Standard" }
+        ];
+
         // Kill Switch Check - Deactivation Date: December 18, 2026 @ 12:00 AM Local Time
         function checkKillSwitch() {
             const now = new Date();
-            const expirationDate = new Date(2026, 11, 18, 0, 0, 0); // Month 11 = December
-            if (FORCE_KILL || now >= expirationDate) {
-                document.getElementById('kill-switch-screen').classList.remove('hidden');
+            const cutoff = new Date(2026, 11, 18, 0, 0, 0);
+            if (FORCE_KILL || now >= cutoff) {
                 document.getElementById('app-content').classList.add('hidden');
+                document.getElementById('kill-switch-screen').classList.remove('hidden');
             }
         }
         checkKillSwitch();
@@ -1158,6 +1232,11 @@
             handleCardChange();
         }
 
+        function setM365Plan(plan) {
+            document.getElementById('selected-m365-plan').value = plan;
+            calculate();
+        }
+
         function handleCardChange() {
             const cardStatus = document.getElementById('global-card').value;
             const finContainer = document.getElementById('financing-container');
@@ -1194,12 +1273,60 @@
             const plusPromoBoxEl = document.getElementById('plus-promo-container');
             const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
             const cardStatus = document.getElementById('global-card').value;
-            const isFinancing = document.getElementById('global-financing').checked;
+            let isFinancing = document.getElementById('global-financing').checked;
+            const m365Plan = document.getElementById('selected-m365-plan').value;
             
             // Item Dollar Inputs (Clamp at 0 to prevent negative numbers)
             const generalAmt = Math.max(0, parseFloat(document.getElementById('amt-general').value) || 0);
             const appliancesAmt = Math.max(0, parseFloat(document.getElementById('amt-appliances').value) || 0);
             const games5packAmt = Math.max(0, parseFloat(document.getElementById('amt-games-5pack').value) || 0);
+
+            // Microsoft 365 (12-Mo) Bundle Pricing & Savings ($40 Off Members / $10 Off Non-Members • Dec 11 - Dec 24)
+            const m365Discount = hasMembership ? 40.00 : 10.00;
+            const m365PersonalPrice = 99.99 - m365Discount; // $59.99 Member / $89.99 Non-Member
+            const m365FamilyPrice = 129.99 - m365Discount;  // $89.99 Member / $119.99 Non-Member
+
+            let m365Amt = 0;
+            let m365Savings = 0;
+            let m365Label = '';
+            if (m365Plan === 'personal') {
+                m365Amt = m365PersonalPrice;
+                m365Savings = m365Discount;
+                m365Label = 'Microsoft 365 Personal (12-Mo)';
+            } else if (m365Plan === 'family') {
+                m365Amt = m365FamilyPrice;
+                m365Savings = m365Discount;
+                m365Label = 'Microsoft 365 Family (12-Mo)';
+            }
+
+            // Update M365 Badge, Prices & Active Button Styling
+            const m365Badge = document.getElementById('m365-promo-badge');
+            if (hasMembership) {
+                m365Badge.innerText = "SAVE $40 (MEMBER)";
+                m365Badge.className = "bg-bb-blue text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center";
+            } else {
+                m365Badge.innerText = "SAVE $10 (NON-MEMBER)";
+                m365Badge.className = "bg-slate-700 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center";
+            }
+
+            const btnM365None = document.getElementById('btn-m365-none');
+            const btnM365Personal = document.getElementById('btn-m365-personal');
+            const btnM365Family = document.getElementById('btn-m365-family');
+            const personalPriceEl = document.getElementById('m365-personal-price');
+            const familyPriceEl = document.getElementById('m365-family-price');
+
+            personalPriceEl.innerText = `$${m365PersonalPrice.toFixed(2)}`;
+            familyPriceEl.innerText = `$${m365FamilyPrice.toFixed(2)}`;
+
+            const m365ActiveBtn = "py-2 px-1.5 text-center rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95";
+            const m365InactiveBtn = "py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95";
+
+            btnM365None.className = m365Plan === 'none' ? m365ActiveBtn : m365InactiveBtn;
+            btnM365Personal.className = m365Plan === 'personal' ? m365ActiveBtn : m365InactiveBtn;
+            btnM365Family.className = m365Plan === 'family' ? m365ActiveBtn : m365InactiveBtn;
+
+            personalPriceEl.className = m365Plan === 'personal' ? "block text-[10px] font-extrabold text-bb-yellow mt-0.5" : "block text-[10px] font-extrabold text-sky-700 mt-0.5";
+            familyPriceEl.className = m365Plan === 'family' ? "block text-[10px] font-extrabold text-bb-yellow mt-0.5" : "block text-[10px] font-extrabold text-sky-700 mt-0.5";
 
             // Gaming Line Items
             const hasGamersBeta = document.getElementById('toggle-gamers-beta').checked;
@@ -1208,41 +1335,27 @@
                 gamersQrContainer.classList.toggle('hidden', !hasGamersBeta);
             }
 
-            const totalSubtotal = generalAmt + appliancesAmt + games5packAmt;
+            const totalSubtotal = generalAmt + appliancesAmt + games5packAmt + m365Amt;
 
-            // $25 Member Bonus ($500+ Subtotal, Dec 7 - 17, Must Activate Prior to Purchase)
-            const meets500Threshold = totalSubtotal >= 500;
-            const qualifiesMemberBonus25 = isMemberBonus25Checked && hasMembership && meets500Threshold;
-
-            // Strobe the $25 Member Bonus card whenever subtotal >= $500
-            if (meets500Threshold) {
-                memberBonus25BoxEl.classList.add('rewards-glow-active');
-            } else {
-                memberBonus25BoxEl.classList.remove('rewards-glow-active');
+            // Auto-clear selected financing offer if subtotal drops below its minimum
+            if (selectedFinancingTitle) {
+                const selectedOffer = FINANCING_OFFERS.find(o => o.title === selectedFinancingTitle);
+                if (!selectedOffer || totalSubtotal < selectedOffer.min) {
+                    selectedFinancingTitle = null;
+                    const finCheckbox = document.getElementById('global-financing');
+                    if (finCheckbox) finCheckbox.checked = false;
+                    isFinancing = false;
+                    if (cardStatus === 'none') {
+                        const finContainer = document.getElementById('financing-container');
+                        if (finContainer) finContainer.classList.add('hidden');
+                    }
+                }
             }
 
-            // Status pill feedback on the $25 Member Bonus card
-            if (qualifiesMemberBonus25) {
-                memberBonus25StatusPill.innerText = "✓ $25 BONUS APPLIED";
-                memberBonus25StatusPill.className = "bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
-                memberBonus25StatusPill.classList.remove('hidden');
-            } else if (isMemberBonus25Checked && !meets500Threshold) {
-                const remaining = (500 - totalSubtotal).toFixed(2);
-                memberBonus25StatusPill.innerText = `ADD $${remaining} TO REACH $500`;
-                memberBonus25StatusPill.className = "bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
-                memberBonus25StatusPill.classList.remove('hidden');
-            } else if (!isMemberBonus25Checked && meets500Threshold) {
-                memberBonus25StatusPill.innerText = "$500+ ELIGIBLE";
-                memberBonus25StatusPill.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
-                memberBonus25StatusPill.classList.remove('hidden');
-            } else {
-                memberBonus25StatusPill.classList.add('hidden');
-            }
-
-            // Standard Base Credit Card Rate
+            // Determine Credit Card Rate (20% New Approved Promo 12/14 - 12/25, 5% Existing)
             let cardRate = 0;
             if (cardStatus !== 'none' && !isFinancing) {
-                cardRate = (cardStatus === 'new') ? 0.10 : 0.05;
+                cardRate = (cardStatus === 'new') ? 0.20 : 0.05;
             }
 
             // Calculate Effective Rates
@@ -1255,6 +1368,7 @@
             document.getElementById('rate-general').innerText = `Rate: ${formatRate(generalRate)}%`;
             document.getElementById('rate-appliances').innerText = `Rate: ${formatRate(appliancesRate)}%`;
             document.getElementById('rate-games-5pack').innerText = `Rate: ${formatRate(games5packRate)}%`;
+            document.getElementById('rate-m365').innerText = `Rate: ${formatRate(generalRate)}%`;
 
             // Update Active Category Accordion Badges
             let activePromosCount = 0;
@@ -1267,55 +1381,77 @@
             if (hasGamingActive) activePromosCount += (hasGamersBeta ? 1 : 0) + (games5packAmt > 0 ? 1 : 0);
             document.getElementById('badge-dept-gaming').classList.toggle('hidden', !hasGamingActive);
 
+            const hasComputersActive = m365Plan !== 'none';
+            if (hasComputersActive) activePromosCount += 1;
+            document.getElementById('badge-dept-computers').classList.toggle('hidden', !hasComputersActive);
+
             document.getElementById('active-promo-count-badge').innerText = `${activePromosCount} Promo${activePromosCount === 1 ? '' : 's'} Active`;
 
             // Calculate Item Rewards
             const generalReward = generalAmt * generalRate;
             const appliancesReward = appliancesAmt * appliancesRate;
             const games5packReward = games5packAmt * games5packRate;
+            const m365Reward = m365Amt * generalRate;
+
+            const m365SummaryEl = document.getElementById('m365-selected-summary');
+            if (m365Plan !== 'none') {
+                m365SummaryEl.classList.remove('hidden');
+                document.getElementById('m365-summary-label').innerText = `${m365Plan === 'personal' ? 'Personal' : 'Family'} ($${m365Amt.toFixed(2)}) added • -$${m365Savings.toFixed(0)} instant`;
+                document.getElementById('reward-m365').innerText = `+$${m365Reward.toFixed(2)} rewards`;
+            } else {
+                m365SummaryEl.classList.add('hidden');
+            }
 
             // POINT-BASED REWARDS (Converts to Points & Partner eGift Cards)
-            const pointBasedRewards = generalReward + appliancesReward + games5packReward;
-            // DIRECT PROMOTIONAL CERTIFICATES (Issued directly as Best Buy Certificates; Not Reward Points)
-            let directPromoCerts = 0;
-            if (qualifiesMemberBonus25) {
-                directPromoCerts += 25.00;
+            const pointBasedRewards = generalReward + appliancesReward + games5packReward + m365Reward;
+
+            // $25 MEMBER BONUS CERTIFICATE ($500+ PURCHASE • DEC 7 - 17)
+            const qualifiesMemberBonus25 = isMemberBonus25Checked && hasMembership && totalSubtotal >= 500;
+            if (memberBonus25BoxEl) {
+                memberBonus25BoxEl.classList.toggle('rewards-glow-active', totalSubtotal >= 500);
             }
-            if (hasGamersBeta) {
-                directPromoCerts += 5.00;
+            if (memberBonus25StatusPill) {
+                if (qualifiesMemberBonus25) {
+                    memberBonus25StatusPill.innerText = "✓ $25 BONUS APPLIED";
+                    memberBonus25StatusPill.className = "bg-emerald-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                } else if (totalSubtotal >= 500) {
+                    memberBonus25StatusPill.innerText = "$500+ ELIGIBLE";
+                    memberBonus25StatusPill.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                } else if (isMemberBonus25Checked) {
+                    memberBonus25StatusPill.innerText = `ADD $${(500 - totalSubtotal).toFixed(2)} TO REACH $500`;
+                    memberBonus25StatusPill.className = "bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-black px-1.5 py-0.5 rounded uppercase";
+                } else {
+                    memberBonus25StatusPill.className = "hidden";
+                }
             }
 
+            // DIRECT PROMOTIONAL CERTIFICATES (Excluded from Points & Partner eGift Card Conversion)
+            const directPromoCerts = (qualifiesMemberBonus25 ? 25.00 : 0) + (hasGamersBeta ? 5.00 : 0);
             const totalCombinedRewards = pointBasedRewards + directPromoCerts;
 
-            document.getElementById('reward-general').innerText = "$" + generalReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('reward-appliances').innerText = "$" + appliancesReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
-            document.getElementById('reward-games-5pack').innerText = "$" + games5packReward.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+            // Update Line Item Reward Displays
+            document.getElementById('reward-general').innerText = `$${generalReward.toFixed(2)}`;
+            document.getElementById('reward-appliances').innerText = `$${appliancesReward.toFixed(2)}`;
+            document.getElementById('reward-games-5pack').innerText = `$${games5packReward.toFixed(2)}`;
 
-            // Update Sticky Footer Totals & Bonus Certificate Callout Badges
+            // Update Sticky Footer Totals & Glow Pulse ($30+ Rewards Threshold)
             document.getElementById('output-subtotal').innerText = "$" + totalSubtotal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
             document.getElementById('output-rewards').innerText = "$" + totalCombinedRewards.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+            const rewardsBox = document.getElementById('rewards-output-box');
+            const rewardsText = document.getElementById('output-rewards');
+            if (totalCombinedRewards >= 30) {
+                rewardsBox.classList.add('rewards-glow-active');
+                rewardsText.classList.add('rewards-text-pulse');
+            } else {
+                rewardsBox.classList.remove('rewards-glow-active');
+                rewardsText.classList.remove('rewards-text-pulse');
+            }
+
             document.getElementById('bonus-25-callout-badge').classList.toggle('hidden', !qualifiesMemberBonus25);
             document.getElementById('gamers-5-callout-badge').classList.toggle('hidden', !hasGamersBeta);
 
-            // Strobing Glow on Combined Rewards Box when Rewards >= $29.99
-            const rewardsOutputBox = document.getElementById('rewards-output-box');
-            const outputRewardsText = document.getElementById('output-rewards');
-            if (totalCombinedRewards >= 29.99) {
-                rewardsOutputBox.classList.add('rewards-glow-active');
-                outputRewardsText.classList.add('rewards-text-pulse');
-            } else {
-                rewardsOutputBox.classList.remove('rewards-glow-active');
-                outputRewardsText.classList.remove('rewards-text-pulse');
-            }
-
-            // Highlight glow for 50% Off Plus Promo Box when selected
-            if (isPlusPromoChecked) {
-                plusPromoBoxEl.classList.add('rewards-glow-active');
-            } else {
-                plusPromoBoxEl.classList.remove('rewards-glow-active');
-            }
-
-            // UNCONFLATED INSTANT SAVINGS LOGIC (50% Off Plus - no $499.99 minimum required)
+            // UNCONFLATED INSTANT SAVINGS LOGIC (50% Off Plus + Microsoft 365 Bundle)
             const plusDiscountBadge = document.getElementById('plus-discount-badge');
             const footerSavingsBanner = document.getElementById('footer-plus-savings-banner');
             const footerSavingsTitle = document.getElementById('footer-savings-title');
@@ -1327,23 +1463,47 @@
             const presSavingsSubdetail = document.getElementById('pres-savings-subdetail');
             const presSavingsAmount = document.getElementById('pres-savings-amount');
 
+            const plusSavings = isPlusPromoChecked ? 15.00 : 0;
+            const totalInstantSavings = plusSavings + m365Savings;
+
             if (isPlusPromoChecked) {
                 plusDiscountBadge.innerText = "50% OFF PLUS ($15.00 SAVINGS)";
                 plusDiscountBadge.className = "bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider";
                 plusDiscountBadge.classList.remove('hidden');
+            } else {
+                plusDiscountBadge.classList.add('hidden');
+            }
 
+            if (totalInstantSavings > 0) {
                 footerSavingsBanner.classList.remove('hidden');
                 presSavingsRow.classList.remove('hidden');
 
-                footerSavingsTitle.innerText = "My Best Buy Plus™ Membership Savings:";
-                footerSavingsAmount.innerText = "-$15.00 INSTANT";
-                footerSavingsDetail.innerText = "(50% Off $29.99)";
+                if (plusSavings > 0 && m365Savings > 0) {
+                    footerSavingsTitle.innerText = "Combined Instant Savings:";
+                    footerSavingsAmount.innerText = `-$${totalInstantSavings.toFixed(2)} INSTANT`;
+                    footerSavingsDetail.innerText = `(50% Off Plus: -$15.00 + M365 ${m365Plan === 'personal' ? 'Personal' : 'Family'}: -$${m365Savings.toFixed(2)})`;
 
-                presSavingsLabel.innerHTML = `<span>🏷️</span> Instant Member Savings`;
-                presSavingsSubdetail.innerText = "50% Off 1st Year My Best Buy Plus™";
-                presSavingsAmount.innerText = "-$15.00";
+                    presSavingsLabel.innerHTML = `<span>🏷️</span> Combined Instant Savings`;
+                    presSavingsSubdetail.innerText = `50% Off Plus (-$15) + M365 ${m365Plan === 'personal' ? 'Personal' : 'Family'} (-$${m365Savings.toFixed(0)})`;
+                    presSavingsAmount.innerText = `-$${totalInstantSavings.toFixed(2)}`;
+                } else if (plusSavings > 0) {
+                    footerSavingsTitle.innerText = "My Best Buy Plus™ Membership Savings:";
+                    footerSavingsAmount.innerText = "-$15.00 INSTANT";
+                    footerSavingsDetail.innerText = "(50% Off $29.99)";
+
+                    presSavingsLabel.innerHTML = `<span>🏷️</span> Instant Member Savings`;
+                    presSavingsSubdetail.innerText = "50% Off 1st Year My Best Buy Plus™";
+                    presSavingsAmount.innerText = "-$15.00";
+                } else {
+                    footerSavingsTitle.innerText = "Microsoft 365 Bundle Savings:";
+                    footerSavingsAmount.innerText = `-$${m365Savings.toFixed(2)} INSTANT`;
+                    footerSavingsDetail.innerText = `(${hasMembership ? 'Plus/Total Member' : 'Non-Member'} Discount on ${m365Label})`;
+
+                    presSavingsLabel.innerHTML = `<span>🏷️</span> Instant Bundle Savings`;
+                    presSavingsSubdetail.innerText = `${m365Label} (${hasMembership ? 'Member' : 'Non-Member'} Promo)`;
+                    presSavingsAmount.innerText = `-$${m365Savings.toFixed(2)}`;
+                }
             } else {
-                plusDiscountBadge.classList.add('hidden');
                 footerSavingsBanner.classList.add('hidden');
                 presSavingsRow.classList.add('hidden');
             }
@@ -1459,6 +1619,15 @@
                     parts.push(text);
                 }
 
+                if (m365Amt > 0) {
+                    let text = `• 💻 ${m365Label}: $${m365Reward.toFixed(2)}`;
+                    let details = [];
+                    if (hasMembership) details.push("1% Base Member");
+                    if (cardRate > 0) details.push(`${(cardRate*100).toFixed(0)}% Card`);
+                    if (details.length > 0) text += ` (${details.join(' + ')})`;
+                    parts.push(text);
+                }
+
                 if (parts.length > 0) {
                     breakdownBox.classList.remove('hidden');
                     breakdownText.innerHTML = parts.map(p => `<div>${p}</div>`).join('');
@@ -1470,6 +1639,8 @@
                 breakdownBox.classList.add('hidden');
                 breakdownText.innerHTML = '';
             }
+
+            syncFooterPadding();
         }
 
         // Render Financing Cards with Monthly Calculations
@@ -1477,19 +1648,10 @@
             const container = document.getElementById('financing-options-list');
             if (!container) return;
 
-            const offers = [
-                { title: "24 Month Financing on Storewide Purchases", min: 699, exp: "12/25/26", tag: "Limited Time" },
-                { title: "18 Month Financing on Storewide Purchases", min: 499, exp: "12/25/26", tag: "Limited Time" },
-                { title: "12 Month Financing on Storewide Purchases", min: 299, exp: "12/25/26", tag: "Limited Time" },
-                { title: "6 Month Financing on Storewide Purchases", min: 149, exp: "12/25/26", tag: "Limited Time" },
-                { title: "24 Month Financing on PlayStation 5 Console Purchases", min: 599.99, exp: "12/25/26", tag: "Limited Time" },
-                { title: "24 Month Financing on Unlocked Phone Purchases", min: 649, exp: "Everyday Offer", tag: "Standard" }
-            ];
-
             let html = "";
-            offers.forEach(o => {
+            FINANCING_OFFERS.forEach(o => {
                 const qualifies = subtotal >= o.min;
-                const isSelectedPitch = selectedFinancingTitle === o.title;
+                const isSelectedPitch = qualifies && selectedFinancingTitle === o.title;
                 
                 const matchTerm = o.title.match(/(\d+)\s*Month/i);
                 const termMonths = matchTerm ? parseInt(matchTerm[1], 10) : 12;
@@ -1513,17 +1675,20 @@
                     }
 
                     const safeTitle = o.title.replace(/'/g, "\\'");
+                    const clickAttr = qualifies ? `onclick="selectFinancingOffer('${safeTitle}')"` : '';
+                    const cursorClass = qualifies ? 'cursor-pointer' : 'cursor-default';
                     const minFormatted = o.min % 1 === 0 ? o.min.toLocaleString() : o.min.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                    const expLabel = o.exp === "Everyday Offer" ? "Everyday Offer" : `Ends: ${o.exp}`;
 
                     html += `
-                        <div onclick="selectFinancingOffer('${safeTitle}')" class="p-2.5 rounded-xl border transition-all cursor-pointer relative ${cardStyleClass} flex justify-between items-center gap-2">
+                        <div ${clickAttr} class="p-2.5 rounded-xl border transition-all ${cursorClass} relative ${cardStyleClass} flex justify-between items-center gap-2">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="${qualifies ? 'bg-bb-blue text-white' : 'bg-slate-400 text-white'} text-[9px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">${o.tag}</span>
                                     ${isSelectedPitch ? '<span class="bg-bb-yellow text-slate-950 text-[9px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 shadow-sm">★ Offer Selected</span>' : ''}
                                     <p class="text-xs font-bold text-slate-900 leading-tight">${o.title}</p>
                                 </div>
-                                <p class="text-[10px] text-slate-500 mt-0.5 font-medium">$${minFormatted} minimum • Ends: ${o.exp}</p>
+                                <p class="text-[10px] text-slate-500 mt-0.5 font-medium">$${minFormatted} minimum • ${expLabel}</p>
                             </div>
                             <div class="flex flex-col items-end gap-1 shrink-0">
                                 <span class="text-[10px] font-black px-2 py-0.5 rounded-md shrink-0 ${qualifies ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-200 text-slate-600'} whitespace-nowrap">
@@ -1559,6 +1724,7 @@
             document.getElementById('amt-general').value = '';
             document.getElementById('amt-appliances').value = '';
             document.getElementById('amt-games-5pack').value = '';
+            document.getElementById('selected-m365-plan').value = 'none';
 
             document.getElementById('toggle-gamers-beta').checked = false;
 
@@ -1678,9 +1844,32 @@
             } catch (err) {
                 // Ignore storage quota/privacy mode errors
             }
+            syncFooterPadding();
+        }
+
+        // Dynamically sync body bottom padding with the sticky footer's live height
+        function syncFooterPadding() {
+            const footer = document.getElementById('sticky-results-footer');
+            if (!footer) return;
+            const height = footer.offsetHeight;
+            if (height > 0) {
+                document.body.style.paddingBottom = `${height + 24}px`;
+            }
+        }
+
+        function initFooterPaddingSync() {
+            const footer = document.getElementById('sticky-results-footer');
+            if (!footer) return;
+            syncFooterPadding();
+            if (typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(() => syncFooterPadding());
+                observer.observe(footer);
+            }
+            window.addEventListener('resize', syncFooterPadding);
         }
 
         // Initialize Application
+        initFooterPaddingSync();
         initPwaSupport();
         handleCardChange();
         calculate();
