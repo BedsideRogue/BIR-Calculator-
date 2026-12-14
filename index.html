@@ -408,7 +408,7 @@
                                 <span class="text-base">💻</span>
                                 <div>
                                     <h3 class="text-xs lg:text-sm font-bold text-slate-900">PC & Software</h3>
-                                    <p class="text-[10px] text-slate-500 font-medium">Microsoft 365 Bundle ($40 Off Member / $10 Off Non-Member)</p>
+                                    <p class="text-[10px] text-slate-500 font-medium">Microsoft 365 Bundle ($40 Off Member / $20 Off Non-Member)</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
@@ -423,7 +423,7 @@
                                 <div class="flex justify-between items-start gap-2">
                                     <div class="min-w-0 flex-1">
                                         <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                            <span id="m365-promo-badge" class="bg-slate-700 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">SAVE $10 (NON-MEMBER)</span>
+                                            <span id="m365-promo-badge" class="bg-slate-700 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center">SAVE $20 (NON-MEMBER)</span>
                                             <span class="text-xs lg:text-sm font-bold text-slate-900 leading-snug break-words">Microsoft 365 (12-Mo) Bundle</span>
                                         </div>
                                         <p class="text-[10px] lg:text-xs text-sky-900 font-medium leading-snug break-words">With purchase of select PC or Apple device • Same receipt • Valid Dec 11 – Dec 24</p>
@@ -439,11 +439,11 @@
                                     </button>
                                     <button id="btn-m365-personal" type="button" onclick="setM365Plan('personal')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
                                         <span class="block text-xs font-bold leading-tight">Personal</span>
-                                        <span id="m365-personal-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$89.99</span>
+                                        <span id="m365-personal-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$79.99</span>
                                     </button>
                                     <button id="btn-m365-family" type="button" onclick="setM365Plan('family')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
                                         <span class="block text-xs font-bold leading-tight">Family</span>
-                                        <span id="m365-family-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$119.99</span>
+                                        <span id="m365-family-price" class="block text-[10px] font-extrabold text-sky-700 mt-0.5">$109.99</span>
                                     </button>
                                 </div>
 
@@ -945,7 +945,7 @@
                                 <span class="font-bold text-slate-900">💻 Microsoft 365 (12-Mo) Bundle</span>
                                 <span class="bg-sky-700 text-white text-[8.5px] font-black px-1.5 py-0.5 rounded uppercase shrink-0">Dec 11 – Dec 24</span>
                             </div>
-                            <p class="text-slate-600 mt-0.5">Save <strong>$40</strong> (Plus/Total Members: Personal $59.99 / Family $89.99) or <strong>$10</strong> (Non-Members: Personal $89.99 / Family $119.99) w/ select PC or Apple device.</p>
+                            <p class="text-slate-600 mt-0.5">Save <strong>$40</strong> (Plus/Total Members: Personal $59.99 / Family $89.99) or <strong>$20</strong> (Non-Members: Personal $79.99 / Family $109.99) w/ select PC or Apple device.</p>
                         </div>
                         <div class="bg-white p-2.5 rounded-xl border border-indigo-200">
                             <div class="flex justify-between items-start gap-2">
@@ -1281,10 +1281,10 @@
             const appliancesAmt = Math.max(0, parseFloat(document.getElementById('amt-appliances').value) || 0);
             const games5packAmt = Math.max(0, parseFloat(document.getElementById('amt-games-5pack').value) || 0);
 
-            // Microsoft 365 (12-Mo) Bundle Pricing & Savings ($40 Off Members / $10 Off Non-Members • Dec 11 - Dec 24)
-            const m365Discount = hasMembership ? 40.00 : 10.00;
-            const m365PersonalPrice = 99.99 - m365Discount; // $59.99 Member / $89.99 Non-Member
-            const m365FamilyPrice = 129.99 - m365Discount;  // $89.99 Member / $119.99 Non-Member
+            // Microsoft 365 (12-Mo) Bundle Pricing & Savings ($40 Off Members / $20 Off Non-Members • Dec 11 - Dec 24)
+            const m365Discount = hasMembership ? 40.00 : 20.00;
+            const m365PersonalPrice = 99.99 - m365Discount; // $59.99 Member / $79.99 Non-Member
+            const m365FamilyPrice = 129.99 - m365Discount;  // $89.99 Member / $109.99 Non-Member
 
             let m365Amt = 0;
             let m365Savings = 0;
@@ -1305,7 +1305,7 @@
                 m365Badge.innerText = "SAVE $40 (MEMBER)";
                 m365Badge.className = "bg-bb-blue text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center";
             } else {
-                m365Badge.innerText = "SAVE $10 (NON-MEMBER)";
+                m365Badge.innerText = "SAVE $20 (NON-MEMBER)";
                 m365Badge.className = "bg-slate-700 text-white text-[9px] lg:text-[10px] font-black px-1.5 py-0.5 rounded uppercase shrink-0 inline-flex items-center justify-center text-center";
             }
 
