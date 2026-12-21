@@ -82,6 +82,24 @@
 
         .barcode-scan-card svg { max-width: 100%; height: auto; margin: 0 auto; display: block; }
 
+        /* Welcome Modal Animated Toggle Walkthrough */
+        @keyframes introTapRing {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 128, 37, 0.85); }
+            50% { box-shadow: 0 0 0 5px rgba(245, 128, 37, 0); }
+        }
+        @keyframes introTapBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            45% { transform: translateY(-2px) scale(0.92); }
+            65% { transform: translateY(1px) scale(1.04); }
+        }
+        @keyframes introFadeSlide {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .intro-tap-target { animation: introTapRing 1.35s infinite ease-out; }
+        .intro-tap-hand { display: inline-block; animation: introTapBounce 1.35s infinite ease-in-out; }
+        .intro-step-anim { animation: introFadeSlide 0.24s ease-out; }
+
         /* =====================================================================
            MULTI-DEVICE FLUID SCALING (Cover Screens -> Phones -> Foldables -> Tablets -> Desktop)
            - Preserves exact 16px root on S26 Ultra (412px+), Pro Max, Foldables Unfolded, 13" Tablets & Desktop
@@ -892,51 +910,139 @@
         </div>
     </div>
 
-    <!-- FIRST-LOAD SERVICES CALC INTRO MODAL -->
-    <div id="services-intro-modal" onclick="if(event.target === this) dismissServicesIntroModal(false)" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[90vh]">
-            <div class="bg-gs-black text-white p-5 border-b-2 border-gs-orange shrink-0">
+    <!-- FIRST-LOAD SERVICES CALC INTRO MODAL (Animated Toggle Walkthrough) -->
+    <div id="services-intro-modal" onclick="if(event.target === this) dismissServicesIntroModal(false)" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-slate-700 flex flex-col max-h-[92vh]">
+            <div class="bg-gradient-to-r from-[#0046be] via-[#0b2a66] to-[#141517] text-white p-4 sm:p-5 border-b-2 border-gs-orange shrink-0">
                 <div class="flex justify-between items-center gap-2">
-                    <div class="flex items-center gap-2">
-                        <span class="bg-gs-orange text-white text-[11px] font-black px-2 py-0.5 rounded uppercase tracking-wider">NEW</span>
-                        <span class="text-xs font-extrabold text-neutral-300 uppercase tracking-wider">Services Calc</span>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="bg-bb-yellow text-slate-950 text-[10.5px] font-black px-2 py-0.5 rounded uppercase tracking-wider">BUILT RIGHT IN</span>
+                        <span class="text-xs font-extrabold text-blue-100 uppercase tracking-wider">Same Page • 2 Views</span>
                     </div>
-                    <button type="button" aria-label="Close Services Calc introduction" onclick="dismissServicesIntroModal(false)" class="w-8 h-8 rounded-full bg-gs-charcoal hover:bg-neutral-700 text-neutral-300 font-bold flex items-center justify-center text-base cursor-pointer">✕</button>
+                    <button type="button" aria-label="Close Services Calc walkthrough" onclick="dismissServicesIntroModal(false)" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center text-base cursor-pointer shrink-0">✕</button>
                 </div>
-                <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-2.5 leading-tight">Introducing Services Calc</h2>
-                <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed">Build Geek Squad In-Home & In-Store Services quotes right alongside your BIR Calculator—then toggle seamlessly between both tools.</p>
+                <h2 class="text-lg sm:text-xl font-black tracking-tight mt-2 leading-tight">Services Calc Is Now Built Into This Page</h2>
+                <p class="text-xs sm:text-[13px] text-blue-100/90 mt-1 leading-snug">No separate app or website—just flip the toggle at the top of the page anytime. Your totals stay synced.</p>
             </div>
 
-            <div class="p-5 space-y-3 overflow-y-auto">
-                <div class="p-3 bg-neutral-50 rounded-2xl border border-neutral-200 flex items-start gap-3">
-                    <span class="text-lg leading-none mt-0.5 shrink-0">⚙️</span>
-                    <div class="min-w-0">
-                        <p class="text-sm font-extrabold text-neutral-900">Smart SKU Resolution</p>
-                        <p class="text-xs text-neutral-600 leading-snug mt-0.5">Automatically resolves Parent vs. Add-On SKUs across Home Theater (including mixed-size TVs), Smart Home, PC & Wi-Fi, and In-Store Services.</p>
+            <div class="p-4 sm:p-5 space-y-3 overflow-y-auto">
+                <!-- ANIMATED MINI-APP TOGGLE PREVIEW (Auto-loops & Clickable) -->
+                <div id="intro-demo-frame" class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-slate-100">
+                    <!-- Mini Top Header (Transitions Blue <-> Geek Squad Black/Orange) -->
+                    <div id="intro-demo-header" class="bg-bb-blue text-white p-2.5 space-y-2 transition-colors duration-300">
+                        <div class="flex items-center justify-between gap-2">
+                            <span id="intro-demo-badge" class="bg-bb-yellow text-slate-950 text-[9.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider transition-colors duration-300">BIR Calculator</span>
+                            <span class="text-[10px] font-bold text-white/80 uppercase tracking-wider">Top of Page</span>
+                        </div>
+                        <!-- Simulated Mode Switcher Bar -->
+                        <div id="intro-demo-top-bar" class="bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 border border-white/15 transition-colors duration-300">
+                            <button id="intro-mock-tab-calc" type="button" onclick="setIntroDemoStep(0, true)" class="py-1.5 px-2 rounded-lg text-xs font-black whitespace-nowrap flex items-center justify-center gap-1 bg-white text-bb-blue shadow-sm transition-all duration-300 cursor-pointer">
+                                <span>🧮</span><span>BIR Calculator</span>
+                            </button>
+                            <button id="intro-mock-tab-svc" type="button" onclick="setIntroDemoStep(1, true)" class="relative py-1.5 px-2 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1 text-blue-100 transition-all duration-300 cursor-pointer">
+                                <span>🛡️</span><span>Services Calc</span>
+                                <span id="intro-tap-top-svc" class="hidden absolute -bottom-2.5 right-1.5 bg-gs-orange text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-full shadow-md border border-white leading-none pointer-events-none">
+                                    <span class="intro-tap-hand">👆</span> Tap
+                                </span>
+                            </button>
+                        </div>
                     </div>
-                </div>
-                <div class="p-3 bg-neutral-50 rounded-2xl border border-neutral-200 flex items-start gap-3">
-                    <span class="text-lg leading-none mt-0.5 shrink-0">🏁</span>
-                    <div class="min-w-0">
-                        <p class="text-sm font-extrabold text-neutral-900">One-Tap POS Scan Sheet</p>
-                        <p class="text-xs text-neutral-600 leading-snug mt-0.5">Generates scannable Code 128 barcodes for every service in the basket.</p>
-                    </div>
-                </div>
-                <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200 flex items-start gap-3">
-                    <span class="text-lg leading-none mt-0.5 shrink-0">🔄</span>
-                    <div class="min-w-0">
-                        <p class="text-sm font-extrabold text-blue-950">Synced to BIR Calculator</p>
-                        <p class="text-xs text-blue-900/80 leading-snug mt-0.5">Service totals, rewards, 0% financing offers, Total Member savings, and Present Mode all update together automatically.</p>
+
+                    <!-- Mini View Stage -->
+                    <div class="p-2.5 space-y-2">
+                        <!-- Step 0 Stage: BIR Calculator View -->
+                        <div id="intro-stage-calc" class="intro-step-anim bg-white rounded-xl border border-slate-200 p-2.5 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-slate-800">🧮 BIR Calculator View</span>
+                                <span class="text-[10px] font-bold text-bb-blue bg-blue-50 px-1.5 py-0.5 rounded-full">Rewards & 0% Financing</span>
+                            </div>
+                            <p class="text-[11.5px] text-slate-600 leading-snug">Tap <strong>Services Calc</strong> in the top bar anytime to build Geek Squad service quotes without leaving this page.</p>
+                        </div>
+
+                        <!-- Steps 1 & 2 Stage: Services Calc Channel Switcher -->
+                        <div id="intro-stage-services" class="hidden intro-step-anim bg-gs-black rounded-xl border border-neutral-800 p-2.5 space-y-2 text-white">
+                            <!-- Simulated In-Home vs In-Store Switcher -->
+                            <div class="grid grid-cols-2 gap-1 bg-black/50 p-1 rounded-lg border border-neutral-800">
+                                <button id="intro-mock-ch-inhome" type="button" onclick="setIntroDemoStep(1, true)" class="relative py-1.5 px-1.5 rounded-md text-[11.5px] font-black whitespace-nowrap flex items-center justify-center gap-1 bg-white text-slate-950 shadow-sm transition-all duration-300 cursor-pointer">
+                                    <span>🏠</span><span>In-Home Services</span>
+                                </button>
+                                <button id="intro-mock-ch-instore" type="button" onclick="setIntroDemoStep(2, true)" class="relative py-1.5 px-1.5 rounded-md text-[11.5px] font-bold whitespace-nowrap flex items-center justify-center gap-1 text-slate-300 transition-all duration-300 cursor-pointer">
+                                    <span>🏪</span><span>In-Store Services</span>
+                                    <span id="intro-tap-ch-instore" class="hidden absolute -bottom-2.5 right-1 bg-gs-orange text-white text-[9.5px] font-black px-1.5 py-0.5 rounded-full shadow-md border border-white leading-none pointer-events-none">
+                                        <span class="intro-tap-hand">👆</span> Tap
+                                    </span>
+                                </button>
+                            </div>
+
+                            <!-- Sub-Preview for Step 1 (In-Home) -->
+                            <div id="intro-sub-inhome" class="intro-step-anim space-y-1.5 pt-1.5">
+                                <div class="grid grid-cols-3 gap-1 text-center">
+                                    <span class="bg-gs-orange text-white text-[10px] sm:text-[10.5px] font-black py-1 px-1 rounded-md whitespace-nowrap truncate"><span class="hide-emoji-subtab">📺 </span>Home Theater</span>
+                                    <span class="bg-gs-charcoal text-neutral-300 text-[10px] sm:text-[10.5px] font-bold py-1 px-1 rounded-md whitespace-nowrap truncate"><span class="hide-emoji-subtab">💻 </span>PC & Wi-Fi</span>
+                                    <span class="bg-gs-charcoal text-neutral-300 text-[10px] sm:text-[10.5px] font-bold py-1 px-1 rounded-md whitespace-nowrap truncate"><span class="hide-emoji-subtab">🏠 </span>Smart Home</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-300 leading-snug">Auto Parent/Add-On SKUs, mixed-size TVs & scannable POS barcodes.</p>
+                            </div>
+
+                            <!-- Sub-Preview for Step 2 (In-Store) -->
+                            <div id="intro-sub-instore" class="hidden intro-step-anim space-y-1.5 pt-1.5">
+                                <div class="flex items-center gap-1 flex-wrap">
+                                    <span class="bg-white/10 border border-white/15 text-white text-[10.5px] font-bold py-0.5 px-2 rounded-md">⚡ Common Floor Services</span>
+                                    <span class="bg-gs-orange/20 border border-gs-orange/40 text-gs-orange text-[10.5px] font-black py-0.5 px-2 rounded-md">🛡️ Total Member Discounts</span>
+                                </div>
+                                <p class="text-[11px] text-neutral-300 leading-snug">Quick PC Setup, Device Setup, Shields, Data Backup, AI & Family Safety.</p>
+                            </div>
+                        </div>
+
+                        <!-- Always-Synced Strip -->
+                        <div class="bg-blue-50/90 border border-blue-200 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-blue-950 flex items-center gap-1"><span>🔄</span><span>Always Synced Together</span></span>
+                            <span class="text-[10.5px] font-bold text-blue-800 whitespace-nowrap">Total • Rewards • 0% Fin</span>
+                        </div>
                     </div>
                 </div>
 
-                <div class="pt-1.5 space-y-2">
+                <!-- Step Indicator Pills & Caption -->
+                <div class="space-y-1.5">
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button id="intro-step-pill-0" type="button" onclick="setIntroDemoStep(0, true)" class="py-1.5 px-1.5 rounded-lg text-[11px] font-black whitespace-nowrap border transition cursor-pointer bg-bb-blue text-white border-bb-blue">1. Top Toggle</button>
+                        <button id="intro-step-pill-1" type="button" onclick="setIntroDemoStep(1, true)" class="py-1.5 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap border transition cursor-pointer bg-slate-100 text-slate-600 border-slate-200">2. In-Home</button>
+                        <button id="intro-step-pill-2" type="button" onclick="setIntroDemoStep(2, true)" class="py-1.5 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap border transition cursor-pointer bg-slate-100 text-slate-600 border-slate-200">3. In-Store</button>
+                    </div>
+                    <p id="intro-demo-caption" class="text-xs text-slate-600 text-center leading-snug min-h-[2.25rem] flex items-center justify-center px-1"></p>
+                </div>
+
+                <div class="pt-0.5 space-y-2">
                     <button id="btn-intro-try-services" type="button" onclick="dismissServicesIntroModal(true)" class="w-full py-3 bg-gs-orange hover:bg-orange-600 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition active:scale-95">
-                        <span>🛡️</span><span>Try Services Calc →</span>
+                        <span>🛡️</span><span>Open Services Calc Tab</span>
                     </button>
                     <button id="btn-intro-stay-calc" type="button" onclick="dismissServicesIntroModal(false)" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl cursor-pointer transition active:scale-95">
-                        Stay on BIR Calculator
+                        Got It — Stay on BIR Calculator
                     </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADVANCED TV BUNDLE DEMO REMINDER MODAL -->
+    <div id="adv-demo-reminder-modal" onclick="if(event.target === this) closeAdvDemoReminderModal()" class="hidden fixed inset-0 bg-slate-950/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[90vh]">
+            <div class="bg-gs-black text-white p-4 sm:p-5 border-b-2 border-gs-orange shrink-0">
+                <div class="flex justify-between items-center gap-2">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="bg-emerald-500 text-slate-950 text-[10.5px] font-black px-2 py-0.5 rounded uppercase tracking-wider">ALREADY INCLUDED</span>
+                        <span class="text-xs font-extrabold text-neutral-300 uppercase tracking-wider">Advanced TV Bundle</span>
+                    </div>
+                    <button type="button" aria-label="Close bundle reminder" onclick="closeAdvDemoReminderModal()" class="w-8 h-8 rounded-full bg-gs-charcoal hover:bg-neutral-700 text-neutral-300 font-bold flex items-center justify-center text-base cursor-pointer shrink-0">✕</button>
+                </div>
+                <h2 id="adv-demo-modal-title" class="text-lg sm:text-xl font-black tracking-tight mt-2 leading-tight">Video Device Config & Demo Included</h2>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4 overflow-y-auto">
+                <div class="p-3 bg-emerald-50 border border-emerald-200 rounded-2xl text-sm text-emerald-950 leading-relaxed" id="adv-demo-modal-body"></div>
+                <div class="space-y-2">
+                    <button id="btn-adv-demo-primary" type="button" onclick="handleAdvDemoModalAction('primary')" class="w-full py-3 bg-gs-orange hover:bg-orange-600 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-md cursor-pointer transition active:scale-95"></button>
+                    <button id="btn-adv-demo-secondary" type="button" onclick="handleAdvDemoModalAction('secondary')" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm rounded-xl cursor-pointer transition active:scale-95"></button>
                 </div>
             </div>
         </div>
@@ -951,7 +1057,7 @@
     <script>
         const SHARE_TARGET_URL = "https://tdweyd.s.gy/BIRCal";
         const FORCE_KILL = false;
-        const SERVICES_INTRO_STORAGE_KEY = 'bir_services_intro_seen_v1';
+        const SERVICES_INTRO_STORAGE_KEY = 'bir_services_intro_seen_v2';
 
         // Global State
         let currentAppMode = 'calc';          // 'calc' | 'services'
@@ -1216,6 +1322,9 @@
 
                     <div class="pt-1 space-y-2">
                         <p class="text-xs font-black uppercase text-neutral-400 tracking-wider">TV Add-Ons & Accessories</p>
+                        <div id="ht-demo-bundle-note" class="hidden p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 font-semibold leading-snug">
+                            ✓ ${SD.meta.advBundleDemoNote}
+                        </div>
                         ${(SD.tvAddons || []).map(item => renderCheckRow(item)).join('')}
                     </div>
 
@@ -1453,10 +1562,62 @@
             updateServices();
         }
 
+        let advDemoModalMode = null;
+
+        function hasAdvancedTvBundle() {
+            return selectedTvTier === 'adv'
+                || (svcQty.addAdv_55 || 0) > 0
+                || (svcQty['addAdv_56-90'] || 0) > 0
+                || (svcQty.addAdv_91 || 0) > 0;
+        }
+
+        function openAdvDemoReminderModal(mode) {
+            advDemoModalMode = mode;
+            const modal = document.getElementById('adv-demo-reminder-modal');
+            const body = document.getElementById('adv-demo-modal-body');
+            const primaryBtn = document.getElementById('btn-adv-demo-primary');
+            const secondaryBtn = document.getElementById('btn-adv-demo-secondary');
+            if (!modal || !body || !primaryBtn || !secondaryBtn) return;
+
+            if (mode === 'adding_demo') {
+                body.innerHTML = '<strong>Video Device Configuration & Demo</strong> is already included with the <strong>Advanced TV & Soundbar Install Bundle ($499.99)</strong>.<br><br>Only add <strong>Add-On Video Device Config & Demo ($90.00)</strong> if you need setup & demo for an <strong>additional TV</strong>.';
+                primaryBtn.innerText = 'Add for Additional TV (+$90.00)';
+                secondaryBtn.innerText = 'Keep Included Only';
+            } else {
+                body.innerHTML = 'You currently have <strong>Video Device Configuration & Demo</strong> in your quote, which is <strong>already included</strong> with the <strong>Advanced TV & Soundbar Install Bundle ($499.99)</strong>.<br><br>Keep the extra Add-On SKU ($90.00) only if you need configuration & demo for an <strong>additional TV</strong>.';
+                primaryBtn.innerText = 'Remove Duplicate Demo SKU';
+                secondaryBtn.innerText = 'Keep for Additional TV(s)';
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeAdvDemoReminderModal() {
+            advDemoModalMode = null;
+            const modal = document.getElementById('adv-demo-reminder-modal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleAdvDemoModalAction(which) {
+            const mode = advDemoModalMode;
+            closeAdvDemoReminderModal();
+            if (mode === 'adding_demo' && which === 'primary') {
+                adjustQty('ht-demo', 1, true);
+            } else if (mode === 'selected_bundle' && which === 'primary') {
+                svcQty['ht-demo'] = 0;
+                const el = document.getElementById('qty-val-ht-demo');
+                if (el) el.innerText = '0';
+                updateServices();
+            }
+        }
+
         function setTvTier(tier) {
+            const hadAdv = hasAdvancedTvBundle();
             selectedTvTier = tier;
             renderTvTierButtons();
             updateServices();
+            if (tier === 'adv' && !hadAdv && (svcQty['ht-demo'] || 0) > 0) {
+                openAdvDemoReminderModal('selected_bundle');
+            }
         }
 
         function toggleInHomeOnlySkus(show) {
@@ -1496,9 +1657,14 @@
             svcSelects[key] = val;
             updateServices();
         }
-        function adjustQty(key, delta) {
+        function adjustQty(key, delta, skipAdvDemoPrompt = false) {
             const SD = window.SERVICES_DATA;
             const sbKeys = (SD && SD.soundbarItems ? SD.soundbarItems.map(s => s.key) : []);
+            const hadAdv = hasAdvancedTvBundle();
+            if (!skipAdvDemoPrompt && key === 'ht-demo' && delta > 0 && (svcQty['ht-demo'] || 0) === 0 && hadAdv) {
+                openAdvDemoReminderModal('adding_demo');
+                return;
+            }
             const maxQ = qtyMaxMap[key];
             let next = Math.max(0, (svcQty[key] || 0) + delta);
             if (typeof maxQ === 'number') next = Math.min(maxQ, next);
@@ -1510,6 +1676,9 @@
             const el = document.getElementById('qty-val-' + key);
             if (el) el.innerText = String(next);
             updateServices();
+            if (!skipAdvDemoPrompt && key.startsWith('addAdv_') && delta > 0 && !hadAdv && hasAdvancedTvBundle() && (svcQty['ht-demo'] || 0) > 0) {
+                openAdvDemoReminderModal('selected_bundle');
+            }
         }
         function applyAtmos(s5, s2) {
             svcQty.spk5 = Math.min(qtyMaxMap.spk5 || 3, Math.max(0, s5));
@@ -1660,9 +1829,11 @@
             // =================================================================
             // 1A. HOME THEATER & SMART HOME PARENTS & FLEX (Backend: ht_sh / third_party)
             // =================================================================
-            const isAdvBundle = selectedTvTier === 'adv';
+            const isAdvBundle = hasAdvancedTvBundle();
             const sbBundleNote = document.getElementById('ht-sb-bundle-note');
             if (sbBundleNote) sbBundleNote.classList.toggle('hidden', !isAdvBundle);
+            const demoBundleNote = document.getElementById('ht-demo-bundle-note');
+            if (demoBundleNote) demoBundleNote.classList.toggle('hidden', !isAdvBundle);
 
             // Primary TV Tier
             if (selectedTvTier !== 'none' && SD.tvMatrix[selectedTvTier]) {
@@ -1807,6 +1978,9 @@
                     }
                 } else {
                     pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                }
+                if (item.id === 'ht-demo' && isAdvBundle && SD.guardrails.advBundleDemoIncluded) {
+                    guardrails.push(SD.guardrails.advBundleDemoIncluded);
                 }
             });
 
@@ -2727,11 +2901,120 @@
             syncFooterPadding();
         }
 
-        // First-Load Services Calc Intro Modal
+        // First-Load Services Calc Intro Modal (Animated Toggle Walkthrough)
+        let introDemoStep = 0;
+        let introDemoTimer = null;
+        const INTRO_DEMO_CAPTIONS = [
+            'Use the top switcher bar anytime to flip between BIR Calculator and Services Calc on this same page.',
+            'Inside Services Calc, start in In-Home Services for Home Theater, PC & Wi-Fi, and Smart Home quotes.',
+            'Tap In-Store Services right below the header for quick PC Setup, Shields, Data Backup & Total Member savings.'
+        ];
+
+        function stopIntroDemoAnimation() {
+            if (introDemoTimer) {
+                clearInterval(introDemoTimer);
+                introDemoTimer = null;
+            }
+        }
+
+        function setIntroDemoStep(step, resetTimer = false) {
+            introDemoStep = ((step % 3) + 3) % 3;
+            const isSvc = introDemoStep > 0;
+            const isInStore = introDemoStep === 2;
+
+            const hdr = document.getElementById('intro-demo-header');
+            const badge = document.getElementById('intro-demo-badge');
+            const topBar = document.getElementById('intro-demo-top-bar');
+            const tabCalc = document.getElementById('intro-mock-tab-calc');
+            const tabSvc = document.getElementById('intro-mock-tab-svc');
+            const tapTopSvc = document.getElementById('intro-tap-top-svc');
+            const stageCalc = document.getElementById('intro-stage-calc');
+            const stageSvc = document.getElementById('intro-stage-services');
+            const chInHome = document.getElementById('intro-mock-ch-inhome');
+            const chInStore = document.getElementById('intro-mock-ch-instore');
+            const tapChInStore = document.getElementById('intro-tap-ch-instore');
+            const subInHome = document.getElementById('intro-sub-inhome');
+            const subInStore = document.getElementById('intro-sub-instore');
+            const caption = document.getElementById('intro-demo-caption');
+
+            if (hdr) {
+                hdr.className = isSvc
+                    ? 'bg-gs-black text-white p-2.5 space-y-2 border-b-2 border-gs-orange transition-colors duration-300'
+                    : 'bg-bb-blue text-white p-2.5 space-y-2 transition-colors duration-300';
+            }
+            if (badge) {
+                badge.className = isSvc
+                    ? 'bg-gs-orange text-white text-[9.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider transition-colors duration-300'
+                    : 'bg-bb-yellow text-slate-950 text-[9.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider transition-colors duration-300';
+                badge.innerText = isSvc ? 'Geek Squad' : 'BIR Calculator';
+            }
+            if (topBar) {
+                topBar.className = isSvc
+                    ? 'bg-gs-charcoal p-1 rounded-xl grid grid-cols-2 gap-1 border border-neutral-800 transition-colors duration-300'
+                    : 'bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 border border-white/15 transition-colors duration-300';
+            }
+            if (tabCalc) {
+                tabCalc.className = isSvc
+                    ? 'py-1.5 px-2 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 transition-all duration-300 cursor-pointer'
+                    : 'py-1.5 px-2 rounded-lg text-xs font-black whitespace-nowrap flex items-center justify-center gap-1 bg-white text-bb-blue shadow-sm transition-all duration-300 cursor-pointer';
+            }
+            if (tabSvc) {
+                tabSvc.className = isSvc
+                    ? 'relative py-1.5 px-2 rounded-lg text-xs font-black whitespace-nowrap flex items-center justify-center gap-1 bg-gs-orange text-white shadow-sm transition-all duration-300 cursor-pointer'
+                    : 'relative py-1.5 px-2 rounded-lg text-xs font-bold whitespace-nowrap flex items-center justify-center gap-1 text-white bg-white/10 border border-gs-orange/80 intro-tap-target transition-all duration-300 cursor-pointer';
+            }
+            if (tapTopSvc) tapTopSvc.classList.toggle('hidden', isSvc);
+            if (stageCalc) stageCalc.classList.toggle('hidden', isSvc);
+            if (stageSvc) stageSvc.classList.toggle('hidden', !isSvc);
+
+            if (chInHome) {
+                chInHome.className = !isInStore
+                    ? 'relative py-1.5 px-1.5 rounded-md text-[11.5px] font-black whitespace-nowrap flex items-center justify-center gap-1 bg-white text-slate-950 shadow-sm transition-all duration-300 cursor-pointer'
+                    : 'relative py-1.5 px-1.5 rounded-md text-[11.5px] font-bold whitespace-nowrap flex items-center justify-center gap-1 text-slate-300 hover:bg-white/10 transition-all duration-300 cursor-pointer';
+            }
+            if (chInStore) {
+                chInStore.className = isInStore
+                    ? 'relative py-1.5 px-1.5 rounded-md text-[11.5px] font-black whitespace-nowrap flex items-center justify-center gap-1 bg-white text-slate-950 shadow-sm transition-all duration-300 cursor-pointer'
+                    : 'relative py-1.5 px-1.5 rounded-md text-[11.5px] font-bold whitespace-nowrap flex items-center justify-center gap-1 text-white bg-white/10 border border-gs-orange/80 intro-tap-target transition-all duration-300 cursor-pointer';
+            }
+            if (tapChInStore) tapChInStore.classList.toggle('hidden', introDemoStep !== 1);
+            if (subInHome) subInHome.classList.toggle('hidden', isInStore);
+            if (subInStore) subInStore.classList.toggle('hidden', !isInStore);
+            if (caption) caption.innerText = INTRO_DEMO_CAPTIONS[introDemoStep] || '';
+
+            [0, 1, 2].forEach(idx => {
+                const pill = document.getElementById('intro-step-pill-' + idx);
+                if (!pill) return;
+                const active = idx === introDemoStep;
+                pill.className = active
+                    ? (idx === 0
+                        ? 'py-1.5 px-1.5 rounded-lg text-[11px] font-black whitespace-nowrap border transition cursor-pointer bg-bb-blue text-white border-bb-blue shadow-sm'
+                        : 'py-1.5 px-1.5 rounded-lg text-[11px] font-black whitespace-nowrap border transition cursor-pointer bg-gs-orange text-white border-gs-orange shadow-sm')
+                    : 'py-1.5 px-1.5 rounded-lg text-[11px] font-bold whitespace-nowrap border transition cursor-pointer bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+            });
+
+            if (resetTimer) {
+                startIntroDemoAnimation();
+            }
+        }
+
+        function startIntroDemoAnimation() {
+            stopIntroDemoAnimation();
+            introDemoTimer = setInterval(() => {
+                const modal = document.getElementById('services-intro-modal');
+                if (!modal || modal.classList.contains('hidden')) {
+                    stopIntroDemoAnimation();
+                    return;
+                }
+                setIntroDemoStep((introDemoStep + 1) % 3, false);
+            }, 2800);
+        }
+
         function markServicesIntroSeen() {
             try { localStorage.setItem(SERVICES_INTRO_STORAGE_KEY, 'true'); } catch (e) {}
         }
         function dismissServicesIntroModal(openServices) {
+            stopIntroDemoAnimation();
             markServicesIntroSeen();
             const modal = document.getElementById('services-intro-modal');
             if (modal) modal.classList.add('hidden');
@@ -2744,13 +3027,19 @@
             try { seen = localStorage.getItem(SERVICES_INTRO_STORAGE_KEY) === 'true'; } catch (e) {}
             if (!seen) {
                 const modal = document.getElementById('services-intro-modal');
-                if (modal) modal.classList.remove('hidden');
+                if (modal) {
+                    setIntroDemoStep(0, false);
+                    modal.classList.remove('hidden');
+                    startIntroDemoAnimation();
+                }
             }
         }
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
-                const modal = document.getElementById('services-intro-modal');
-                if (modal && !modal.classList.contains('hidden')) dismissServicesIntroModal(false);
+                const introModal = document.getElementById('services-intro-modal');
+                if (introModal && !introModal.classList.contains('hidden')) dismissServicesIntroModal(false);
+                const advModal = document.getElementById('adv-demo-reminder-modal');
+                if (advModal && !advModal.classList.contains('hidden')) closeAdvDemoReminderModal();
             }
         });
 
