@@ -12,9 +12,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="BIR Calc">
     <meta id="meta-theme-color" name="theme-color" content="#0046be">
-    <!-- Tailwind CSS & JsBarcode via CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+    <!-- Pre-compiled static Tailwind CSS (zero runtime JS compiler) & deferred JsBarcode -->
+    <link rel="preload" href="./services-data.js" as="script">
+    <link rel="stylesheet" href="./styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
     <style>
         /* Best Buy Brand Tokens */
         .bg-bb-blue { background-color: #0046be; }
@@ -361,7 +362,7 @@
                                         <p class="text-sm font-extrabold text-slate-900">Scan to Join Gamers™ [BETA]</p>
                                         <p class="text-[11px] font-mono text-violet-700 font-bold">bestbuy.com/gamers</p>
                                     </div>
-                                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" alt="Best Buy Gamers QR Code" class="w-20 h-20 rounded-lg border border-slate-200 bg-white p-1 shrink-0">
+                                    <img id="gamers-qr-inline-img" data-src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" loading="lazy" decoding="async" alt="Best Buy Gamers QR Code" class="w-20 h-20 rounded-lg border border-slate-200 bg-white p-1 shrink-0">
                                 </div>
                             </div>
 
@@ -827,7 +828,7 @@
                         <span class="text-sm font-bold text-slate-900 block">Scan to Join Best Buy Gamers™</span>
                         <span class="text-xs text-violet-700 font-medium block">bestbuy.com/gamers</span>
                     </div>
-                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" alt="Scan to Join Best Buy Gamers" class="w-16 h-16 rounded-xl border border-violet-200 bg-white p-1 shrink-0">
+                    <img id="gamers-qr-pres-img" data-src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" loading="lazy" decoding="async" alt="Scan to Join Best Buy Gamers" class="w-16 h-16 rounded-xl border border-violet-200 bg-white p-1 shrink-0">
                 </div>
 
                 <div id="pres-financing-row" class="hidden p-3.5 bg-slate-900 text-white rounded-2xl border border-slate-800 flex justify-between items-center">
@@ -1277,9 +1278,12 @@
             }).join('');
         }
 
-        function buildAllServicePanes() {
-            // Always render Partner Brands Grid for BIR Calculator Section 4
-            document.getElementById('partner-brands-grid').innerHTML = PARTNER_BRANDS.map(b => `
+        let servicePanesBuilt = false;
+
+        function buildPartnerBrandsGrid() {
+            const grid = document.getElementById('partner-brands-grid');
+            if (!grid) return;
+            grid.innerHTML = PARTNER_BRANDS.map(b => `
                 <div class="p-2.5 ${b.bg} rounded-xl border flex items-center space-x-2 relative">
                     <span class="absolute top-1 right-1.5 ${b.promo ? 'bg-blue-600 text-white text-[9.5px] font-black px-1 rounded uppercase' : 'text-[10px] font-bold text-slate-400'}">${b.promo ? '40% OFF' : 'Std'}</span>
                     <div class="w-8 h-8 rounded-lg ${b.iconBg} flex items-center justify-center font-black text-sm shrink-0">${b.icon}</div>
@@ -1288,7 +1292,15 @@
                         <p class="text-xs font-extrabold ${b.txt} ${b.promo ? 'partner-card-denom-promo' : 'partner-card-denom-std'}">$0.00</p>
                     </div>
                 </div>`).join('');
+        }
 
+        function ensureServicePanesBuilt() {
+            if (servicePanesBuilt) return;
+            servicePanesBuilt = true;
+            buildAllServicePanes();
+        }
+
+        function buildAllServicePanes() {
             const SD = window.SERVICES_DATA;
             if (!SD) {
                 document.getElementById('pane-ht').innerHTML = `
@@ -1470,6 +1482,10 @@
         function switchAppMode(mode) {
             currentAppMode = mode;
             const isSvc = mode === 'services';
+            if (isSvc && !servicePanesBuilt) {
+                ensureServicePanesBuilt();
+                updateServices();
+            }
             document.body.classList.toggle('mode-services', isSvc);
             const calcView = document.getElementById('view-calc-mode');
             const svcView = document.getElementById('view-services-mode');
@@ -1734,7 +1750,7 @@
 
         function updateServices() {
             const SD = window.SERVICES_DATA;
-            if (!SD) {
+            if (!SD || !servicePanesBuilt) {
                 resolvedServicesBasket = [];
                 resolvedServicesTotal = 0;
                 resolvedTotalSavings = 0;
@@ -2592,6 +2608,14 @@
 
             document.getElementById('plus-discount-badge').classList.toggle('hidden', !isPlusPromoChecked);
             document.getElementById('gamers-beta-qr-container').classList.toggle('hidden', !hasGamersBeta);
+            if (hasGamersBeta) {
+                ['gamers-qr-inline-img', 'gamers-qr-pres-img'].forEach(id => {
+                    const img = document.getElementById(id);
+                    if (img && !img.getAttribute('src') && img.dataset.src) {
+                        img.src = img.dataset.src;
+                    }
+                });
+            }
 
             // Section 1 Total Service Savings Pill
             const calcTotalBadge = document.getElementById('calc-total-svc-badge');
@@ -3043,16 +3067,37 @@
             }
         });
 
-        // BOOT
-        window.onload = function () {
+        // BOOT (DOMContentLoaded — does not block on external images or deferred scripts)
+        function bootApp() {
             checkKillSwitch();
-            buildAllServicePanes();
+            buildPartnerBrandsGrid();
             initPwaSupport();
             if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncFooterPadding).observe(document.getElementById('sticky-results-footer'));
             window.addEventListener('resize', syncFooterPadding);
-            updateServices();
+            calculate();
             initServicesIntroModal();
-        };
+            // Warm up Services Calc panes during browser idle so initial paint stays instant
+            if (typeof requestIdleCallback === 'function') {
+                requestIdleCallback(() => {
+                    if (!servicePanesBuilt) {
+                        ensureServicePanesBuilt();
+                        updateServices();
+                    }
+                }, { timeout: 2000 });
+            } else {
+                setTimeout(() => {
+                    if (!servicePanesBuilt) {
+                        ensureServicePanesBuilt();
+                        updateServices();
+                    }
+                }, 1000);
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
     </script>
 </body>
 </html>

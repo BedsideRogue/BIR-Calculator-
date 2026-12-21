@@ -1,21 +1,70 @@
-// Minimal, strictly network-first Service Worker for Best Buy BIR Calculator
-// Satisfies Chromium PWA installability without caching stale versions of index.html
+// Smart Service Worker for Best Buy BIR Calculator + Services Calc
+// - Network-first (with cache fallback) for HTML, styles.css & services-data.js so promo/SOW updates appear immediately
+// - Cache-first for immutable versioned CDN assets (JsBarcode) & PWA icons for instant repeat loads
+
+const STATIC_CACHE = 'bir-static-v2';
+const RUNTIME_CACHE = 'bir-runtime-v2';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((k) => k !== STATIC_CACHE && k !== RUNTIME_CACHE)
+          .map((k) => caches.delete(k))
+      )
+    ).then(() => self.clients.claim())
+  );
 });
 
 self.addEventListener('fetch', (event) => {
-  // Always revalidate navigation requests (index.html) from the network so promo updates appear immediately
-  if (event.request.mode === 'navigate') {
-    event.respondWith(fetch(event.request, { cache: 'no-cache' }));
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // Cache-first for versioned JsBarcode CDN & local PWA icons/manifest
+  const isImmutableCdn = url.hostname === 'cdn.jsdelivr.net';
+  const isLocalStatic =
+    url.origin === self.location.origin &&
+    /\.(png|jpg|jpeg|svg|ico|webp|json)$/i.test(url.pathname);
+
+  if (isImmutableCdn || isLocalStatic) {
+    event.respondWith(
+      caches.open(STATIC_CACHE).then((cache) =>
+        cache.match(req).then((cached) => {
+          if (cached) return cached;
+          return fetch(req).then((res) => {
+            if (res && (res.ok || res.type === 'opaque')) {
+              cache.put(req, res.clone());
+            }
+            return res;
+          });
+        })
+      )
+    );
     return;
   }
 
-  // Pass all other requests straight through to the network without caching
-  event.respondWith(fetch(event.request));
+  // Network-first with offline cache fallback for same-origin app shell (index.html, styles.css, services-data.js)
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(RUNTIME_CACHE).then((cache) => cache.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
+
+  // Let other external origins (e.g. lazy QR API) go straight to browser network with zero SW overhead
 });
