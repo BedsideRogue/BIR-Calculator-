@@ -81,6 +81,35 @@
         .financing-prompt-pulse { animation: glowThrob 1.8s ease-in-out 2 !important; border-color: #0046be !important; }
 
         .barcode-scan-card svg { max-width: 100%; height: auto; margin: 0 auto; display: block; }
+
+        /* =====================================================================
+           MULTI-DEVICE FLUID SCALING (Cover Screens -> Phones -> Foldables -> Tablets -> Desktop)
+           - Preserves exact 16px root on S26 Ultra (412px+), Pro Max, Foldables Unfolded, 13" Tablets & Desktop
+           - Smoothly scales root rem below 412px (Z Fold 5 344px, Z Flip 6 360px, iPhone mini 375px, Duo outer 382px, iPhone 15 393px, Tab A9 400px)
+           - Refines 768px-920px (11" portrait tablets entering 2-col md:grid) for spacious side-by-side cards
+           ===================================================================== */
+        @media (max-width: 374px) {
+            html { font-size: clamp(12.5px, 3.65vw, 13.6px); }
+            .hide-emoji-xs { display: none !important; }
+        }
+        @media (max-width: 411px) {
+            .hide-emoji-subtab { display: none !important; }
+        }
+        @media (min-width: 375px) and (max-width: 411px) {
+            html { font-size: clamp(13.6px, 3.65vw, 15px); }
+        }
+        @media (min-width: 768px) and (max-width: 920px) {
+            html { font-size: 14.75px; }
+        }
+
+        /* Short-Viewport Compact Chrome (iPhone Duo cover 580px, Duo landscape 585px, phone landscape 360-368px) */
+        @media (max-height: 640px) {
+            #main-app-header { padding-top: 0.4rem !important; padding-bottom: 0.4rem !important; }
+            #header-sub-title { display: none !important; }
+            #sticky-results-footer { padding-top: 0.4rem !important; padding-bottom: max(0.45rem, env(safe-area-inset-bottom)) !important; }
+            #sticky-results-footer .footer-metric-card { padding: 0.35rem 0.5rem !important; }
+            #sticky-results-footer .footer-present-btn { margin-top: 0.25rem !important; padding-top: 0.2rem !important; padding-bottom: 0.2rem !important; }
+        }
     </style>
 </head>
 <body class="bg-slate-100 min-h-screen font-sans flex flex-col pb-52 text-slate-900 transition-colors duration-300">
@@ -95,33 +124,33 @@
     <!-- MAIN APP CONTAINER -->
     <div id="app-content" class="w-full">
         <!-- 1. DYNAMIC HEADER (Best Buy Blue <-> Services Calc Black/Orange) -->
-        <header id="main-app-header" class="bg-bb-blue text-white py-3 px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300">
-            <div class="max-w-xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2.5">
-                <div class="flex justify-between items-center gap-3">
+        <header id="main-app-header" class="bg-bb-blue text-white py-2.5 sm:py-3 px-3 sm:px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300">
+            <div class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2 sm:space-y-2.5">
+                <div class="flex justify-between items-center gap-2 sm:gap-3">
                     <!-- Invisible Header Trigger Button for Employee Promo Check-In Modal -->
-                    <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90">
+                    <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="min-w-0 flex-1 text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90">
                         <span id="header-brand-badge" class="bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center">BIR Calculator</span>
-                        <span id="header-main-title" class="block text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight">Last Minute Savings</span>
-                        <span id="header-sub-title" class="block text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide">Deactivates: December 25, 2026 @ 12:00 AM Local Time</span>
+                        <span id="header-main-title" class="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight truncate">Last Minute Savings</span>
+                        <span id="header-sub-title" class="block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide truncate">Deactivates: December 25, 2026 @ 12:00 AM Local Time</span>
                     </button>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" class="hidden bg-bb-yellow hover:bg-yellow-300 text-slate-950 text-sm md:text-base font-black py-1.5 px-2.5 md:px-3.5 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95 items-center gap-1">
+                    <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                        <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" class="hidden bg-bb-yellow hover:bg-yellow-300 text-slate-950 text-xs sm:text-sm md:text-base font-black py-1.5 px-2.5 md:px-3.5 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95 items-center gap-1 whitespace-nowrap">
                             <span>📲</span><span>Install App</span>
                         </button>
-                        <button id="header-reset-btn" type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-sm md:text-base font-bold py-1.5 px-3 md:px-4 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95">
+                        <button id="header-reset-btn" type="button" onclick="clearBasket()" class="bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm md:text-base font-bold py-1.5 px-2.5 sm:px-3 md:px-4 rounded-lg transition-colors shadow-sm cursor-pointer active:scale-95 whitespace-nowrap">
                             Reset App
                         </button>
                     </div>
                 </div>
 
                 <!-- MODE SWITCHER BAR (BIR Calculator | Services Calc) -->
-                <div id="mode-switch-bar" class="bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1.5 border border-white/15">
-                    <button id="tab-mode-calc" type="button" onclick="switchAppMode('calc')" class="py-2 px-3 rounded-lg text-sm md:text-base font-black flex items-center justify-center gap-1.5 bg-white text-bb-blue shadow-sm transition-all cursor-pointer active:scale-95">
-                        <span>🧮</span><span>BIR Calculator</span>
+                <div id="mode-switch-bar" class="bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 sm:gap-1.5 border border-white/15">
+                    <button id="tab-mode-calc" type="button" onclick="switchAppMode('calc')" class="py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-white text-bb-blue shadow-sm transition-all cursor-pointer active:scale-95">
+                        <span class="hide-emoji-xs">🧮</span><span>BIR Calculator</span>
                     </button>
-                    <button id="tab-mode-services" type="button" onclick="switchAppMode('services')" class="py-2 px-3 rounded-lg text-sm md:text-base font-bold flex items-center justify-center gap-1.5 text-blue-100 hover:bg-white/10 transition-all cursor-pointer active:scale-95">
-                        <span>🛡️</span><span>Services Calc</span>
-                        <span id="header-svc-count-pill" class="hidden bg-gs-orange text-white text-xs font-black px-1.5 py-0.5 rounded-full leading-none">0</span>
+                    <button id="tab-mode-services" type="button" onclick="switchAppMode('services')" class="py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-blue-100 hover:bg-white/10 transition-all cursor-pointer active:scale-95">
+                        <span class="hide-emoji-xs">🛡️</span><span>Services Calc</span>
+                        <span id="header-svc-count-pill" class="hidden bg-gs-orange text-white text-[11px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                     </button>
                 </div>
             </div>
@@ -130,7 +159,7 @@
         <!-- ======================================================================= -->
         <!-- VIEW 1: EXISTING BIR CALCULATOR MODE                                    -->
         <!-- ======================================================================= -->
-        <main id="view-calc-mode" class="max-w-xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto p-3 md:p-5 lg:p-6 space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-5 lg:gap-6 items-start">
+        <main id="view-calc-mode" class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto p-3 md:p-5 lg:p-6 space-y-3 md:space-y-0 md:grid md:grid-cols-2 md:gap-5 lg:gap-6 items-start">
 
             <!-- LEFT COLUMN: Profile & Line Items -->
             <div class="space-y-3 lg:space-y-4">
@@ -174,9 +203,9 @@
                         </div>
                         <input type="hidden" id="global-card" value="none">
                         <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
-                            <button id="btn-card-none" type="button" onclick="setCardStatus('none')" class="py-2.5 px-1.5 text-center text-xs sm:text-sm lg:text-base font-bold rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95">No Card</button>
-                            <button id="btn-card-existing" type="button" onclick="setCardStatus('existing')" class="py-2.5 px-1.5 text-center text-xs sm:text-sm lg:text-base font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95">Existing (5%)</button>
-                            <button id="btn-card-new" type="button" onclick="setCardStatus('new')" class="py-2.5 px-1.5 text-center text-xs sm:text-sm lg:text-base font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95">New Approved (20%)</button>
+                            <button id="btn-card-none" type="button" onclick="setCardStatus('none')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95">No Card</button>
+                            <button id="btn-card-existing" type="button" onclick="setCardStatus('existing')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95">Existing (5%)</button>
+                            <button id="btn-card-new" type="button" onclick="setCardStatus('new')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95"><span class="hidden sm:inline">New Approved (20%)</span><span class="sm:hidden">New Card (20%)</span></button>
                         </div>
                     </div>
 
@@ -462,9 +491,9 @@
                         <span id="redemption-points-badge" class="text-xs lg:text-sm font-extrabold text-blue-700 bg-blue-50 border border-blue-100 px-2.5 py-1 rounded-full shrink-0">0 Points</span>
                     </div>
 
-                    <div class="bg-slate-100 p-1 rounded-xl flex space-x-1 text-sm lg:text-base">
-                        <button id="btn-mode-bb" type="button" onclick="setRedemptionMode('bb')" class="flex-1 py-2 px-2.5 rounded-lg font-bold bg-bb-blue text-white shadow-sm cursor-pointer">Best Buy Certificate</button>
-                        <button id="btn-mode-partner" type="button" onclick="setRedemptionMode('partner')" class="flex-1 py-2 px-2.5 rounded-lg font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Partner eGift Cards</button>
+                    <div class="bg-slate-100 p-1 rounded-xl flex space-x-1 text-xs sm:text-sm lg:text-base">
+                        <button id="btn-mode-bb" type="button" onclick="setRedemptionMode('bb')" class="flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-bold whitespace-nowrap bg-bb-blue text-white shadow-sm cursor-pointer">Best Buy Certificate</button>
+                        <button id="btn-mode-partner" type="button" onclick="setRedemptionMode('partner')" class="flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-medium whitespace-nowrap text-slate-600 hover:text-slate-900 cursor-pointer">Partner eGift Cards</button>
                     </div>
 
                     <div id="view-mode-bb" class="space-y-3">
@@ -549,14 +578,14 @@
         <!-- ======================================================================= -->
         <!-- VIEW 2: SERVICES CALC (DATA-DRIVEN)                                     -->
         <!-- ======================================================================= -->
-        <main id="view-services-mode" class="hidden max-w-xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto p-3 md:p-5 lg:p-6 space-y-3 md:space-y-0 md:grid-cols-12 md:gap-5 lg:gap-6 items-start">
+        <main id="view-services-mode" class="hidden max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto p-3 md:p-5 lg:p-6 space-y-3 md:space-y-0 md:grid-cols-12 md:gap-5 lg:gap-6 items-start">
 
             <!-- LEFT 7 COLS: Channel Switcher, Sub-Tabs & Data-Driven Service Accordions -->
             <div class="md:col-span-7 space-y-3">
 
                 <!-- SERVICES CALC HEADER & CHANNEL/DEPT SWITCHER CARD -->
-                <div class="bg-gs-black text-white p-4 rounded-2xl shadow-md border border-neutral-800 space-y-3">
-                    <div>
+                <div class="bg-gs-black text-white p-3 sm:p-4 rounded-2xl shadow-md border border-neutral-800 space-y-2.5 sm:space-y-3">
+                    <div class="hidden sm:block">
                         <div class="flex items-center gap-2">
                             <span class="bg-gs-orange text-white text-[11px] font-black px-2 py-0.5 rounded uppercase tracking-wider">GEEK SQUAD</span>
                             <h2 class="text-base lg:text-lg font-extrabold tracking-tight">Services Calc</h2>
@@ -565,44 +594,44 @@
                     </div>
 
                     <!-- Clear All Services + Total Member? Checkbox Row -->
-                    <div class="flex items-center justify-between gap-2.5 flex-wrap">
-                        <button type="button" onclick="clearServicesBasket()" class="bg-gs-charcoal hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-sm font-bold py-2 px-3.5 rounded-xl transition cursor-pointer active:scale-95">
+                    <div class="flex items-center justify-between gap-2 flex-nowrap">
+                        <button type="button" onclick="clearServicesBasket()" class="bg-gs-charcoal hover:bg-neutral-700 border border-neutral-700 text-neutral-200 text-xs sm:text-sm font-bold py-2 px-2.5 sm:px-3.5 rounded-xl whitespace-nowrap shrink-0 transition cursor-pointer active:scale-95">
                             Clear All Services
                         </button>
-                        <label class="flex items-center gap-2.5 bg-gs-charcoal hover:bg-neutral-800 border border-neutral-700 px-3 py-1.5 rounded-xl cursor-pointer transition select-none">
-                            <div class="text-right">
-                                <span class="block text-sm font-extrabold text-white leading-tight">Total Member?</span>
-                                <span id="svc-total-member-sub" class="block text-[11px] text-gs-orange font-bold leading-tight">Apply Precinct discounts</span>
+                        <label class="flex items-center gap-2 sm:gap-2.5 min-w-0 bg-gs-charcoal hover:bg-neutral-800 border border-neutral-700 px-2.5 sm:px-3 py-1.5 rounded-xl cursor-pointer transition select-none">
+                            <div class="text-right min-w-0">
+                                <span class="block text-xs sm:text-sm font-extrabold text-white leading-tight whitespace-nowrap">Total Member?</span>
+                                <span id="svc-total-member-sub" class="block text-[10.5px] sm:text-[11px] text-gs-orange font-bold leading-tight truncate">Apply Precinct discounts</span>
                             </div>
-                            <input id="svc-is-total-member" type="checkbox" onchange="handleSvcTotalMemberToggle()">
+                            <input id="svc-is-total-member" type="checkbox" class="shrink-0" onchange="handleSvcTotalMemberToggle()">
                         </label>
                     </div>
 
                     <!-- TOP CHANNEL SWITCHER: In-Home vs In-Store Precinct -->
-                    <div class="grid grid-cols-2 gap-1.5 bg-black/50 p-1 rounded-xl border border-neutral-800">
-                        <button id="btn-channel-inhome" type="button" onclick="switchServiceChannel('inhome')" class="py-2 px-2 rounded-lg text-sm font-black flex items-center justify-center gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition">
-                            <span>🏠</span><span>In-Home Services</span>
-                            <span id="badge-ch-inhome" class="hidden bg-gs-orange text-white text-[11px] font-black px-1.5 py-0.5 rounded-full">0</span>
+                    <div class="grid grid-cols-2 gap-1 sm:gap-1.5 bg-black/50 p-1 rounded-xl border border-neutral-800">
+                        <button id="btn-channel-inhome" type="button" onclick="switchServiceChannel('inhome')" class="py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition">
+                            <span class="hide-emoji-xs">🏠</span><span>In-Home Services</span>
+                            <span id="badge-ch-inhome" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
-                        <button id="btn-channel-instore" type="button" onclick="switchServiceChannel('instore')" class="py-2 px-2 rounded-lg text-sm font-bold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition">
-                            <span>🏪</span><span>In-Store Precinct</span>
-                            <span id="badge-ch-instore" class="hidden bg-gs-orange text-white text-[11px] font-black px-1.5 py-0.5 rounded-full">0</span>
+                        <button id="btn-channel-instore" type="button" onclick="switchServiceChannel('instore')" class="py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition">
+                            <span class="hide-emoji-xs">🏪</span><span>In-Store Precinct</span>
+                            <span id="badge-ch-instore" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
                     </div>
 
                     <!-- IN-HOME DEPARTMENT SUB-TABS -->
-                    <div id="inhome-dept-tabs" class="grid grid-cols-3 gap-1.5 bg-gs-charcoal p-1 rounded-xl border border-neutral-800">
-                        <button id="subtab-ht" type="button" onclick="switchInHomeDept('ht')" class="py-2 px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-black flex items-center justify-center gap-1 bg-gs-orange text-white shadow-sm cursor-pointer transition">
-                            <span>📺</span><span>Home Theater</span>
-                            <span id="badge-dept-ht" class="hidden bg-black/30 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full">0</span>
+                    <div id="inhome-dept-tabs" class="grid grid-cols-3 gap-1 sm:gap-1.5 bg-gs-charcoal p-1 rounded-xl border border-neutral-800">
+                        <button id="subtab-ht" type="button" onclick="switchInHomeDept('ht')" class="py-1.5 sm:py-2 px-1 sm:px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-black whitespace-nowrap flex items-center justify-center gap-1 bg-gs-orange text-white shadow-sm cursor-pointer transition">
+                            <span class="hide-emoji-subtab">📺</span><span>Home Theater</span>
+                            <span id="badge-dept-ht" class="hidden bg-black/30 text-white text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
-                        <button id="subtab-pc" type="button" onclick="switchInHomeDept('pc')" class="py-2 px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition">
-                            <span>💻</span><span>PC & Wi-Fi</span>
-                            <span id="badge-dept-pc" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full">0</span>
+                        <button id="subtab-pc" type="button" onclick="switchInHomeDept('pc')" class="py-1.5 sm:py-2 px-1 sm:px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition">
+                            <span class="hide-emoji-subtab">💻</span><span>PC & Wi-Fi</span>
+                            <span id="badge-dept-pc" class="hidden bg-gs-orange text-white text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
-                        <button id="subtab-sh" type="button" onclick="switchInHomeDept('sh')" class="py-2 px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition">
-                            <span>🏠</span><span>Smart Home</span>
-                            <span id="badge-dept-sh" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full">0</span>
+                        <button id="subtab-sh" type="button" onclick="switchInHomeDept('sh')" class="py-1.5 sm:py-2 px-1 sm:px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition">
+                            <span class="hide-emoji-subtab">🏠</span><span>Smart Home</span>
+                            <span id="badge-dept-sh" class="hidden bg-gs-orange text-white text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
                     </div>
                 </div>
@@ -616,13 +645,13 @@
 
             <!-- RIGHT 5 COLS: Resolved POS Basket, Guardrails & Barcode Trigger -->
             <div class="md:col-span-5 space-y-3 md:sticky md:top-32">
-                <div class="bg-white p-4 lg:p-5 rounded-2xl shadow-sm border border-neutral-200 space-y-3">
+                <div class="bg-white p-3.5 sm:p-4 lg:p-5 rounded-2xl shadow-sm border border-neutral-200 space-y-3">
                     <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5 gap-2">
-                        <div>
-                            <h3 class="text-[13px] font-black text-neutral-500 uppercase tracking-wider">Resolved POS SKU Basket</h3>
+                        <div class="min-w-0">
+                            <h3 class="text-[13px] font-black text-neutral-500 uppercase tracking-wider truncate">Resolved POS SKU Basket</h3>
                             <p id="svc-basket-meta" class="text-[13px] text-neutral-500 font-medium">0 SKUs • Est. 0m labor</p>
                         </div>
-                        <button id="btn-open-scan-sheet" type="button" onclick="openPosBarcodeModal()" disabled class="bg-gs-black hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-black py-2 px-3 rounded-xl flex items-center gap-1.5 shadow-sm cursor-pointer transition active:scale-95">
+                        <button id="btn-open-scan-sheet" type="button" onclick="openPosBarcodeModal()" disabled class="bg-gs-black hover:bg-neutral-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black py-2 px-2.5 sm:px-3 rounded-xl flex items-center gap-1.5 whitespace-nowrap shrink-0 shadow-sm cursor-pointer transition active:scale-95">
                             <span>🏁</span><span>POS Scan Sheet</span>
                         </button>
                     </div>
@@ -668,8 +697,8 @@
         </main>
 
         <!-- FLOATING BOTTOM RESULTS FOOTER -->
-        <div id="sticky-results-footer" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-4 py-3 z-40">
-            <div class="max-w-xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2">
+        <div id="sticky-results-footer" class="fixed bottom-0 left-0 right-0 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)] px-3 sm:px-4 py-2 sm:py-3 z-40">
+            <div class="max-w-xl sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto space-y-2">
                 <!-- DISMISSIBLE iOS INSTALL BANNER -->
                 <div id="ios-install-banner" class="hidden bg-slate-900 text-white py-2.5 px-3.5 rounded-xl border border-slate-700 shadow-lg">
                     <div class="flex items-start justify-between gap-2.5">
@@ -698,18 +727,18 @@
                     <p id="footer-savings-detail" class="text-xs lg:text-sm font-semibold text-emerald-100 leading-snug"></p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3 md:gap-5">
-                    <div class="bg-slate-50 p-2.5 lg:p-3 rounded-xl text-center border border-slate-200 flex flex-col justify-between">
+                <div class="grid grid-cols-2 gap-2.5 sm:gap-3 md:gap-5">
+                    <div class="footer-metric-card bg-slate-50 p-2 sm:p-2.5 lg:p-3 rounded-xl text-center border border-slate-200 flex flex-col justify-between">
                         <div>
-                            <p class="text-[10.5px] md:text-xs lg:text-sm uppercase font-bold text-slate-500">Purchase Total</p>
+                            <p class="text-[10.5px] md:text-xs lg:text-sm uppercase font-bold text-slate-500 whitespace-nowrap">Purchase Total</p>
                             <p id="output-subtotal" class="text-lg md:text-2xl lg:text-3xl font-extrabold text-slate-900">$0.00</p>
                         </div>
-                        <button type="button" onclick="openPresentationModal()" class="mt-1.5 py-1 px-2 text-xs lg:text-sm font-bold rounded-lg bg-bb-blue hover:bg-blue-800 text-white flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 shadow-sm">
+                        <button type="button" onclick="openPresentationModal()" class="footer-present-btn mt-1 sm:mt-1.5 py-1 px-2 text-xs lg:text-sm font-bold whitespace-nowrap rounded-lg bg-bb-blue hover:bg-blue-800 text-white flex items-center justify-center gap-1 cursor-pointer transition active:scale-95 shadow-sm">
                             <span>📱</span> Present Mode
                         </button>
                     </div>
-                    <div id="rewards-output-box" class="bg-blue-50/70 p-2.5 lg:p-3 rounded-xl text-center border border-blue-200 transition-all duration-300">
-                        <p class="text-[10.5px] md:text-xs lg:text-sm uppercase font-bold text-blue-700">Combined Rewards</p>
+                    <div id="rewards-output-box" class="footer-metric-card bg-blue-50/70 p-2 sm:p-2.5 lg:p-3 rounded-xl text-center border border-blue-200 transition-all duration-300">
+                        <p class="text-[10.5px] md:text-xs lg:text-sm uppercase font-bold text-blue-700 whitespace-nowrap">Combined Rewards</p>
                         <p id="output-rewards" class="text-xl md:text-3xl lg:text-4xl font-black text-bb-blue transition-all duration-300">$0.00</p>
                         <div class="flex flex-col items-center gap-1 mt-1">
                             <span id="gamers-5-callout-badge" class="hidden inline-block bg-violet-700 text-white text-[10.5px] font-black px-2 py-0.5 rounded-md uppercase shadow-sm">🏆 INCLUDES $5 GAMERS BETA CERT</span>
@@ -1309,26 +1338,26 @@
 
             if (isSvc) {
                 markServicesIntroSeen();
-                header.className = 'bg-gs-black text-white py-3 px-4 md:px-6 shadow-md sticky top-0 z-30 border-b-2 border-gs-orange transition-colors duration-300';
+                header.className = 'bg-gs-black text-white py-2.5 sm:py-3 px-3 sm:px-4 md:px-6 shadow-md sticky top-0 z-30 border-b-2 border-gs-orange transition-colors duration-300';
                 badge.className = 'bg-gs-orange text-white text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center';
                 badge.innerText = 'Geek Squad';
                 title.innerText = 'Services Calc';
-                sub.className = 'block text-xs md:text-sm text-neutral-400 mt-0.5 font-medium';
-                resetBtn.className = 'bg-gs-charcoal hover:bg-neutral-700 border border-neutral-700 text-white text-sm md:text-base font-bold py-1.5 px-3 md:px-4 rounded-lg cursor-pointer';
-                switchBar.className = 'bg-gs-charcoal p-1 rounded-xl grid grid-cols-2 gap-1.5 border border-neutral-800';
-                tabCalc.className = 'py-2 px-3 rounded-lg text-sm md:text-base font-bold flex items-center justify-center gap-1.5 text-neutral-300 hover:bg-white/10 cursor-pointer';
-                tabSvc.className = 'py-2 px-3 rounded-lg text-sm md:text-base font-black flex items-center justify-center gap-1.5 bg-gs-orange text-white shadow-sm cursor-pointer';
+                sub.className = 'block text-[11px] sm:text-xs md:text-sm text-neutral-400 mt-0.5 font-medium truncate';
+                resetBtn.className = 'bg-gs-charcoal hover:bg-neutral-700 border border-neutral-700 text-white text-xs sm:text-sm md:text-base font-bold py-1.5 px-2.5 sm:px-3 md:px-4 rounded-lg whitespace-nowrap cursor-pointer';
+                switchBar.className = 'bg-gs-charcoal p-1 rounded-xl grid grid-cols-2 gap-1 sm:gap-1.5 border border-neutral-800';
+                tabCalc.className = 'py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-neutral-300 hover:bg-white/10 cursor-pointer';
+                tabSvc.className = 'py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-gs-orange text-white shadow-sm cursor-pointer';
                 if (metaTheme) metaTheme.setAttribute('content', '#141517');
             } else {
-                header.className = 'bg-bb-blue text-white py-3 px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300';
+                header.className = 'bg-bb-blue text-white py-2.5 sm:py-3 px-3 sm:px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300';
                 badge.className = 'bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center';
                 badge.innerText = 'BIR Calculator';
                 title.innerText = 'Last Minute Savings';
-                sub.className = 'block text-xs md:text-sm text-blue-200 mt-0.5 font-medium';
-                resetBtn.className = 'bg-blue-800 hover:bg-blue-900 text-white text-sm md:text-base font-bold py-1.5 px-3 md:px-4 rounded-lg cursor-pointer';
-                switchBar.className = 'bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1.5 border border-white/15';
-                tabCalc.className = 'py-2 px-3 rounded-lg text-sm md:text-base font-black flex items-center justify-center gap-1.5 bg-white text-bb-blue shadow-sm cursor-pointer';
-                tabSvc.className = 'py-2 px-3 rounded-lg text-sm md:text-base font-bold flex items-center justify-center gap-1.5 text-blue-100 hover:bg-white/10 cursor-pointer';
+                sub.className = 'block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium truncate';
+                resetBtn.className = 'bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm md:text-base font-bold py-1.5 px-2.5 sm:px-3 md:px-4 rounded-lg whitespace-nowrap cursor-pointer';
+                switchBar.className = 'bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 sm:gap-1.5 border border-white/15';
+                tabCalc.className = 'py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-white text-bb-blue shadow-sm cursor-pointer';
+                tabSvc.className = 'py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg text-[13px] sm:text-sm md:text-base font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-blue-100 hover:bg-white/10 cursor-pointer';
                 if (metaTheme) metaTheme.setAttribute('content', '#0046be');
             }
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1339,11 +1368,11 @@
             const isInHome = ch === 'inhome';
             document.getElementById('inhome-dept-tabs').classList.toggle('hidden', !isInHome);
             document.getElementById('btn-channel-inhome').className = isInHome
-                ? 'py-2 px-2 rounded-lg text-sm font-black flex items-center justify-center gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition'
-                : 'py-2 px-2 rounded-lg text-sm font-bold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition';
+                ? 'py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition'
+                : 'py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition';
             document.getElementById('btn-channel-instore').className = !isInHome
-                ? 'py-2 px-2 rounded-lg text-sm font-black flex items-center justify-center gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition'
-                : 'py-2 px-2 rounded-lg text-sm font-bold flex items-center justify-center gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition';
+                ? 'py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-black whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 bg-white text-slate-950 shadow-sm cursor-pointer transition'
+                : 'py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition';
 
             document.getElementById('pane-precinct').classList.toggle('hidden', isInHome);
             if (isInHome) {
@@ -1359,8 +1388,8 @@
                 const active = d === dept && currentServiceChannel === 'inhome';
                 document.getElementById('pane-' + d).classList.toggle('hidden', !active);
                 document.getElementById('subtab-' + d).className = active
-                    ? 'py-2 px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-black flex items-center justify-center gap-1 bg-gs-orange text-white shadow-sm cursor-pointer transition'
-                    : 'py-2 px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition';
+                    ? 'py-1.5 sm:py-2 px-1 sm:px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-black whitespace-nowrap flex items-center justify-center gap-1 bg-gs-orange text-white shadow-sm cursor-pointer transition'
+                    : 'py-1.5 sm:py-2 px-1 sm:px-1.5 rounded-lg text-xs sm:text-[13px] md:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 text-neutral-300 hover:bg-white/10 cursor-pointer transition';
             });
         }
 
@@ -2020,8 +2049,8 @@
             const cardStatus = document.getElementById('global-card').value;
             const finContainer = document.getElementById('financing-container');
             const finCheckbox = document.getElementById('global-financing');
-            const activeCls = 'py-2.5 px-1.5 text-center text-xs sm:text-sm lg:text-base font-bold rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95';
-            const inactiveCls = 'py-2.5 px-1.5 text-center text-xs sm:text-sm lg:text-base font-bold rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95';
+            const activeCls = 'py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95';
+            const inactiveCls = 'py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95';
 
             document.getElementById('btn-card-none').className = cardStatus === 'none' ? activeCls : inactiveCls;
             document.getElementById('btn-card-existing').className = cardStatus === 'existing' ? activeCls : inactiveCls;
@@ -2142,8 +2171,8 @@
             const isBb = mode === 'bb';
             document.getElementById('view-mode-bb').classList.toggle('hidden', !isBb);
             document.getElementById('view-mode-partner').classList.toggle('hidden', isBb);
-            document.getElementById('btn-mode-bb').className = isBb ? 'flex-1 py-2 px-2.5 rounded-lg font-bold bg-bb-blue text-white shadow-sm cursor-pointer' : 'flex-1 py-2 px-2.5 rounded-lg font-medium text-slate-600 cursor-pointer';
-            document.getElementById('btn-mode-partner').className = !isBb ? 'flex-1 py-2 px-2.5 rounded-lg font-bold bg-amber-600 text-white shadow-sm cursor-pointer' : 'flex-1 py-2 px-2.5 rounded-lg font-medium text-slate-600 cursor-pointer';
+            document.getElementById('btn-mode-bb').className = isBb ? 'flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-bold whitespace-nowrap bg-bb-blue text-white shadow-sm cursor-pointer' : 'flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-medium whitespace-nowrap text-slate-600 cursor-pointer';
+            document.getElementById('btn-mode-partner').className = !isBb ? 'flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-bold whitespace-nowrap bg-amber-600 text-white shadow-sm cursor-pointer' : 'flex-1 py-2 px-2 sm:px-2.5 rounded-lg font-medium whitespace-nowrap text-slate-600 cursor-pointer';
         }
 
         function calculate() {
