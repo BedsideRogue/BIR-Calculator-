@@ -601,7 +601,7 @@
                         <label class="flex items-center gap-2 sm:gap-2.5 min-w-0 bg-gs-charcoal hover:bg-neutral-800 border border-neutral-700 px-2.5 sm:px-3 py-1.5 rounded-xl cursor-pointer transition select-none">
                             <div class="text-right min-w-0">
                                 <span class="block text-xs sm:text-sm font-extrabold text-white leading-tight whitespace-nowrap">Total Member?</span>
-                                <span id="svc-total-member-sub" class="block text-[10.5px] sm:text-[11px] text-gs-orange font-bold leading-tight truncate">Apply Precinct discounts</span>
+                                <span id="svc-total-member-sub" class="block text-[10.5px] sm:text-[11px] text-gs-orange font-bold leading-tight truncate">Apply In-Store discounts</span>
                             </div>
                             <input id="svc-is-total-member" type="checkbox" class="shrink-0" onchange="handleSvcTotalMemberToggle()">
                         </label>
@@ -614,7 +614,7 @@
                             <span id="badge-ch-inhome" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
                         <button id="btn-channel-instore" type="button" onclick="switchServiceChannel('instore')" class="py-1.5 sm:py-2 px-1.5 sm:px-2 rounded-lg text-[13px] sm:text-sm font-bold whitespace-nowrap flex items-center justify-center gap-1 sm:gap-1.5 text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer transition">
-                            <span class="hide-emoji-xs">🏪</span><span>In-Store Precinct</span>
+                            <span class="hide-emoji-xs">🏪</span><span>In-Store Services</span>
                             <span id="badge-ch-instore" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
                     </div>
@@ -904,7 +904,7 @@
                     <button type="button" aria-label="Close Services Calc introduction" onclick="dismissServicesIntroModal(false)" class="w-8 h-8 rounded-full bg-gs-charcoal hover:bg-neutral-700 text-neutral-300 font-bold flex items-center justify-center text-base cursor-pointer">✕</button>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-2.5 leading-tight">Introducing Services Calc</h2>
-                <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed">Build Geek Squad In-Home & In-Store Precinct quotes right alongside your BIR Calculator—then toggle seamlessly between both tools.</p>
+                <p class="text-xs sm:text-sm text-neutral-300 mt-1.5 leading-relaxed">Build Geek Squad In-Home & In-Store Services quotes right alongside your BIR Calculator—then toggle seamlessly between both tools.</p>
             </div>
 
             <div class="p-5 space-y-3 overflow-y-auto">
@@ -912,7 +912,7 @@
                     <span class="text-lg leading-none mt-0.5 shrink-0">⚙️</span>
                     <div class="min-w-0">
                         <p class="text-sm font-extrabold text-neutral-900">Smart SKU Resolution</p>
-                        <p class="text-xs text-neutral-600 leading-snug mt-0.5">Automatically resolves Parent vs. Add-On SKUs across Home Theater (including mixed-size TVs), Smart Home, PC & Wi-Fi, and In-Store Precinct.</p>
+                        <p class="text-xs text-neutral-600 leading-snug mt-0.5">Automatically resolves Parent vs. Add-On SKUs across Home Theater (including mixed-size TVs), Smart Home, PC & Wi-Fi, and In-Store Services.</p>
                     </div>
                 </div>
                 <div class="p-3 bg-neutral-50 rounded-2xl border border-neutral-200 flex items-start gap-3">
@@ -968,7 +968,7 @@
         let showAllPrecinctServices = false;  // Precinct full-catalog toggle
         const svcChecks = {};                 // id -> boolean
         const svcSelects = {
-            soundbar: 'none', projector: 'none', htUninstall: 'none',
+            projector: 'none', htUninstall: 'none',
             pcData: 'none', shWifiCam: 'none', shPoeCam: 'none', shUninstall: 'none'
         };
         const svcQty = {
@@ -976,10 +976,13 @@
             addMount_55: 0, 'addMount_56-90': 0, addMount_91: 0,
             addIwpe_55: 0,  'addIwpe_56-90': 0,  addIwpe_91: 0,
             addAdv_55: 0,   'addAdv_56-90': 0,   addAdv_91: 0,
+            sbBasic: 0, sbBasicMount: 0, sbAdv: 0, sbAdvMount: 0,
             spk5: 0, spk2: 0, wireRun: 0,
             pcHw: 0, pcNetExt: 0, pcSw: 0, pcTime: 0,
             shWifiAdd: 0, shPoeAdd: 0
         };
+        const SOUNDBAR_MAX_TOTAL = 3;
+        const qtyMaxMap = {};                 // key -> max qty cap (e.g. 3 for Home Theater multi-qty SKUs)
 
         let resolvedServicesBasket = [];
         let resolvedServicesTotal = 0;
@@ -1012,18 +1015,20 @@
         // ---------------------------------------------------------------------
         // UI BUILDERS (Reads exclusively from window.SERVICES_DATA)
         // ---------------------------------------------------------------------
-        function renderStepper(key, title, sub, lockReason = '') {
+        function renderStepper(key, title, sub, lockReason = '', maxQty = null, isLockedByDefault = false) {
+            if (!(key in svcQty)) svcQty[key] = 0;
+            if (typeof maxQty === 'number') qtyMaxMap[key] = maxQty;
             return `
-                <div id="stepper-${key}" class="flex items-center justify-between gap-2 p-2.5 bg-white rounded-xl border border-neutral-200 transition-opacity">
+                <div id="stepper-${key}" class="flex items-center justify-between gap-2 p-2.5 bg-white rounded-xl border border-neutral-200 ${isLockedByDefault ? 'opacity-60' : ''} transition-all">
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${title}</p>
-                        <p class="text-xs text-neutral-500">${sub}</p>
-                        ${lockReason ? `<p id="lock-hint-stepper-${key}" class="hidden text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
+                        <p class="text-xs text-neutral-500 leading-snug">${sub}</p>
+                        ${lockReason ? `<p id="lock-hint-stepper-${key}" class="${isLockedByDefault ? '' : 'hidden'} text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
                     </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button id="btn-dec-${key}" type="button" onclick="adjustQty('${key}',-1)" class="w-8 h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed font-black text-base cursor-pointer">−</button>
-                        <span id="qty-val-${key}" class="w-6 text-center text-sm font-black">0</span>
-                        <button id="btn-inc-${key}" type="button" onclick="adjustQty('${key}',1)" class="w-8 h-8 rounded-lg bg-gs-black text-gs-orange disabled:opacity-40 disabled:cursor-not-allowed font-black text-base cursor-pointer">+</button>
+                    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+                        <button id="btn-dec-${key}" type="button" disabled onclick="adjustQty('${key}',-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-neutral-100 hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed font-black text-base flex items-center justify-center cursor-pointer active:scale-95">−</button>
+                        <span id="qty-val-${key}" class="w-5 sm:w-6 text-center text-sm font-black">0</span>
+                        <button id="btn-inc-${key}" type="button" ${isLockedByDefault ? 'disabled' : ''} onclick="adjustQty('${key}',1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-gs-black text-gs-orange disabled:opacity-40 disabled:cursor-not-allowed font-black text-base flex items-center justify-center cursor-pointer active:scale-95">+</button>
                     </div>
                 </div>`;
         }
@@ -1032,8 +1037,10 @@
             const SD = window.SERVICES_DATA;
             const sizes = (SD && SD.tvSizes) || [];
             const tierData = SD && SD.tvMatrix ? SD.tvMatrix[st.tier] : null;
+            const maxQ = st.maxQty || 3;
             const tilesHtml = sizes.map(sz => {
                 const qtyKey = `${st.key}_${sz.key}`;
+                qtyMaxMap[qtyKey] = maxQ;
                 const price = tierData && tierData[sz.key] ? `$${tierData[sz.key].aPrice.toFixed(2)}` : '';
                 const shortLabel = sz.shortLabel || sz.label;
                 const ariaLabelSafe = `${st.title} ${shortLabel}`.replace(/"/g, '&quot;');
@@ -1044,9 +1051,9 @@
                             <span class="block text-[11px] font-bold text-gs-orange mt-0.5">${price}</span>
                         </div>
                         <div class="flex items-center justify-center gap-0.5 sm:gap-1.5">
-                            <button id="btn-dec-${qtyKey}" type="button" aria-label="Decrease ${ariaLabelSafe}" onclick="adjustQty('${qtyKey}',-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-white hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed border border-neutral-200 font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-95">−</button>
+                            <button id="btn-dec-${qtyKey}" type="button" disabled aria-label="Decrease ${ariaLabelSafe}" onclick="adjustQty('${qtyKey}',-1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-white hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed border border-neutral-200 font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-95">−</button>
                             <span id="qty-val-${qtyKey}" class="min-w-[1.25rem] sm:min-w-[1.5rem] text-center text-xs sm:text-sm font-black text-neutral-900">0</span>
-                            <button id="btn-inc-${qtyKey}" type="button" aria-label="Increase ${ariaLabelSafe}" onclick="adjustQty('${qtyKey}',1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-gs-black text-gs-orange disabled:opacity-40 disabled:cursor-not-allowed font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-95">+</button>
+                            <button id="btn-inc-${qtyKey}" type="button" disabled aria-label="Increase ${ariaLabelSafe}" onclick="adjustQty('${qtyKey}',1)" class="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-gs-black text-gs-orange disabled:opacity-40 disabled:cursor-not-allowed font-black text-sm sm:text-base flex items-center justify-center cursor-pointer active:scale-95">+</button>
                         </div>
                     </div>`;
             }).join('');
@@ -1055,7 +1062,7 @@
                 <div class="p-2.5 bg-white rounded-xl border border-neutral-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${st.title}</p>
-                        <span id="qty-card-badge-${st.key}" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">×0</span>
+                        <span id="qty-card-badge-${st.key}" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">x0</span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5">
                         ${tilesHtml}
@@ -1064,17 +1071,21 @@
         }
 
         function renderCheckRow(item, idPrefix = '') {
-            const isInHomeAddon = item.mode === 'addon' || item.mode === 'haul_tv';
-            const lockReason = isInHomeAddon ? 'Requires a parent SKU' : '';
-            const fullId = `${idPrefix}${item.id}`;
+            const isGatedAddon = item.mode === 'addon' || item.mode === 'haul_tv' || (Array.isArray(item.requiresAny) && item.requiresAny.length > 0);
+            const prefix = typeof idPrefix === 'string' ? idPrefix : '';
+            if (item.multiQty && !prefix) {
+                return renderStepper(item.id, item.name, item.sub, isGatedAddon ? 'Requires a parent SKU' : '', item.maxQty || 3, isGatedAddon);
+            }
+            const lockReason = isGatedAddon ? 'Requires a parent SKU' : '';
+            const fullId = `${prefix}${item.id}`;
             return `
-                <label id="row-${fullId}" class="flex items-center justify-between gap-3 p-2.5 bg-neutral-50/70 hover:bg-orange-50/40 rounded-xl border border-neutral-200 cursor-pointer transition">
+                <label id="row-${fullId}" class="flex items-center justify-between gap-3 p-2.5 bg-neutral-50/70 hover:bg-orange-50/40 rounded-xl border border-neutral-200 ${isGatedAddon ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'} transition">
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${item.name}</p>
                         <p class="text-xs text-neutral-500 leading-snug">${item.sub}</p>
-                        ${lockReason ? `<p id="lock-hint-${fullId}" class="hidden text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
+                        ${lockReason ? `<p id="lock-hint-${fullId}" class="text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
                     </div>
-                    <input type="checkbox" id="chk-${fullId}" data-svc-id="${item.id}" onchange="onSvcCheck('${item.id}', this.checked)">
+                    <input type="checkbox" id="chk-${fullId}" data-svc-id="${item.id}" ${isGatedAddon ? 'disabled' : ''} onchange="onSvcCheck('${item.id}', this.checked)">
                 </label>`;
         }
 
@@ -1107,10 +1118,25 @@
                             ✓ ${SD.meta.advBundleSoundbarNote}
                         </div>`;
                 }
+                if (c.type === 'soundbarBox') {
+                    const sbItems = SD.soundbarItems || [];
+                    const maxTotal = c.maxTotal || SOUNDBAR_MAX_TOTAL;
+                    const rowsHtml = sbItems.map(sb =>
+                        renderStepper(sb.key, sb.name, sb.sub, '', maxTotal, false)
+                    ).join('');
+                    return `
+                        <div class="p-2.5 bg-neutral-50 rounded-xl border border-neutral-200 space-y-2">
+                            <div class="flex items-center justify-between gap-2 flex-wrap">
+                                <span class="text-xs font-black uppercase text-neutral-600">${c.label}</span>
+                                <span id="sb-total-badge" class="hidden bg-gs-black text-gs-orange text-[10.5px] font-black px-2 py-0.5 rounded-full leading-none">0 / ${maxTotal} max</span>
+                            </div>
+                            ${rowsHtml}
+                        </div>`;
+                }
                 if (c.type === 'select') {
                     const opts = SD[c.optionsKey] || [];
                     return `
-                        <div class="space-y-1">
+                        <div class="space-y-1.5">
                             <label class="text-xs font-bold uppercase text-neutral-500">${c.label}</label>
                             <select id="sel-${c.stateKey}" onchange="onSvcSelect('${c.stateKey}', this.value)" class="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-3 py-2.5 text-sm font-bold outline-none focus:border-gs-orange">
                                 ${opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('')}
@@ -1123,7 +1149,7 @@
                     ).join('');
                     const steppersHtml = (c.stepperKeys || []).map(k => {
                         const s = SD.speakerConcealment[k];
-                        return s ? renderStepper(s.key, s.title, s.sub) : '';
+                        return s ? renderStepper(s.key, s.title, s.sub, '', s.maxQty || 3, false) : '';
                     }).join('');
                     return `
                         <div class="p-2.5 bg-neutral-50 rounded-xl border border-neutral-200 space-y-2">
@@ -1137,8 +1163,9 @@
                 if (c.type === 'stepper') {
                     const s = SD.steppers[c.stepperKey];
                     if (!s) return '';
-                    const lockReason = s.role === 'Add-On' ? 'Requires a parent SKU' : '';
-                    return renderStepper(s.key, s.title, s.sub, lockReason);
+                    const isAddonStepper = s.role === 'Add-On';
+                    const lockReason = isAddonStepper ? 'Requires a parent SKU' : '';
+                    return renderStepper(s.key, s.title, s.sub, lockReason, s.maxQty || null, isAddonStepper);
                 }
                 return '';
             }).join('');
@@ -1189,7 +1216,7 @@
 
                     <div class="pt-1 space-y-2">
                         <p class="text-xs font-black uppercase text-neutral-400 tracking-wider">TV Add-Ons & Accessories</p>
-                        ${(SD.tvAddons || []).map(renderCheckRow).join('')}
+                        ${(SD.tvAddons || []).map(item => renderCheckRow(item)).join('')}
                     </div>
 
                     <!-- v1 IN-HOME ONLY ADD-ON TOGGLE -->
@@ -1202,7 +1229,7 @@
                             <input type="checkbox" id="chk-show-inhome-only" onchange="toggleInHomeOnlySkus(this.checked)">
                         </label>
                         <div id="inhome-only-skus-box" class="hidden space-y-2 pt-1.5 border-t border-neutral-200">
-                            ${(SD.tvInHomeOnlyAddons || []).map(renderCheckRow).join('')}
+                            ${(SD.tvInHomeOnlyAddons || []).map(item => renderCheckRow(item)).join('')}
                         </div>
                     </div>
 
@@ -1212,25 +1239,41 @@
                             <span id="addl-tvs-lock-note" class="hidden text-[11px] font-semibold text-amber-700">🔒 Requires a parent SKU</span>
                         </div>
                         <div id="addl-tvs-list" class="space-y-2 transition-opacity">
-                            ${(SD.tvAdditionalSteppers || []).map(renderAdditionalTvCard).join('')}
+                            ${(SD.tvAdditionalSteppers || []).map(st => renderAdditionalTvCard(st)).join('')}
                         </div>
                     </div>
                 `
             );
 
             document.getElementById('pane-ht').innerHTML = tvSectionHtml + (SD.htSections || []).map(sec =>
-                renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(renderCheckRow).join(''))
+                renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(item => renderCheckRow(item)).join(''))
             ).join('');
 
-            // 2. PC & WI-FI PANE
-            document.getElementById('pane-pc').innerHTML = (SD.pcSections || []).map(sec =>
-                renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(renderCheckRow).join(''))
-            ).join('');
+            // Shared administrative item lookup (Site Survey & Recycling Tracking)
+            const htItemMap = {};
+            (SD.htSections || []).forEach(sec => {
+                (sec.items || []).forEach(item => { htItemMap[item.id] = item; });
+            });
 
-            // 3. SMART HOME PANE
-            document.getElementById('pane-sh').innerHTML = (SD.shSections || []).map(sec =>
-                renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(renderCheckRow).join(''))
-            ).join('');
+            // 2. PC & WI-FI PANE (includes synced Add-On Recycling Tracking)
+            document.getElementById('pane-pc').innerHTML = (SD.pcSections || []).map(sec => {
+                const sharedHtml = (sec.sharedItemIds || [])
+                    .map(id => htItemMap[id])
+                    .filter(Boolean)
+                    .map(item => renderCheckRow(item, 'pc-'))
+                    .join('');
+                return renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(item => renderCheckRow(item)).join('') + sharedHtml);
+            }).join('');
+
+            // 3. SMART HOME PANE (includes synced shared administrative items like Site Survey & Recycling)
+            document.getElementById('pane-sh').innerHTML = (SD.shSections || []).map(sec => {
+                const sharedHtml = (sec.sharedItemIds || [])
+                    .map(id => htItemMap[id])
+                    .filter(Boolean)
+                    .map(item => renderCheckRow(item, 'sh-'))
+                    .join('');
+                return renderAccordionCard(sec, renderSectionControls(sec.controls) + (sec.items || []).map(item => renderCheckRow(item)).join('') + sharedHtml);
+            }).join('');
 
             // 4. IN-STORE PRECINCT PANE (Common Floor Services + Show All Toggle)
             const precinctItemMap = {};
@@ -1261,7 +1304,7 @@
                     <label class="flex items-center justify-between gap-3 cursor-pointer">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-sm font-extrabold text-neutral-900">${SD.meta.precinctShowAllTitle || 'Show All Precinct Services'}</span>
+                                <span class="text-sm font-extrabold text-neutral-900">${SD.meta.precinctShowAllTitle || 'Show All In-Store Services'}</span>
                                 <span id="precinct-more-active-badge" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none">0 active</span>
                             </div>
                             <span class="text-xs text-neutral-500 block mt-0.5">${SD.meta.precinctShowAllSub || ''}</span>
@@ -1425,8 +1468,11 @@
                 const ids = SD && SD.tvInHomeOnlyAddons ? SD.tvInHomeOnlyAddons.map(i => i.id) : [];
                 ids.forEach(id => {
                     svcChecks[id] = false;
+                    svcQty[id] = 0;
                     const el = document.getElementById('chk-' + id);
                     if (el) el.checked = false;
+                    const qEl = document.getElementById('qty-val-' + id);
+                    if (qEl) qEl.innerText = '0';
                 });
             }
             updateServices();
@@ -1446,19 +1492,32 @@
             });
             updateServices();
         }
-        function onSvcSelect(key, val) { svcSelects[key] = val; updateServices(); }
+        function onSvcSelect(key, val) {
+            svcSelects[key] = val;
+            updateServices();
+        }
         function adjustQty(key, delta) {
-            svcQty[key] = Math.max(0, (svcQty[key] || 0) + delta);
+            const SD = window.SERVICES_DATA;
+            const sbKeys = (SD && SD.soundbarItems ? SD.soundbarItems.map(s => s.key) : []);
+            const maxQ = qtyMaxMap[key];
+            let next = Math.max(0, (svcQty[key] || 0) + delta);
+            if (typeof maxQ === 'number') next = Math.min(maxQ, next);
+            if (delta > 0 && sbKeys.includes(key)) {
+                const otherSbTotal = sbKeys.reduce((sum, k) => sum + (k === key ? 0 : (svcQty[k] || 0)), 0);
+                next = Math.min(next, Math.max(0, SOUNDBAR_MAX_TOTAL - otherSbTotal));
+            }
+            svcQty[key] = next;
             const el = document.getElementById('qty-val-' + key);
-            if (el) el.innerText = svcQty[key];
+            if (el) el.innerText = String(next);
             updateServices();
         }
         function applyAtmos(s5, s2) {
-            svcQty.spk5 = s5; svcQty.spk2 = s2;
+            svcQty.spk5 = Math.min(qtyMaxMap.spk5 || 3, Math.max(0, s5));
+            svcQty.spk2 = Math.min(qtyMaxMap.spk2 || 3, Math.max(0, s2));
             const e5 = document.getElementById('qty-val-spk5');
             const e2 = document.getElementById('qty-val-spk2');
-            if (e5) e5.innerText = s5;
-            if (e2) e2.innerText = s2;
+            if (e5) e5.innerText = String(svcQty.spk5);
+            if (e2) e2.innerText = String(svcQty.spk2);
             updateServices();
         }
 
@@ -1520,7 +1579,7 @@
             const isTotalMember = document.getElementById('svc-is-total-member')?.checked || false;
             const totalSubEl = document.getElementById('svc-total-member-sub');
             if (totalSubEl) {
-                totalSubEl.innerText = isTotalMember ? 'Total discounts ACTIVE' : 'Apply Precinct discounts';
+                totalSubEl.innerText = isTotalMember ? 'Total discounts ACTIVE' : 'Apply In-Store discounts';
             }
 
             // Backend-only team tracking used strictly to determine Parent vs. Add-On SKUs
@@ -1528,55 +1587,74 @@
             const deptCount = { ht: 0, pc: 0, sh: 0, precinct: 0 };
 
             const pushSku = (item) => {
-                basket.push({
-                    qty: 1,
-                    origPrice: item.price,
-                    ...item
-                });
-                if (item.dept === 'ht') deptCount.ht += (item.qty || 1);
-                else if (item.dept === 'pc') deptCount.pc += (item.qty || 1);
-                else if (item.dept === 'sh') deptCount.sh += (item.qty || 1);
-                else if (item.dept === 'precinct') deptCount.precinct += (item.qty || 1);
+                const addQty = item.qty || 1;
+                const existing = basket.find(b => b.sku === item.sku && b.price === item.price && b.role === item.role);
+                if (existing) {
+                    existing.qty += addQty;
+                } else {
+                    basket.push({
+                        qty: addQty,
+                        origPrice: item.price,
+                        ...item
+                    });
+                }
+                if (item.dept === 'ht') deptCount.ht += addQty;
+                else if (item.dept === 'pc') deptCount.pc += addQty;
+                else if (item.dept === 'sh') deptCount.sh += addQty;
+                else if (item.dept === 'precinct') deptCount.precinct += addQty;
             };
 
             const findOpt = (list, val) => (list || []).find(o => o.value === val && o.value !== 'none');
 
-            // Enforce that In-Home pure Add-On SKUs cannot be scheduled independently
+            // Enforce that pure Add-On SKUs cannot be scheduled independently (syncs all mirrored rows too)
             const syncAddonCheckboxLock = (id, unlocked) => {
                 if (!unlocked && svcChecks[id]) {
                     svcChecks[id] = false;
                 }
-                const chk = document.getElementById('chk-' + id);
-                const row = document.getElementById('row-' + id);
-                const hint = document.getElementById('lock-hint-' + id);
-                if (chk) {
+                const chks = document.querySelectorAll(`input[type="checkbox"][data-svc-id="${id}"]`);
+                chks.forEach(chk => {
                     chk.disabled = !unlocked;
                     if (!unlocked) chk.checked = false;
-                }
-                if (row) {
-                    row.classList.toggle('opacity-60', !unlocked);
-                    row.classList.toggle('cursor-not-allowed', !unlocked);
-                    row.classList.toggle('cursor-pointer', unlocked);
-                }
-                if (hint) hint.classList.toggle('hidden', unlocked);
+                    const row = chk.closest('label');
+                    if (row) {
+                        row.classList.toggle('opacity-60', !unlocked);
+                        row.classList.toggle('cursor-not-allowed', !unlocked);
+                        row.classList.toggle('cursor-pointer', unlocked);
+                        const hint = row.querySelector('[id^="lock-hint-"]');
+                        if (hint) hint.classList.toggle('hidden', unlocked);
+                    }
+                });
                 return unlocked && Boolean(svcChecks[id]);
             };
 
             const syncAddonStepperLock = (key, unlocked) => {
-                if (!unlocked && (svcQty[key] || 0) > 0) {
+                const maxQ = qtyMaxMap[key];
+                let q = svcQty[key] || 0;
+                if (!unlocked && q > 0) {
+                    q = 0;
                     svcQty[key] = 0;
-                    const valEl = document.getElementById('qty-val-' + key);
-                    if (valEl) valEl.innerText = '0';
                 }
+                if (typeof maxQ === 'number' && q > maxQ) {
+                    q = maxQ;
+                    svcQty[key] = q;
+                }
+                const valEl = document.getElementById('qty-val-' + key);
+                if (valEl) valEl.innerText = String(q);
                 const decBtn = document.getElementById('btn-dec-' + key);
                 const incBtn = document.getElementById('btn-inc-' + key);
                 const wrap = document.getElementById('stepper-' + key);
                 const hint = document.getElementById('lock-hint-stepper-' + key);
-                if (decBtn) decBtn.disabled = !unlocked;
-                if (incBtn) incBtn.disabled = !unlocked;
-                if (wrap) wrap.classList.toggle('opacity-60', !unlocked);
+                if (decBtn) decBtn.disabled = !unlocked || q <= 0;
+                if (incBtn) incBtn.disabled = !unlocked || (typeof maxQ === 'number' && q >= maxQ);
+                if (wrap) {
+                    wrap.classList.toggle('opacity-60', !unlocked);
+                    wrap.classList.toggle('border-gs-orange', unlocked && q > 0);
+                    wrap.classList.toggle('bg-orange-50/30', unlocked && q > 0);
+                    wrap.classList.toggle('border-neutral-200', !(unlocked && q > 0));
+                    wrap.classList.toggle('bg-white', !(unlocked && q > 0));
+                }
                 if (hint) hint.classList.toggle('hidden', unlocked);
-                return unlocked ? (svcQty[key] || 0) : 0;
+                return unlocked ? q : 0;
             };
 
             // =================================================================
@@ -1615,12 +1693,14 @@
             if (wifiOpt) {
                 hasParent[wifiOpt.team] = true;
                 pushSku({ sku: wifiOpt.sku, name: wifiOpt.name, price: wifiOpt.price, mins: wifiOpt.mins, crew: wifiOpt.crew, role: wifiOpt.role, team: wifiOpt.team, dept: wifiOpt.dept });
+                if (SD.guardrails.shCameraScope) guardrails.push(SD.guardrails.shCameraScope);
             }
 
             const poeOpt = findOpt(SD.shPoeCamOptions, svcSelects.shPoeCam);
             if (poeOpt) {
                 hasParent[poeOpt.team] = true;
                 pushSku({ sku: poeOpt.sku, name: poeOpt.name, price: poeOpt.price, mins: poeOpt.mins, crew: poeOpt.crew, role: poeOpt.role, team: poeOpt.team, dept: poeOpt.dept });
+                if (SD.guardrails.shCameraScope) guardrails.push(SD.guardrails.shCameraScope);
             }
 
             const shUnOpt = findOpt(SD.shUninstallOptions, svcSelects.shUninstall);
@@ -1641,12 +1721,19 @@
                             allHtShAddons.push({ ...item, team, dept });
                             return;
                         }
-                        if (!svcChecks[item.id]) return;
-                        if (item.mode === 'parent') {
-                            hasParent[team] = true;
-                            pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, mins: item.pMins, crew: item.crew, role: 'Parent', team, dept, note: item.note });
-                        } else if (item.mode === 'flex') {
+                        if (item.mode === 'flex') {
                             htShFlex.push({ ...item, team, dept });
+                            return;
+                        }
+                        if (item.mode === 'parent') {
+                            const q = item.multiQty ? syncAddonStepperLock(item.id, true) : (svcChecks[item.id] ? 1 : 0);
+                            if (q > 0) {
+                                hasParent[team] = true;
+                                pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, qty: q, mins: item.pMins, crew: item.crew, role: 'Parent', team, dept, note: item.note });
+                                if (item.guardrailKey && SD.guardrails[item.guardrailKey]) {
+                                    guardrails.push(SD.guardrails[item.guardrailKey]);
+                                }
+                            }
                         }
                     });
                 });
@@ -1655,25 +1742,49 @@
             collectCatalog(SD.htSections, 'ht');
             collectCatalog(SD.shSections, 'sh');
 
-            // Soundbar (Flex under ht_sh)
-            const sbOpt = findOpt(SD.soundbarOptions, svcSelects.soundbar);
-            if (sbOpt) {
+            // Soundbar Installations (Mix & Match across stand/mount/Sonos, shared max 3)
+            const sbItems = SD.soundbarItems || [];
+            let sbTotalQty = 0;
+            const activeSoundbars = [];
+            sbItems.forEach(sb => {
+                const q = syncAddonStepperLock(sb.key, true);
+                sbTotalQty += q;
+                if (q > 0) activeSoundbars.push({ sb, q });
+            });
+            // Enforce shared cap across all 4 Soundbar rows
+            const sbAtMax = sbTotalQty >= SOUNDBAR_MAX_TOTAL;
+            sbItems.forEach(sb => {
+                const incBtn = document.getElementById('btn-inc-' + sb.key);
+                if (incBtn && sbAtMax) incBtn.disabled = true;
+            });
+            const sbTotalBadge = document.getElementById('sb-total-badge');
+            if (sbTotalBadge) {
+                sbTotalBadge.innerText = `${sbTotalQty} / ${SOUNDBAR_MAX_TOTAL} max`;
+                sbTotalBadge.classList.toggle('hidden', sbTotalQty === 0);
+            }
+            // Resolve highest-tier soundbar as Parent if no other ht_sh Parent exists yet
+            activeSoundbars.sort((a, b) => (a.sb.prio || 9) - (b.sb.prio || 9));
+            activeSoundbars.forEach(({ sb, q }) => {
                 if (!hasParent.ht_sh) {
                     hasParent.ht_sh = true;
-                    pushSku({ ...sbOpt.parent, role: 'Parent', team: 'ht_sh', dept: 'ht' });
+                    pushSku({ ...sb.parent, qty: 1, role: 'Parent', team: 'ht_sh', dept: 'ht' });
+                    if (q > 1) {
+                        pushSku({ ...sb.addon, qty: q - 1, role: 'Add-On', team: 'ht_sh', dept: 'ht' });
+                    }
                 } else {
-                    pushSku({ ...sbOpt.addon, role: 'Add-On', team: 'ht_sh', dept: 'ht' });
+                    pushSku({ ...sb.addon, qty: q, role: 'Add-On', team: 'ht_sh', dept: 'ht' });
                 }
-            }
+            });
 
-            // Speaker Concealment Steppers (Flex under ht_sh)
+            // Speaker Concealment Steppers (Flex under ht_sh, max 3)
             ['spk5', 'spk2'].forEach(k => {
-                const q = svcQty[k] || 0;
                 const sp = SD.speakerConcealment[k];
-                if (q > 0 && sp) {
+                if (!sp) return;
+                const q = syncAddonStepperLock(k, true);
+                if (q > 0) {
                     if (!hasParent[sp.team]) {
                         hasParent[sp.team] = true;
-                        pushSku({ ...sp.parent, role: 'Parent', team: sp.team, dept: sp.dept });
+                        pushSku({ ...sp.parent, qty: 1, role: 'Parent', team: sp.team, dept: sp.dept });
                         if (q > 1) {
                             pushSku({ ...sp.addon, qty: q - 1, role: 'Add-On', team: sp.team, dept: sp.dept });
                         }
@@ -1683,24 +1794,37 @@
                 }
             });
 
-            // TV Add-On Flex items (e.g. ht-demo)
+            // TV Add-On Flex items (e.g. ht-demo, supports multiQty 1-3)
             (SD.tvAddons || []).forEach(item => {
-                if (!svcChecks[item.id] || item.mode !== 'flex') return;
+                if (item.mode !== 'flex') return;
+                const q = item.multiQty ? syncAddonStepperLock(item.id, true) : (svcChecks[item.id] ? 1 : 0);
+                if (q <= 0) return;
                 if (!hasParent[item.team]) {
                     hasParent[item.team] = true;
-                    pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, mins: item.pMins, crew: item.crew, role: 'Parent', team: item.team, dept: item.dept });
+                    pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, qty: 1, mins: item.pMins, crew: item.crew, role: 'Parent', team: item.team, dept: item.dept });
+                    if (q > 1) {
+                        pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q - 1, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                    }
                 } else {
-                    pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                    pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
                 }
             });
 
-            // Resolve remaining HT & SH Flex items
+            // Resolve remaining HT & SH Flex items (supports multiQty 1-3 on Home Theater & Smart Home items)
             htShFlex.forEach(item => {
+                const q = item.multiQty ? syncAddonStepperLock(item.id, true) : (svcChecks[item.id] ? 1 : 0);
+                if (q <= 0) return;
                 if (!hasParent[item.team]) {
                     hasParent[item.team] = true;
-                    pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, mins: item.pMins, crew: item.crew, role: 'Parent', team: item.team, dept: item.dept });
+                    pushSku({ sku: item.pSku, name: item.name, price: item.pPrice, qty: 1, mins: item.pMins, crew: item.crew, role: 'Parent', team: item.team, dept: item.dept });
+                    if (q > 1) {
+                        pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q - 1, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                    }
                 } else {
-                    pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                    pushSku({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                }
+                if (item.guardrailKey && SD.guardrails[item.guardrailKey]) {
+                    guardrails.push(SD.guardrails[item.guardrailKey]);
                 }
             });
 
@@ -1712,6 +1836,7 @@
             if (pcDataOpt) {
                 hasParent[pcDataOpt.team] = true;
                 pcResolvedItems.push({ sku: pcDataOpt.sku, name: pcDataOpt.name, price: pcDataOpt.price, mins: pcDataOpt.mins, crew: pcDataOpt.crew, role: pcDataOpt.role, team: pcDataOpt.team, dept: pcDataOpt.dept });
+                if (SD.guardrails.pcDataTransferScope) guardrails.push(SD.guardrails.pcDataTransferScope);
             }
 
             const pcFlex = [];
@@ -1722,24 +1847,34 @@
                         allPcAddons.push(item);
                         return;
                     }
-                    if (!svcChecks[item.id]) return;
+                    const q = item.multiQty ? syncAddonStepperLock(item.id, true) : (svcChecks[item.id] ? 1 : 0);
+                    if (q <= 0) return;
                     if (item.mode === 'parent') {
                         hasParent.pc = true;
-                        pcResolvedItems.push({ sku: item.pSku, name: item.name, price: item.pPrice, mins: item.pMins, crew: item.crew, role: 'Parent', team: 'pc', dept: 'pc' });
+                        pcResolvedItems.push({ sku: item.pSku, name: item.name, price: item.pPrice, qty: q, mins: item.pMins, crew: item.crew, role: 'Parent', team: 'pc', dept: 'pc' });
+                        if (item.guardrailKey && SD.guardrails[item.guardrailKey]) {
+                            guardrails.push(SD.guardrails[item.guardrailKey]);
+                        }
                     } else if (item.mode === 'flex') {
-                        pcFlex.push(item);
+                        pcFlex.push({ item, q });
                     }
                 });
             });
 
-            // Sort PC Flex by priority so New PC Setup / Wi-Fi / Modem / Virus claim Parent before Printer / Email
-            pcFlex.sort((a, b) => (a.prio || 9) - (b.prio || 9));
-            pcFlex.forEach(item => {
+            // Sort PC Flex by smallest Add-On discount first (Wi-Fi/Modem $60 -> Printer/Email $65 -> New PC/Virus $75) to minimize total price
+            pcFlex.sort((a, b) => (a.item.prio || 9) - (b.item.prio || 9));
+            pcFlex.forEach(({ item, q }) => {
                 if (!hasParent.pc) {
                     hasParent.pc = true;
-                    pcResolvedItems.push({ sku: item.pSku, name: item.name, price: item.pPrice, mins: item.pMins, crew: item.crew, role: 'Parent', team: 'pc', dept: 'pc' });
+                    pcResolvedItems.push({ sku: item.pSku, name: item.name, price: item.pPrice, qty: 1, mins: item.pMins, crew: item.crew, role: 'Parent', team: 'pc', dept: 'pc' });
+                    if (q > 1) {
+                        pcResolvedItems.push({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q - 1, mins: item.aMins, crew: item.crew, role: 'Add-On', team: 'pc', dept: 'pc' });
+                    }
                 } else {
-                    pcResolvedItems.push({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: 'pc', dept: 'pc' });
+                    pcResolvedItems.push({ sku: item.aSku, name: `Add-On ${item.name}`, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: 'pc', dept: 'pc' });
+                }
+                if (item.guardrailKey && SD.guardrails[item.guardrailKey]) {
+                    guardrails.push(SD.guardrails[item.guardrailKey]);
                 }
             });
 
@@ -1752,22 +1887,28 @@
             if (addlTvsLockNote) addlTvsLockNote.classList.toggle('hidden', canAddHtSh);
             if (addlTvsList) addlTvsList.classList.toggle('opacity-60', !canAddHtSh);
 
-            // Additional TVs (Independent per-size Add-On SKUs; gated on ht_sh parent)
+            // Additional TVs (Independent per-size Add-On SKUs; gated on ht_sh parent, max 3)
             (SD.tvAdditionalSteppers || []).forEach(st => {
                 let cardTotal = 0;
+                const maxQ = st.maxQty || 3;
                 (SD.tvSizes || []).forEach(sz => {
                     const qtyKey = `${st.key}_${sz.key}`;
-                    if (!canAddHtSh && (svcQty[qtyKey] || 0) > 0) {
+                    let q = svcQty[qtyKey] || 0;
+                    if (!canAddHtSh && q > 0) {
+                        q = 0;
                         svcQty[qtyKey] = 0;
-                        const valEl = document.getElementById('qty-val-' + qtyKey);
-                        if (valEl) valEl.innerText = '0';
                     }
+                    if (q > maxQ) {
+                        q = maxQ;
+                        svcQty[qtyKey] = q;
+                    }
+                    const valEl = document.getElementById('qty-val-' + qtyKey);
+                    if (valEl) valEl.innerText = String(q);
                     const decBtn = document.getElementById('btn-dec-' + qtyKey);
                     const incBtn = document.getElementById('btn-inc-' + qtyKey);
-                    if (decBtn) decBtn.disabled = !canAddHtSh;
-                    if (incBtn) incBtn.disabled = !canAddHtSh;
+                    if (decBtn) decBtn.disabled = !canAddHtSh || q <= 0;
+                    if (incBtn) incBtn.disabled = !canAddHtSh || q >= maxQ;
 
-                    const q = canAddHtSh ? (svcQty[qtyKey] || 0) : 0;
                     cardTotal += q;
 
                     const tile = document.getElementById('qty-tile-' + qtyKey);
@@ -1789,30 +1930,38 @@
 
                 const cardBadge = document.getElementById('qty-card-badge-' + st.key);
                 if (cardBadge) {
-                    cardBadge.innerText = `×${cardTotal}`;
+                    cardBadge.innerText = `x${cardTotal}`;
                     cardBadge.classList.toggle('hidden', cardTotal === 0);
                 }
             });
 
-            // TV Add-On Checkboxes (addon & haul_tv)
+            // TV Add-On Items (addon & haul_tv — supports multiQty 1-3, gated on ht_sh parent)
             (SD.tvAddons || []).forEach(item => {
                 if (item.mode === 'addon') {
-                    if (syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team]))) {
-                        pushSku({ sku: item.aSku, name: item.basketName || item.name, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                    const q = item.multiQty
+                        ? syncAddonStepperLock(item.id, Boolean(hasParent[item.team]))
+                        : (syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team])) ? 1 : 0);
+                    if (q > 0) {
+                        pushSku({ sku: item.aSku, name: item.basketName || item.name, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
                     }
                 } else if (item.mode === 'haul_tv') {
-                    if (syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team]))) {
+                    const q = item.multiQty
+                        ? syncAddonStepperLock(item.id, Boolean(hasParent[item.team]))
+                        : (syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team])) ? 1 : 0);
+                    if (q > 0) {
                         const haul = selectedTvSize === '55' ? item.small : item.large;
-                        pushSku({ sku: haul.sku, name: haul.name, price: haul.price, mins: haul.mins, crew: haul.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                        pushSku({ sku: haul.sku, name: haul.name, price: haul.price, qty: q, mins: haul.mins, crew: haul.crew, role: 'Add-On', team: item.team, dept: item.dept });
                     }
                 }
             });
 
-            // In-Home Only TV Add-Ons
+            // In-Home Only TV Add-Ons (supports multiQty 1-3, gated on ht_sh parent)
             (SD.tvInHomeOnlyAddons || []).forEach(item => {
-                const isActive = syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team]));
-                if (showInHomeOnlySkus && isActive) {
-                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                const q = item.multiQty
+                    ? syncAddonStepperLock(item.id, Boolean(hasParent[item.team]))
+                    : (syncAddonCheckboxLock(item.id, Boolean(hasParent[item.team])) ? 1 : 0);
+                if (showInHomeOnlySkus && q > 0) {
+                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
                     if (item.guardrailKey && SD.guardrails[item.guardrailKey]) {
                         guardrails.push(SD.guardrails[item.guardrailKey]);
                     }
@@ -1826,14 +1975,23 @@
                 const q = syncAddonStepperLock(k, Boolean(hasParent[st.team]));
                 if (q > 0) {
                     pushSku({ sku: st.sku, name: st.name, price: st.price, qty: q, mins: st.mins, crew: st.crew, role: st.role, team: st.team, dept: st.dept });
+                    if ((k === 'shWifiAdd' || k === 'shPoeAdd') && SD.guardrails.shCameraScope) {
+                        guardrails.push(SD.guardrails.shCameraScope);
+                    }
                 }
             });
 
-            // HT & SH Section Add-On Checkboxes (respects crossTeam: true for Recycling Tracking)
+            // HT & SH Section Add-On Items (supports multiQty 1-3, unlockIds e.g. Starlink -> Custom Mounting, & crossTeam Recycling)
             allHtShAddons.forEach(item => {
-                const unlocked = item.crossTeam ? (hasParent.ht_sh || hasParent.pc) : Boolean(hasParent[item.team]);
-                if (syncAddonCheckboxLock(item.id, unlocked)) {
-                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
+                const hasSpecificUnlock = Array.isArray(item.unlockIds) && item.unlockIds.some(uid => Boolean(svcChecks[uid]) || (svcQty[uid] || 0) > 0);
+                const unlocked = item.crossTeam
+                    ? (hasParent.ht_sh || hasParent.pc || hasParent.third_party)
+                    : (Boolean(hasParent[item.team]) || hasSpecificUnlock);
+                const q = item.multiQty
+                    ? syncAddonStepperLock(item.id, unlocked)
+                    : (syncAddonCheckboxLock(item.id, unlocked) ? 1 : 0);
+                if (q > 0) {
+                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: item.team, dept: item.dept });
                 }
             });
 
@@ -1843,8 +2001,11 @@
             pcResolvedItems.forEach(item => pushSku(item));
 
             allPcAddons.forEach(item => {
-                if (syncAddonCheckboxLock(item.id, hasParent.pc)) {
-                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, mins: item.aMins, crew: item.crew, role: 'Add-On', team: 'pc', dept: 'pc' });
+                const q = item.multiQty
+                    ? syncAddonStepperLock(item.id, hasParent.pc)
+                    : (syncAddonCheckboxLock(item.id, hasParent.pc) ? 1 : 0);
+                if (q > 0) {
+                    pushSku({ sku: item.aSku, name: item.name, price: item.aPrice, qty: q, mins: item.aMins, crew: item.crew, role: 'Add-On', team: 'pc', dept: 'pc' });
                 }
             });
 
@@ -1858,7 +2019,7 @@
             });
 
             // =================================================================
-            // 3. IN-STORE PRECINCT (Backend routing: precinct — ISOLATED)
+            // 3. IN-STORE SERVICES (Backend routing: precinct — ISOLATED)
             // =================================================================
             let totalSavings = 0;
             let freeCount = 0;
@@ -1866,50 +2027,98 @@
             let hasPrecinctHw = false;
             const commonPrecinctSet = new Set(SD.precinctCommonIds || []);
             let extraPrecinctCount = 0;
+            const gatedPrecinctAddons = [];
 
+            const addPrecinctItem = (item) => {
+                hasParent.precinct = true;
+                if (item.hw) hasPrecinctHw = true;
+                if (!commonPrecinctSet.has(item.id)) extraPrecinctCount++;
+
+                let saving = 0;
+                if (item.perk === 'Total: Included') {
+                    saving = item.price;
+                    freeCount++;
+                } else if (item.perk === 'Total: 20% Off') {
+                    saving = +(item.price * 0.20).toFixed(2);
+                    pct20Count++;
+                } else if (item.perk === 'Total: Est. Incl / 20% Off') {
+                    saving = item.price;
+                    freeCount++;
+                }
+                totalSavings += saving;
+
+                const effectivePrice = isTotalMember ? Math.max(0, +(item.price - saving).toFixed(2)) : item.price;
+                pushSku({
+                    sku: item.sku,
+                    name: item.name,
+                    price: effectivePrice,
+                    origPrice: item.price,
+                    mins: item.mins,
+                    fopMins: item.fopMins || 0,
+                    crew: item.loc,
+                    role: item.role || 'In-Store',
+                    team: 'precinct',
+                    dept: 'precinct',
+                    perk: item.perk,
+                    totalDiscounted: isTotalMember && saving > 0
+                });
+            };
+
+            // Pass 1: Standalone / Parent In-Store Services
             (SD.precinctSections || []).forEach(sec => {
                 (sec.items || []).forEach(item => {
-                    if (!svcChecks[item.id]) return;
-                    hasParent.precinct = true;
-                    if (item.hw) hasPrecinctHw = true;
-                    if (!commonPrecinctSet.has(item.id)) extraPrecinctCount++;
-
-                    let saving = 0;
-                    if (item.perk === 'Total: Included') {
-                        saving = item.price;
-                        freeCount++;
-                    } else if (item.perk === 'Total: 20% Off') {
-                        saving = +(item.price * 0.20).toFixed(2);
-                        pct20Count++;
-                    } else if (item.perk === 'Total: Est. Incl / 20% Off') {
-                        saving = item.price;
-                        freeCount++;
+                    if (Array.isArray(item.requiresAny) && item.requiresAny.length > 0) {
+                        gatedPrecinctAddons.push(item);
+                        return;
                     }
-                    totalSavings += saving;
-
-                    const effectivePrice = isTotalMember ? Math.max(0, +(item.price - saving).toFixed(2)) : item.price;
-                    pushSku({
-                        sku: item.sku,
-                        name: item.name,
-                        price: effectivePrice,
-                        origPrice: item.price,
-                        mins: item.mins,
-                        crew: item.loc,
-                        role: item.role || 'In-Store',
-                        team: 'precinct',
-                        dept: 'precinct',
-                        perk: item.perk,
-                        totalDiscounted: isTotalMember && saving > 0
-                    });
+                    if (!svcChecks[item.id]) return;
+                    addPrecinctItem(item);
                 });
             });
 
-            // Precinct Guardrails
+            // Pass 2: Gated In-Store Add-On SKUs (pr-famadd requires pr-famsafe; pr-blddata requires pr-mobo/pr-pcbuild)
+            gatedPrecinctAddons.forEach(item => {
+                const unlocked = item.requiresAny.some(reqId => Boolean(svcChecks[reqId]));
+                if (syncAddonCheckboxLock(item.id, unlocked)) {
+                    addPrecinctItem(item);
+                }
+            });
+
+            // In-Store SOW Combination & Compatibility Guardrails
+            const anyChecked = ids => ids.some(id => Boolean(svcChecks[id]));
+            const hasCounterRestricted = anyChecked(['pr-quick', 'pr-pwreset', 'pr-famsafe', 'pr-famadd']);
+            const hasSetup = anyChecked(['pr-pcsetup', 'pr-devsetup', 'pr-mobshld', 'pr-tabshld']);
+            const hasOsRepair = anyChecked(['pr-diag', 'pr-osinst', 'pr-osrep', 'pr-swinst', 'pr-swrep', 'pr-tuneup']);
+            const hasOsRepairExSwInst = anyChecked(['pr-diag', 'pr-osinst', 'pr-osrep', 'pr-swrep', 'pr-tuneup']);
+            const hasHwUpgrade = anyChecked(['pr-ram', 'pr-hdd', 'pr-psu', 'pr-gpu', 'pr-opt', 'pr-bat', 'pr-cpu', 'pr-misc']);
+            const hasBuild = anyChecked(['pr-mobo', 'pr-pcbuild', 'pr-blddata']);
+
             if (hasPrecinctHw) guardrails.push(SD.guardrails.appleMacHardware);
             if (svcChecks['pr-osinst'] && svcChecks['pr-osrep']) guardrails.push(SD.guardrails.osConflict);
             if (svcChecks['pr-swinst'] && svcChecks['pr-swrep']) guardrails.push(SD.guardrails.swConflict);
             if (svcChecks['pr-console'] && deptCount.precinct > 1) guardrails.push(SD.guardrails.consoleStandalone);
-            if (svcChecks['pr-blddata'] && !svcChecks['pr-mobo'] && !svcChecks['pr-pcbuild']) guardrails.push(SD.guardrails.buildDataPairing);
+            if (svcChecks['pr-mobo'] && svcChecks['pr-pcbuild']) guardrails.push(SD.guardrails.buildMutualConflict);
+            if (hasBuild && (hasCounterRestricted || hasSetup || hasOsRepair || svcChecks['pr-databup'] || svcChecks['pr-android'] || hasHwUpgrade)) {
+                guardrails.push(SD.guardrails.buildCategoryConflict);
+            }
+            if (svcChecks['pr-tuneup'] && (svcChecks['pr-diag'] || svcChecks['pr-osinst'] || svcChecks['pr-osrep'])) {
+                guardrails.push(SD.guardrails.tuneupConflict);
+            }
+            if (hasCounterRestricted && (hasOsRepair || svcChecks['pr-databup'] || svcChecks['pr-android'] || hasHwUpgrade || svcChecks['pr-pcsetup'] || svcChecks['pr-devsetup'])) {
+                guardrails.push(SD.guardrails.counterConflict);
+            }
+            if (svcChecks['pr-pcsetup'] && (hasOsRepairExSwInst || svcChecks['pr-android'])) {
+                guardrails.push(SD.guardrails.pcSetupConflict);
+            }
+            if (svcChecks['pr-devsetup'] && (hasOsRepair || svcChecks['pr-databup'] || hasHwUpgrade)) {
+                guardrails.push(SD.guardrails.deviceSetupConflict);
+            }
+            if (((svcChecks['pr-mobshld'] || svcChecks['pr-tabshld']) && hasOsRepair) || (svcChecks['pr-mobshld'] && (hasHwUpgrade || svcChecks['pr-databup']))) {
+                guardrails.push(SD.guardrails.shieldConflict);
+            }
+            if (svcChecks['pr-android'] && (hasOsRepair || svcChecks['pr-databup'] || hasHwUpgrade)) {
+                guardrails.push(SD.guardrails.androidDataConflict);
+            }
 
             const morePrecinctBadge = document.getElementById('precinct-more-active-badge');
             if (morePrecinctBadge) {
@@ -1924,7 +2133,7 @@
             const sumParts = [];
             if (freeCount > 0) sumParts.push(`${freeCount} included free`);
             if (pct20Count > 0) sumParts.push(`${pct20Count} at 20% off`);
-            resolvedTotalSavingsSummary = sumParts.length > 0 ? `Precinct services: ${sumParts.join(' & ')}` : '';
+            resolvedTotalSavingsSummary = sumParts.length > 0 ? `In-Store Services: ${sumParts.join(' & ')}` : '';
 
             // Update Guardrails UI
             const gBox = document.getElementById('svc-guardrails-box');
@@ -1962,7 +2171,13 @@
             setBadge('badge-dept-sh', deptCount.sh);
 
             // Render Basket List (No team badges/labels displayed)
-            const totalMins = basket.reduce((s, i) => s + ((i.mins || 0) * i.qty), 0);
+            // Deduplicate shared 34m FOP check-in/pickup time when multiple BOP In-Store services are combined
+            const rawMins = basket.reduce((s, i) => s + ((i.mins || 0) * i.qty), 0);
+            const bopWithFopItems = basket.filter(i => i.fopMins && i.fopMins > 0);
+            const sharedFopSavings = bopWithFopItems.length > 1
+                ? bopWithFopItems.slice(1).reduce((s, i) => s + i.fopMins, 0)
+                : 0;
+            const totalMins = Math.max(0, rawMins - sharedFopSavings);
             const hrs = Math.floor(totalMins / 60), remM = totalMins % 60;
             const timeStr = hrs > 0 ? `${hrs}h ${remM}m` : `${remM}m`;
             document.getElementById('svc-basket-meta').innerText = `${totalSkus} SKU${totalSkus === 1 ? '' : 's'} • Est. ${timeStr} labor`;
@@ -1986,7 +2201,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1 flex-wrap mb-1">
                                         <span class="${roleCls} text-[10px] font-black px-1.5 py-0.5 rounded uppercase">${item.role}</span>
-                                        ${item.qty > 1 ? `<span class="bg-slate-800 text-white text-[10px] font-black px-1.5 py-0.5 rounded">×${item.qty}</span>` : ''}
+                                        ${item.qty > 1 ? `<span class="bg-gs-black text-gs-orange text-[10.5px] font-black px-1.5 py-0.5 rounded normal-case">x${item.qty}</span>` : ''}
                                         ${item.perk ? `<span class="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-1.5 py-0.5 rounded">${item.perk}</span>` : ''}
                                     </div>
                                     <p class="text-sm font-extrabold text-neutral-900 leading-snug">${item.name}</p>
@@ -2143,12 +2358,29 @@
 
         function openPosBarcodeModal() {
             if (resolvedServicesBasket.length === 0) return;
+            const bySku = new Map();
+            resolvedServicesBasket.forEach(item => {
+                const qty = item.qty || 1;
+                const lineTotal = item.price * qty;
+                if (bySku.has(item.sku)) {
+                    const existing = bySku.get(item.sku);
+                    existing.qty += qty;
+                    existing.lineTotal += lineTotal;
+                } else {
+                    bySku.set(item.sku, { ...item, qty, lineTotal });
+                }
+            });
+            const uniqueItems = Array.from(bySku.values());
+
             const listEl = document.getElementById('pos-barcode-sheet-list');
-            listEl.innerHTML = resolvedServicesBasket.map((item, idx) => `
+            listEl.innerHTML = uniqueItems.map((item, idx) => `
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm text-center space-y-1.5 barcode-scan-card">
-                    <div class="flex items-center justify-between text-xs font-black uppercase">
-                        <span class="text-neutral-500">${item.role}</span>
-                        <span class="text-gs-orange">${item.qty > 1 ? `QTY ×${item.qty} • ` : ''}$${(item.price * item.qty).toFixed(2)}</span>
+                    <div class="flex items-center justify-between text-xs font-black uppercase gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-neutral-500">${item.role}</span>
+                            ${item.qty > 1 ? `<span class="bg-gs-black text-gs-orange text-xs font-black px-2 py-0.5 rounded-full tracking-wide normal-case">x${item.qty}</span>` : ''}
+                        </div>
+                        <span class="text-gs-orange">${item.qty > 1 ? `$${item.price.toFixed(2)} ea • ` : ''}$${item.lineTotal.toFixed(2)}</span>
                     </div>
                     <p class="text-sm font-extrabold text-slate-900">${item.name}</p>
                     <svg id="sheet-bc-svg-${idx}"></svg>
@@ -2156,7 +2388,7 @@
 
             document.getElementById('pos-barcode-modal').classList.remove('hidden');
             if (typeof JsBarcode !== 'undefined') {
-                resolvedServicesBasket.forEach((item, idx) => {
+                uniqueItems.forEach((item, idx) => {
                     try {
                         JsBarcode('#sheet-bc-svg-' + idx, item.sku, { format: 'CODE128', width: 2.2, height: 56, displayValue: true, fontSize: 14, margin: 8 });
                     } catch (e) {}
