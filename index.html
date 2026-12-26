@@ -149,8 +149,8 @@
                     <!-- Invisible Header Trigger Button for Employee Promo Check-In Modal -->
                     <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="min-w-0 flex-1 text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90">
                         <span id="header-brand-badge" class="bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center">BIR Calculator</span>
-                        <span id="header-main-title" class="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight truncate">Last Minute Savings</span>
-                        <span id="header-sub-title" class="block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide truncate">Deactivates: December 25, 2026 @ 12:00 AM Local Time</span>
+                        <span id="header-main-title" class="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight truncate">Year-End Sale</span>
+                        <span id="header-sub-title" class="block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide truncate">Deactivates: January 1, 2027 @ 12:00 AM Local Time</span>
                     </button>
                     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" class="hidden bg-bb-yellow hover:bg-yellow-300 text-slate-950 text-xs sm:text-sm md:text-base font-black py-1.5 px-2.5 md:px-3.5 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95 items-center gap-1 whitespace-nowrap">
@@ -195,9 +195,9 @@
                                 <span id="plus-discount-badge" class="hidden bg-bb-yellow text-slate-950 text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">50% OFF PLUS ($15.00 SAVINGS)</span>
                                 <span id="calc-total-svc-badge" class="hidden bg-gs-black text-gs-orange text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">🛡️ TOTAL SAVES $0.00 ON SERVICES</span>
                             </div>
-                            <p class="text-xs lg:text-sm text-blue-700 leading-snug mt-0.5">2% Storewide (12/18–12/24) • 4% Blink • 10% Select Laundry • 20% 5-Game Pack • $40 Off M365</p>
+                            <p class="text-xs lg:text-sm text-blue-700 leading-snug mt-0.5">1% Storewide • 5% Samsung Soundbars • 10% Select Laundry • 20% 5-Game Pack</p>
                         </div>
-                        <input id="global-membership" type="checkbox" class="shrink-0" onchange="calculate()">
+                        <input id="global-membership" type="checkbox" class="shrink-0" onchange="handleGlobalMembershipToggle()">
                     </label>
 
                     <!-- 50% OFF PLUS MEMBERSHIP PROMO -->
@@ -218,13 +218,13 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
                             <label class="block text-xs lg:text-sm font-bold text-slate-500 uppercase">Best Buy Credit Card</label>
-                            <span class="bg-bb-yellow text-slate-950 text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase tracking-wider">🔥 20% Back New Card (12/14 – 12/25)</span>
+                            <span class="bg-slate-100 text-slate-700 border border-slate-200 text-[10.5px] font-extrabold px-1.5 py-0.5 rounded uppercase tracking-wider">10% First-Day • 5% Existing</span>
                         </div>
                         <input type="hidden" id="global-card" value="none">
                         <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl">
                             <button id="btn-card-none" type="button" onclick="setCardStatus('none')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95">No Card</button>
                             <button id="btn-card-existing" type="button" onclick="setCardStatus('existing')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95">Existing (5%)</button>
-                            <button id="btn-card-new" type="button" onclick="setCardStatus('new')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95"><span class="hidden sm:inline">New Approved (20%)</span><span class="sm:hidden">New Card (20%)</span></button>
+                            <button id="btn-card-new" type="button" onclick="setCardStatus('new')" class="py-2 sm:py-2.5 px-1 sm:px-1.5 text-center text-[11.5px] sm:text-sm lg:text-base font-bold whitespace-nowrap rounded-lg transition-all text-slate-600 hover:text-slate-900 cursor-pointer active:scale-95"><span class="hidden sm:inline">New Approved (10%)</span><span class="sm:hidden">New Card (10%)</span></button>
                         </div>
                     </div>
 
@@ -275,10 +275,10 @@
                         <div class="flex justify-between items-start gap-2">
                             <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                    <span class="bg-bb-blue text-white text-[10.5px] lg:text-xs font-black px-1.5 py-0.5 rounded uppercase shrink-0">⭐ 2% MEMBER PROMO</span>
+                                    <span class="bg-bb-blue text-white text-[10.5px] lg:text-xs font-black px-1.5 py-0.5 rounded uppercase shrink-0">1% MEMBER BASE</span>
                                     <label class="text-sm lg:text-base font-bold text-slate-900">All Other Storewide Purchases</label>
                                 </div>
-                                <span class="text-xs lg:text-sm text-blue-800 font-medium block leading-snug">2% Back in Rewards for Plus/Total Members (normally 1%) • Activate in App/Online • Valid Dec 18 – Dec 24</span>
+                                <span class="text-xs lg:text-sm text-blue-800 font-medium block leading-snug">Standard 1% Back in Rewards for Plus & Total Members</span>
                             </div>
                             <span id="rate-general" class="shrink-0 whitespace-nowrap text-xs lg:text-sm font-black text-blue-800 bg-blue-100 border border-blue-200 px-2 py-0.5 rounded-md">Rate: 0%</span>
                         </div>
@@ -329,7 +329,45 @@
                         </div>
                     </div>
 
-                    <!-- DEPARTMENT 2: GAMING -->
+                    <!-- DEPARTMENT 2: HOME THEATER (NEW SAMSUNG SOUNDBARS PROMO) -->
+                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
+                        <button type="button" onclick="toggleAccordion('dept-hometheater')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left cursor-pointer">
+                            <div class="flex items-center gap-2">
+                                <span class="text-lg">🔊</span>
+                                <div>
+                                    <h3 class="text-sm lg:text-base font-bold text-slate-900">Home Theater</h3>
+                                    <p class="text-xs text-slate-500 font-medium">5% Back on Samsung Soundbars (Dec 25 – Jan 10)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span id="badge-dept-hometheater" class="hidden text-xs font-extrabold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">Active</span>
+                                <span id="chevron-dept-hometheater" class="chevron open text-slate-400 text-sm">▼</span>
+                            </div>
+                        </button>
+                        <div id="dept-hometheater" class="accordion-content open p-3 border-t border-slate-100">
+                            <div class="p-3 bg-indigo-50/50 rounded-xl border border-indigo-200 space-y-1.5">
+                                <div class="flex justify-between items-start gap-2">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
+                                            <span class="bg-indigo-700 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">5% MEMBER PROMO</span>
+                                            <label class="text-sm lg:text-base font-bold text-slate-900">Samsung Soundbars</label>
+                                        </div>
+                                        <span class="text-xs text-indigo-900 font-medium block">5% Back for Plus/Total Members (normally 1%) • Activate in App/Online • Dec 25 – Jan 10</span>
+                                    </div>
+                                    <span id="rate-samsung-sb" class="shrink-0 whitespace-nowrap text-xs font-black text-indigo-800 bg-indigo-100 border border-indigo-200 px-2 py-0.5 rounded-md">Rate: 0%</span>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <div class="relative flex-1">
+                                        <span class="absolute left-3 top-2.5 text-slate-400 text-base">$</span>
+                                        <input id="amt-samsung-sb" type="number" pattern="[0-9]*" inputmode="decimal" placeholder="0.00" class="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2.5 text-base outline-none focus:border-indigo-600 font-semibold" oninput="calculate()">
+                                    </div>
+                                    <div class="w-24 lg:w-28 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-sm font-extrabold text-indigo-800 shrink-0" id="reward-samsung-sb">$0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DEPARTMENT 3: GAMING -->
                     <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
                         <button type="button" onclick="toggleAccordion('dept-gaming')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left cursor-pointer">
                             <div class="flex items-center gap-2">
@@ -383,94 +421,6 @@
                                         <input id="amt-games-5pack" type="number" pattern="[0-9]*" inputmode="decimal" placeholder="0.00" class="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2.5 text-base outline-none focus:border-emerald-500 font-semibold" oninput="calculate()">
                                     </div>
                                     <div class="w-24 lg:w-28 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-sm font-extrabold text-emerald-800 shrink-0" id="reward-games-5pack">$0.00</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- DEPARTMENT 3: PC & SOFTWARE -->
-                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                        <button type="button" onclick="toggleAccordion('dept-computers')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left cursor-pointer">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">💻</span>
-                                <div>
-                                    <h3 class="text-sm lg:text-base font-bold text-slate-900">PC & Software</h3>
-                                    <p class="text-xs text-slate-500 font-medium">Microsoft 365 Bundle ($40 Off Member / $20 Off Non-Member)</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="badge-dept-computers" class="hidden text-xs font-extrabold text-blue-700 bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">Active</span>
-                                <span id="chevron-dept-computers" class="chevron text-slate-400 text-sm">▼</span>
-                            </div>
-                        </button>
-                        <div id="dept-computers" class="accordion-content p-3 border-t border-slate-100">
-                            <div class="p-3 bg-sky-50/60 rounded-xl border border-sky-200 space-y-2.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                            <span id="m365-promo-badge" class="bg-slate-700 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">SAVE $20 (NON-MEMBER)</span>
-                                            <span class="text-sm lg:text-base font-bold text-slate-900">Microsoft 365 (12-Mo) Bundle</span>
-                                        </div>
-                                        <p class="text-xs text-sky-900 font-medium">With select PC or Apple device • Same receipt • Dec 11 – Dec 24</p>
-                                    </div>
-                                    <span id="rate-m365" class="shrink-0 whitespace-nowrap text-xs font-black text-sky-800 bg-sky-100 border border-sky-200 px-2 py-0.5 rounded-md">Rate: 0%</span>
-                                </div>
-                                <input type="hidden" id="selected-m365-plan" value="none">
-                                <div class="grid grid-cols-3 gap-1.5 bg-white/90 p-1 rounded-xl border border-sky-200/80">
-                                    <button id="btn-m365-none" type="button" onclick="setM365Plan('none')" class="py-2 px-1.5 text-center rounded-lg transition-all bg-bb-blue text-white shadow-sm cursor-pointer active:scale-95">
-                                        <span class="block text-sm font-bold">None</span>
-                                        <span class="block text-[11px] opacity-80">Not Added</span>
-                                    </button>
-                                    <button id="btn-m365-personal" type="button" onclick="setM365Plan('personal')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
-                                        <span class="block text-sm font-bold">Personal</span>
-                                        <span id="m365-personal-price" class="block text-xs font-extrabold text-sky-700">$79.99</span>
-                                    </button>
-                                    <button id="btn-m365-family" type="button" onclick="setM365Plan('family')" class="py-2 px-1.5 text-center rounded-lg transition-all text-slate-700 hover:bg-sky-50 cursor-pointer active:scale-95">
-                                        <span class="block text-sm font-bold">Family</span>
-                                        <span id="m365-family-price" class="block text-xs font-extrabold text-sky-700">$109.99</span>
-                                    </button>
-                                </div>
-                                <div id="m365-selected-summary" class="hidden flex items-center justify-between bg-white border border-sky-200 rounded-lg px-2.5 py-1.5 text-xs">
-                                    <span id="m365-summary-label" class="font-bold text-slate-700">Added</span>
-                                    <span id="reward-m365" class="font-extrabold text-bb-blue">+$0.00 rewards</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- DEPARTMENT 4: SMART HOME -->
-                    <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-                        <button type="button" onclick="toggleAccordion('dept-smarthome')" class="w-full bg-slate-50 hover:bg-slate-100/80 p-3 flex justify-between items-center text-left cursor-pointer">
-                            <div class="flex items-center gap-2">
-                                <span class="text-lg">🏠</span>
-                                <div>
-                                    <h3 class="text-sm lg:text-base font-bold text-slate-900">Smart Home</h3>
-                                    <p class="text-xs text-slate-500 font-medium">4% Back on Blink Products (Dec 18 – Dec 24)</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span id="badge-dept-smarthome" class="hidden text-xs font-extrabold text-cyan-800 bg-cyan-50 border border-cyan-200 px-2 py-0.5 rounded-md">Active</span>
-                                <span id="chevron-dept-smarthome" class="chevron text-slate-400 text-sm">▼</span>
-                            </div>
-                        </button>
-                        <div id="dept-smarthome" class="accordion-content p-3 border-t border-slate-100">
-                            <div class="p-3 bg-cyan-50/50 rounded-xl border border-cyan-200 space-y-1.5">
-                                <div class="flex justify-between items-start gap-2">
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                            <span class="bg-cyan-700 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">4% MEMBER PROMO</span>
-                                            <label class="text-sm lg:text-base font-bold text-slate-900">Blink Smart Home & Cameras</label>
-                                        </div>
-                                        <span class="text-xs text-cyan-900 font-medium block">4% Back for Plus/Total Members • Activate in App/Online • Dec 18 – Dec 24</span>
-                                    </div>
-                                    <span id="rate-blink" class="shrink-0 whitespace-nowrap text-xs font-black text-cyan-800 bg-cyan-100 border border-cyan-200 px-2 py-0.5 rounded-md">Rate: 0%</span>
-                                </div>
-                                <div class="flex space-x-2">
-                                    <div class="relative flex-1">
-                                        <span class="absolute left-3 top-2.5 text-slate-400 text-base">$</span>
-                                        <input id="amt-blink" type="number" pattern="[0-9]*" inputmode="decimal" placeholder="0.00" class="w-full bg-white border border-slate-200 rounded-lg pl-7 pr-3 py-2.5 text-base outline-none focus:border-cyan-600 font-semibold" oninput="calculate()">
-                                    </div>
-                                    <div class="w-24 lg:w-28 bg-white border border-slate-200 rounded-lg flex items-center justify-center text-sm font-extrabold text-cyan-800 shrink-0" id="reward-blink">$0.00</div>
                                 </div>
                             </div>
                         </div>
@@ -536,13 +486,13 @@
                     <div id="view-mode-partner" class="hidden space-y-3">
                         <div class="bg-gradient-to-br from-amber-50/70 to-orange-50/50 p-3.5 rounded-xl border border-amber-200/80 flex items-center justify-between gap-2">
                             <div>
-                                <span class="bg-blue-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">40% Off Select Brands</span>
+                                <span id="partner-promo-badge" class="bg-blue-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">40% Off Select Brands</span>
                                 <p class="text-sm lg:text-base font-bold text-amber-950 mt-1">Partner eGift Card Value</p>
-                                <p class="text-xs text-amber-800 font-medium">300 pts = $5.00 promo • 500 pts = $5.00 standard</p>
+                                <p id="partner-rate-subdetail" class="text-xs text-amber-800 font-medium">300 pts = $5.00 promo • 500 pts = $5.00 standard</p>
                             </div>
                             <div class="text-right shrink-0">
                                 <p id="redemption-partner-value" class="text-2xl lg:text-3xl font-black text-amber-800">$0.00</p>
-                                <p class="text-[10.5px] text-slate-500 font-bold uppercase">Promo Value (Up to)</p>
+                                <p id="partner-value-sublabel" class="text-[10.5px] text-slate-500 font-bold uppercase">Promo Value (Up to)</p>
                             </div>
                         </div>
                         <div id="partner-promo-cert-notice" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-[13px] text-amber-900 flex items-start space-x-2">
@@ -550,7 +500,7 @@
                             <p id="partner-promo-cert-text" class="leading-snug"></p>
                         </div>
                         <div id="partner-brands-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2"></div>
-                        <div class="bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 p-2.5 rounded-xl border border-amber-200/80 text-center">
+                        <div id="partner-promo-footer-banner" class="bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 p-2.5 rounded-xl border border-amber-200/80 text-center">
                             <p class="text-sm font-bold text-amber-950">🎁 40% Off Promo Includes Roblox, Ulta, Panera, Bloomin' & More!</p>
                             <p class="text-xs text-amber-900 font-medium mt-0.5">60+ total brands available in member portal • Promo ends 12/30/26.</p>
                         </div>
@@ -878,31 +828,30 @@
                 <div class="p-3 bg-slate-900 text-white rounded-2xl flex justify-between items-center">
                     <div>
                         <span class="text-[11px] font-extrabold text-bb-yellow uppercase block">Active Event Cycle</span>
-                        <span class="text-sm font-bold block mt-0.5">Last Minute Savings</span>
+                        <span class="text-sm font-bold block mt-0.5">Year-End Sale</span>
                     </div>
-                    <div class="text-right"><span class="text-[10.5px] text-slate-400 uppercase block">Auto-Cutoff</span><span class="font-black text-blue-300">Dec 25, 2026</span></div>
+                    <div class="text-right"><span class="text-[10.5px] text-slate-400 uppercase block">Auto-Cutoff</span><span class="font-black text-blue-300">Jan 1, 2027</span></div>
                 </div>
                 <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200 space-y-1.5">
                     <span class="text-xs font-extrabold text-blue-800 uppercase block">Member Rewards (Plus & Total)</span>
-                    <p>• <strong>⭐ 2% Storewide Double Rewards (Dec 18–24)</strong> — Activate in App/Online.</p>
-                    <p>• <strong>🏠 4% Blink Smart Home & Cameras (Dec 18–24)</strong> — Activate in App/Online.</p>
+                    <p>• <strong>1% Storewide Base Rewards</strong> — Standard member earn rate.</p>
+                    <p>• <strong>🔊 5% Samsung Soundbars (Dec 25–Jan 10)</strong> — Activate in App/Online.</p>
                     <p>• <strong>🧺 10% Electrolux & Frigidaire Laundry (Dec 3–Jan 6)</strong> — Activate in App/Online.</p>
                     <p>• <strong>🎮 20% 5 Select Video Games Pack (Oct 20–Jan 31)</strong>.</p>
                 </div>
                 <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-1.5">
                     <span class="text-xs font-extrabold text-emerald-800 uppercase block">Instant Savings & Certificates</span>
-                    <p>• <strong>💻 Microsoft 365 Bundle (Dec 11–24):</strong> Save $40 (Member) / $20 (Non-Member) w/ PC or Apple device.</p>
                     <p>• <strong>🏷️ 50% Off 1st Yr My Best Buy Plus™ (Ends Jan 30):</strong> $15.00 off w/ Protection or AppleCare+.</p>
                     <p>• <strong>🏆 Best Buy Gamers™ [BETA] (Oct 20–Dec 31):</strong> $5 Direct Promo Cert (bestbuy.com/gamers).</p>
                 </div>
                 <div class="p-3 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-1.5">
                     <span class="text-xs font-extrabold text-amber-900 uppercase block">Credit Card & Partner Redemption</span>
-                    <p>• <strong>Best Buy Credit Card (🔥 20% Back Dec 14–25):</strong> 20% New Approved (22% w/ Plus/Total) or 5% Existing on Standard Credit.</p>
-                    <p>• <strong>40% Off Partner eGift Cards (Thru Dec 30):</strong> 300 pts = $5 on promo brands (500 pts standard).</p>
+                    <p>• <strong>Best Buy Credit Card:</strong> 10% First-Day New Approved (11% w/ Plus/Total) or 5% Existing on Standard Credit.</p>
+                    <p id="checkin-partner-promo-line">• <strong>40% Off Partner eGift Cards (Thru Dec 30):</strong> 300 pts = $5 on promo brands (500 pts standard).</p>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
-                    <span class="text-xs font-extrabold text-slate-600 uppercase block">💳 0% Financing Offers (6 Active)</span>
-                    <p>• 24-Mo Storewide ($699+, 12/25) • 18-Mo ($499+, 12/25) • 12-Mo ($299+, Everyday) • 6-Mo ($149+, 12/25) • 24-Mo PS5 ($599.99+, 12/25) • 24-Mo Unlocked Phone ($649+, Everyday).</p>
+                    <span class="text-xs font-extrabold text-slate-600 uppercase block">💳 0% Financing Offers (4 Everyday)</span>
+                    <p>• 24-Mo Home Theater ($999+) • 24-Mo Unlocked Phone ($649+) • 18-Mo Appliance ($599+) • 12-Mo Storewide ($299+).</p>
                 </div>
             </div>
             <div class="pt-3 border-t border-slate-100 shrink-0">
@@ -1100,12 +1049,10 @@
         // STATIC REFERENCE DATA (BIR Calculator Only)
         // ---------------------------------------------------------------------
         const FINANCING_OFFERS = [
-            { title: "24 Month Financing on Storewide Purchases", min: 699, exp: "12/25/26", tag: "Limited Time" },
-            { title: "18 Month Financing on Storewide Purchases", min: 499, exp: "12/25/26", tag: "Limited Time" },
-            { title: "12 Month Financing on Storewide Purchases", min: 299, exp: "Everyday Offer", tag: "Standard" },
-            { title: "6 Month Financing on Storewide Purchases", min: 149, exp: "12/25/26", tag: "Limited Time" },
-            { title: "24 Month Financing on PlayStation 5 Console Purchases", min: 599.99, exp: "12/25/26", tag: "Limited Time" },
-            { title: "24 Month Financing on Unlocked Phone Purchases", min: 649, exp: "Everyday Offer", tag: "Standard" }
+            { title: "24 Month Financing on Home Theater Purchases", min: 999, exp: "Everyday Offer", tag: "Standard" },
+            { title: "24 Month Financing on Unlocked Phone Purchases", min: 649, exp: "Everyday Offer", tag: "Standard" },
+            { title: "18 Month Financing on Appliance Purchases", min: 599, exp: "Everyday Offer", tag: "Standard" },
+            { title: "12 Month Financing on Storewide Purchases", min: 299, exp: "Everyday Offer", tag: "Standard" }
         ];
 
         const PARTNER_BRANDS = [
@@ -1280,18 +1227,44 @@
 
         let servicePanesBuilt = false;
 
+        function isPartnerPromoActive() {
+            return new Date() < new Date(2026, 11, 31, 0, 0, 0);
+        }
+
         function buildPartnerBrandsGrid() {
             const grid = document.getElementById('partner-brands-grid');
             if (!grid) return;
-            grid.innerHTML = PARTNER_BRANDS.map(b => `
-                <div class="p-2.5 ${b.bg} rounded-xl border flex items-center space-x-2 relative">
-                    <span class="absolute top-1 right-1.5 ${b.promo ? 'bg-blue-600 text-white text-[9.5px] font-black px-1 rounded uppercase' : 'text-[10px] font-bold text-slate-400'}">${b.promo ? '40% OFF' : 'Std'}</span>
+            const promoActive = isPartnerPromoActive();
+
+            const badge = document.getElementById('partner-promo-badge');
+            const sub = document.getElementById('partner-rate-subdetail');
+            const valLbl = document.getElementById('partner-value-sublabel');
+            const foot = document.getElementById('partner-promo-footer-banner');
+            const checkInLine = document.getElementById('checkin-partner-promo-line');
+
+            if (!promoActive) {
+                if (badge) {
+                    badge.className = 'bg-slate-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase';
+                    badge.innerText = 'Standard Rate';
+                }
+                if (sub) sub.innerText = '500 pts = $5.00 standard partner redemption';
+                if (valLbl) valLbl.innerText = 'Standard Value';
+                if (foot) foot.classList.add('hidden');
+                if (checkInLine) checkInLine.innerHTML = '• <strong>Partner eGift Cards:</strong> Standard 500 pts = $5 redemption rate.';
+            }
+
+            grid.innerHTML = PARTNER_BRANDS.map(b => {
+                const isPromoCard = promoActive && b.promo;
+                return `
+                <div class="p-2.5 ${isPromoCard ? b.bg : 'bg-slate-50 border-slate-200'} rounded-xl border flex items-center space-x-2 relative">
+                    <span class="absolute top-1 right-1.5 ${isPromoCard ? 'bg-blue-600 text-white text-[9.5px] font-black px-1 rounded uppercase' : 'text-[10px] font-bold text-slate-400'}">${isPromoCard ? '40% OFF' : 'Std'}</span>
                     <div class="w-8 h-8 rounded-lg ${b.iconBg} flex items-center justify-center font-black text-sm shrink-0">${b.icon}</div>
                     <div class="min-w-0 flex-1">
                         <p class="text-sm font-bold text-slate-900 truncate">${b.name}</p>
-                        <p class="text-xs font-extrabold ${b.txt} ${b.promo ? 'partner-card-denom-promo' : 'partner-card-denom-std'}">$0.00</p>
+                        <p class="text-xs font-extrabold ${b.txt} ${isPromoCard ? 'partner-card-denom-promo' : 'partner-card-denom-std'}">$0.00</p>
                     </div>
-                </div>`).join('');
+                </div>`;
+            }).join('');
         }
 
         function ensureServicePanesBuilt() {
@@ -1520,7 +1493,7 @@
                 header.className = 'bg-bb-blue text-white py-2.5 sm:py-3 px-3 sm:px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300';
                 badge.className = 'bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center';
                 badge.innerText = 'BIR Calculator';
-                title.innerText = 'Last Minute Savings';
+                title.innerText = 'Year-End Sale';
                 sub.className = 'block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium truncate';
                 resetBtn.className = 'bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm md:text-base font-bold py-1.5 px-2.5 sm:px-3 md:px-4 rounded-lg whitespace-nowrap cursor-pointer';
                 switchBar.className = 'bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 sm:gap-1.5 border border-white/15';
@@ -1706,6 +1679,19 @@
             updateServices();
         }
 
+        function handleGlobalMembershipToggle() {
+            const isMember = document.getElementById('global-membership').checked;
+            if (!isMember) {
+                const totalChk = document.getElementById('svc-is-total-member');
+                if (totalChk && totalChk.checked) {
+                    totalChk.checked = false;
+                    updateServices();
+                    return;
+                }
+            }
+            calculate();
+        }
+
         function handleSvcTotalMemberToggle() {
             const isTotal = document.getElementById('svc-is-total-member').checked;
             if (isTotal) {
@@ -1734,7 +1720,7 @@
         // ---------------------------------------------------------------------
         function checkKillSwitch() {
             const now = new Date();
-            const cutoff = new Date(2026, 11, 25, 0, 0, 0);
+            const cutoff = new Date(2027, 0, 1, 0, 0, 0);
             if (FORCE_KILL || now >= cutoff) {
                 document.getElementById('app-content').classList.add('hidden');
                 document.getElementById('kill-switch-screen').classList.remove('hidden');
@@ -2471,11 +2457,6 @@
             calculate();
         }
 
-        function setM365Plan(plan) {
-            document.getElementById('selected-m365-plan').value = plan;
-            calculate();
-        }
-
         function handleFinancingCheckboxChange() {
             const isChecked = document.getElementById('global-financing').checked;
             calculate();
@@ -2534,15 +2515,36 @@
         function openPromoCheckInModal() { document.getElementById('promo-checkin-modal').classList.remove('hidden'); }
         function closePromoCheckInModal() { document.getElementById('promo-checkin-modal').classList.add('hidden'); }
 
+        function renderBarcodeOrFallback(svgId, sku, opts) {
+            const svgEl = document.getElementById(svgId);
+            if (!svgEl) return;
+            const parent = svgEl.parentElement;
+            const existingFallback = parent ? parent.querySelector('.barcode-fallback-box') : null;
+            if (existingFallback) existingFallback.remove();
+
+            if (typeof JsBarcode !== 'undefined') {
+                try {
+                    svgEl.classList.remove('hidden');
+                    JsBarcode('#' + svgId, sku, opts);
+                    return;
+                } catch (e) {}
+            }
+            svgEl.classList.add('hidden');
+            if (parent) {
+                const fb = document.createElement('div');
+                fb.className = 'barcode-fallback-box py-2 px-3 bg-neutral-100 border border-dashed border-neutral-300 rounded-xl text-center space-y-0.5';
+                fb.innerHTML = `<p class="text-[11px] font-bold uppercase text-neutral-500">POS SKU (Barcode Offline)</p><p class="text-lg font-mono font-black tracking-widest text-neutral-900">${sku}</p>`;
+                parent.appendChild(fb);
+            }
+        }
+
         function toggleInlineBarcode(idx, sku) {
             const wrap = document.getElementById('inline-bc-wrap-' + idx);
             if (!wrap) return;
             const willOpen = wrap.classList.contains('hidden');
             wrap.classList.toggle('hidden');
-            if (willOpen && typeof JsBarcode !== 'undefined') {
-                try {
-                    JsBarcode('#inline-bc-svg-' + idx, sku, { format: 'CODE128', width: 2, height: 48, displayValue: true, fontSize: 13, margin: 6 });
-                } catch (e) {}
+            if (willOpen) {
+                renderBarcodeOrFallback('inline-bc-svg-' + idx, sku, { format: 'CODE128', width: 2, height: 48, displayValue: true, fontSize: 13, margin: 6 });
             }
         }
 
@@ -2577,13 +2579,9 @@
                 </div>`).join('');
 
             document.getElementById('pos-barcode-modal').classList.remove('hidden');
-            if (typeof JsBarcode !== 'undefined') {
-                uniqueItems.forEach((item, idx) => {
-                    try {
-                        JsBarcode('#sheet-bc-svg-' + idx, item.sku, { format: 'CODE128', width: 2.2, height: 56, displayValue: true, fontSize: 14, margin: 8 });
-                    } catch (e) {}
-                });
-            }
+            uniqueItems.forEach((item, idx) => {
+                renderBarcodeOrFallback('sheet-bc-svg-' + idx, item.sku, { format: 'CODE128', width: 2.2, height: 56, displayValue: true, fontSize: 14, margin: 8 });
+            });
         }
 
         function closePosBarcodeModal() { document.getElementById('pos-barcode-modal').classList.add('hidden'); }
@@ -2602,7 +2600,6 @@
             const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
             const cardStatus = document.getElementById('global-card').value;
             let isFinancing = document.getElementById('global-financing').checked;
-            const m365Plan = document.getElementById('selected-m365-plan').value;
             const hasGamersBeta = document.getElementById('toggle-gamers-beta').checked;
             const isSvcTotalMember = document.getElementById('svc-is-total-member')?.checked || false;
 
@@ -2630,39 +2627,18 @@
 
             const generalAmt = Math.max(0, parseFloat(document.getElementById('amt-general').value) || 0);
             const appliancesAmt = Math.max(0, parseFloat(document.getElementById('amt-appliances').value) || 0);
+            const samsungSbAmt = Math.max(0, parseFloat(document.getElementById('amt-samsung-sb').value) || 0);
             const games5packAmt = Math.max(0, parseFloat(document.getElementById('amt-games-5pack').value) || 0);
-            const blinkAmt = Math.max(0, parseFloat(document.getElementById('amt-blink').value) || 0);
-
-            // Microsoft 365 Pricing
-            const m365PersonalPrice = hasMembership ? 59.99 : 79.99;
-            const m365FamilyPrice = hasMembership ? 89.99 : 109.99;
-            const m365Discount = hasMembership ? 40.00 : 20.00;
-            const m365Badge = document.getElementById('m365-promo-badge');
-            m365Badge.innerText = hasMembership ? 'SAVE $40 (MEMBER)' : 'SAVE $20 (NON-MEMBER)';
-            m365Badge.className = hasMembership ? 'bg-bb-blue text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase' : 'bg-slate-700 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase';
-            document.getElementById('m365-personal-price').innerText = `$${m365PersonalPrice.toFixed(2)}`;
-            document.getElementById('m365-family-price').innerText = `$${m365FamilyPrice.toFixed(2)}`;
-
-            const m365ActiveCls = 'py-2 px-1.5 text-center rounded-lg bg-bb-blue text-white shadow-sm cursor-pointer';
-            const m365InactiveCls = 'py-2 px-1.5 text-center rounded-lg text-slate-700 hover:bg-sky-50 cursor-pointer';
-            document.getElementById('btn-m365-none').className = m365Plan === 'none' ? m365ActiveCls : m365InactiveCls;
-            document.getElementById('btn-m365-personal').className = m365Plan === 'personal' ? m365ActiveCls : m365InactiveCls;
-            document.getElementById('btn-m365-family').className = m365Plan === 'family' ? m365ActiveCls : m365InactiveCls;
-            document.getElementById('m365-personal-price').className = m365Plan === 'personal' ? 'block text-xs font-extrabold text-bb-yellow' : 'block text-xs font-extrabold text-sky-700';
-            document.getElementById('m365-family-price').className = m365Plan === 'family' ? 'block text-xs font-extrabold text-bb-yellow' : 'block text-xs font-extrabold text-sky-700';
-
-            const m365Amt = m365Plan === 'personal' ? m365PersonalPrice : (m365Plan === 'family' ? m365FamilyPrice : 0);
-            const m365Savings = m365Plan !== 'none' ? m365Discount : 0;
 
             // Instant Savings Banner
             const plusSavings = isPlusPromoChecked ? 15.00 : 0;
-            const totalInstantSavings = plusSavings + m365Savings;
+            const totalInstantSavings = plusSavings;
             const fBanner = document.getElementById('footer-plus-savings-banner');
             const pSavingsRow = document.getElementById('pres-plus-savings-row');
             if (totalInstantSavings > 0) {
                 fBanner.classList.remove('hidden'); pSavingsRow.classList.remove('hidden');
-                const title = (plusSavings > 0 && m365Savings > 0) ? 'Combined Instant Savings:' : (plusSavings > 0 ? 'My Best Buy Plus™ Savings:' : `Microsoft 365 ${m365Plan === 'personal' ? 'Personal' : 'Family'} Savings:`);
-                const detail = (plusSavings > 0 && m365Savings > 0) ? `50% Off Plus (-$15) + M365 (-$${m365Savings})` : (plusSavings > 0 ? '(50% Off $29.99 • 1st Year)' : (hasMembership ? '($40.00 Off • Member Offer)' : '($20.00 Off • Bundle Offer)'));
+                const title = 'My Best Buy Plus™ Savings:';
+                const detail = '(50% Off $29.99 • 1st Year)';
                 document.getElementById('footer-savings-title').innerText = title;
                 document.getElementById('footer-savings-amount').innerText = `-$${totalInstantSavings.toFixed(2)} INSTANT`;
                 document.getElementById('footer-savings-detail').innerText = detail;
@@ -2674,7 +2650,7 @@
             }
 
             // Total Purchase Subtotal (Includes Synced Services!)
-            const totalSubtotal = generalAmt + appliancesAmt + games5packAmt + m365Amt + blinkAmt + resolvedServicesTotal;
+            const totalSubtotal = generalAmt + appliancesAmt + samsungSbAmt + games5packAmt + resolvedServicesTotal;
 
             if (selectedFinancingTitle) {
                 const selOffer = FINANCING_OFFERS.find(o => o.title === selectedFinancingTitle);
@@ -2686,24 +2662,25 @@
                 }
             }
 
-            const cardRate = (cardStatus !== 'none' && !isFinancing) ? (cardStatus === 'new' ? 0.20 : 0.05) : 0;
-            const generalRate = (hasMembership ? 0.02 : 0) + cardRate;
+            const cardRate = (cardStatus !== 'none' && !isFinancing) ? (cardStatus === 'new' ? 0.10 : 0.05) : 0;
+            const generalRate = (hasMembership ? 0.01 : 0) + cardRate;
             const appliancesRate = (hasMembership ? 0.10 : 0) + cardRate;
+            const samsungSbRate = (hasMembership ? 0.05 : 0) + cardRate;
             const games5packRate = (hasMembership ? 0.20 : 0) + cardRate;
-            const blinkRate = (hasMembership ? 0.04 : 0) + cardRate;
-            const fmtRate = r => ((r * 100) % 1 === 0 ? (r * 100).toFixed(0) : (r * 100).toFixed(1)) + '%';
+            const fmtRate = r => {
+                const pct = Math.round(r * 1000) / 10;
+                return (pct % 1 === 0 ? pct.toFixed(0) : pct.toFixed(1)) + '%';
+            };
 
             document.getElementById('rate-general').innerText = 'Rate: ' + fmtRate(generalRate);
             document.getElementById('rate-appliances').innerText = 'Rate: ' + fmtRate(appliancesRate);
+            document.getElementById('rate-samsung-sb').innerText = 'Rate: ' + fmtRate(samsungSbRate);
             document.getElementById('rate-games-5pack').innerText = 'Rate: ' + fmtRate(games5packRate);
-            document.getElementById('rate-m365').innerText = 'Rate: ' + fmtRate(generalRate);
-            document.getElementById('rate-blink').innerText = 'Rate: ' + fmtRate(blinkRate);
 
             const generalReward = generalAmt * generalRate;
             const appliancesReward = appliancesAmt * appliancesRate;
+            const samsungSbReward = samsungSbAmt * samsungSbRate;
             const games5packReward = games5packAmt * games5packRate;
-            const m365Reward = m365Amt * generalRate;
-            const blinkReward = blinkAmt * blinkRate;
             const servicesReward = resolvedServicesTotal * generalRate;
 
             // Update Synced Services Plugin Card in Calculator Section 2
@@ -2719,27 +2696,18 @@
             }
 
             // Promo Count & Accordion Badges
-            let activePromos = (appliancesAmt > 0 ? 1 : 0) + (hasGamersBeta ? 1 : 0) + (games5packAmt > 0 ? 1 : 0) + (m365Plan !== 'none' ? 1 : 0) + (blinkAmt > 0 ? 1 : 0);
+            let activePromos = (appliancesAmt > 0 ? 1 : 0) + (samsungSbAmt > 0 ? 1 : 0) + (hasGamersBeta ? 1 : 0) + (games5packAmt > 0 ? 1 : 0);
             document.getElementById('badge-dept-general').classList.toggle('hidden', !(appliancesAmt > 0));
+            document.getElementById('badge-dept-hometheater').classList.toggle('hidden', !(samsungSbAmt > 0));
             document.getElementById('badge-dept-gaming').classList.toggle('hidden', !(hasGamersBeta || games5packAmt > 0));
-            document.getElementById('badge-dept-computers').classList.toggle('hidden', m365Plan === 'none');
-            document.getElementById('badge-dept-smarthome').classList.toggle('hidden', !(blinkAmt > 0));
             document.getElementById('active-promo-count-badge').innerText = `${activePromos} Promo${activePromos === 1 ? '' : 's'} Active`;
-
-            if (m365Plan !== 'none') {
-                document.getElementById('m365-selected-summary').classList.remove('hidden');
-                document.getElementById('m365-summary-label').innerText = `${m365Plan === 'personal' ? 'Personal' : 'Family'} ($${m365Amt.toFixed(2)}) • -$${m365Savings} instant`;
-                document.getElementById('reward-m365').innerText = `+$${m365Reward.toFixed(2)} rewards`;
-            } else {
-                document.getElementById('m365-selected-summary').classList.add('hidden');
-            }
 
             document.getElementById('reward-general').innerText = `$${generalReward.toFixed(2)}`;
             document.getElementById('reward-appliances').innerText = `$${appliancesReward.toFixed(2)}`;
+            document.getElementById('reward-samsung-sb').innerText = `$${samsungSbReward.toFixed(2)}`;
             document.getElementById('reward-games-5pack').innerText = `$${games5packReward.toFixed(2)}`;
-            document.getElementById('reward-blink').innerText = `$${blinkReward.toFixed(2)}`;
 
-            const pointBasedRewards = generalReward + appliancesReward + games5packReward + m365Reward + blinkReward + servicesReward;
+            const pointBasedRewards = generalReward + appliancesReward + samsungSbReward + games5packReward + servicesReward;
             const directPromoCerts = hasGamersBeta ? 5.00 : 0;
             const totalCombinedRewards = pointBasedRewards + directPromoCerts;
 
@@ -2760,10 +2728,11 @@
                 ? `$${pointBasedRewards.toFixed(2)} from points + $${directPromoCerts.toFixed(2)} Direct Promo Cert`
                 : `$0.02 / point • 250 points = $5.00`;
 
-            const partnerPromoExact = (earnedPoints / 300) * 5;
+            const partnerPromoActive = isPartnerPromoActive();
+            const partnerTopExact = (earnedPoints / (partnerPromoActive ? 300 : 500)) * 5;
             const partnerPromoDenom = Math.floor(earnedPoints / 300) * 5;
             const partnerStdDenom = Math.floor(earnedPoints / 500) * 5;
-            document.getElementById('redemption-partner-value').innerText = '$' + partnerPromoExact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('redemption-partner-value').innerText = '$' + partnerTopExact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             document.querySelectorAll('.partner-card-denom-promo').forEach(el => el.innerText = `$${partnerPromoDenom.toFixed(2)}`);
             document.querySelectorAll('.partner-card-denom-std').forEach(el => el.innerText = `$${partnerStdDenom.toFixed(2)}`);
 
@@ -2806,9 +2775,8 @@
             if (resolvedServicesTotal > 0) parts.push(`• 🛡️ Geek Squad Services ($${resolvedServicesTotal.toFixed(2)}): $${servicesReward.toFixed(2)} (${fmtRate(generalRate)})`);
             if (generalAmt > 0) parts.push(`• Storewide: $${generalReward.toFixed(2)} (${fmtRate(generalRate)})`);
             if (appliancesAmt > 0) parts.push(`• 🧺 Laundry Promo: $${appliancesReward.toFixed(2)} (${fmtRate(appliancesRate)})`);
+            if (samsungSbAmt > 0) parts.push(`• 🔊 Samsung Soundbars: $${samsungSbReward.toFixed(2)} (${fmtRate(samsungSbRate)})`);
             if (games5packAmt > 0) parts.push(`• 🎮 5-Game Pack: $${games5packReward.toFixed(2)} (${fmtRate(games5packRate)})`);
-            if (m365Amt > 0) parts.push(`• 💻 Microsoft 365: $${m365Reward.toFixed(2)} (${fmtRate(generalRate)})`);
-            if (blinkAmt > 0) parts.push(`• 🏠 Blink Promo: $${blinkReward.toFixed(2)} (${fmtRate(blinkRate)})`);
 
             document.getElementById('reward-breakdown-box').classList.toggle('hidden', parts.length === 0);
             document.getElementById('reward-breakdown-text').innerHTML = parts.map(p => `<p>${p}</p>`).join('');
@@ -2824,7 +2792,7 @@
                 const min = Math.min(...FINANCING_OFFERS.map(o => o.min));
                 listEl.innerHTML = `<div class="p-3.5 bg-slate-50 rounded-xl border border-dashed border-slate-300 text-center space-y-1">
                     <p class="text-sm font-bold text-slate-600">No 0% Financing Offers Qualified Yet</p>
-                    <p class="text-xs text-slate-500">Add <span class="font-extrabold text-bb-blue">$${Math.max(0, min - totalSubtotal).toFixed(2)}</span> for 6-Month Financing ($${min}+), or tap <strong>Show All Offers</strong>.</p>
+                    <p class="text-xs text-slate-500">Add <span class="font-extrabold text-bb-blue">$${Math.max(0, min - totalSubtotal).toFixed(2)}</span> for 12-Month Financing ($${min}+), or tap <strong>Show All Offers</strong>.</p>
                 </div>`;
                 return;
             }
@@ -2856,8 +2824,7 @@
             document.getElementById('global-membership').checked = false;
             document.getElementById('toggle-plus-promo').checked = false;
             document.getElementById('global-financing').checked = false;
-            ['amt-general', 'amt-appliances', 'amt-games-5pack', 'amt-blink'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('selected-m365-plan').value = 'none';
+            ['amt-general', 'amt-appliances', 'amt-samsung-sb', 'amt-games-5pack'].forEach(id => document.getElementById(id).value = '');
             document.getElementById('toggle-gamers-beta').checked = false;
             setCardStatus('none');
             setRedemptionMode('bb');

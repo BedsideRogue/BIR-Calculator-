@@ -26,7 +26,6 @@ window.SERVICES_DATA = {
         osConflict: 'Conflict: Do not combine Operating System Install (2569303) with Operating System Repair (6549547).',
         swConflict: 'Conflict: Do not combine Software Install/Repair (1478804) with Software Repair Only (6549550).',
         consoleStandalone: 'Standalone Rule: Gaming Console Cleaning & Troubleshoot (6671783) cannot be combined with other In-Store Services.',
-        buildDataPairing: 'Add-On PC Build Data Transfer (6648877) must be paired with PC Build Service or Motherboard Replacement.',
         buildMutualConflict: 'Conflict: Motherboard Replacement (6648875) and PC Build Service (6648876) cannot be combined on the same work order.',
         buildCategoryConflict: 'RWB Rule: Custom PC Build services cannot be combined on the same work order with Counter, New Setup, OS/Repair, Data, or Hardware Upgrade services.',
         tuneupConflict: 'Conflict: PC Tune-Up and Cleaning (6671781) cannot be combined with Diagnostic, Operating System Install, or Operating System Repair.',
