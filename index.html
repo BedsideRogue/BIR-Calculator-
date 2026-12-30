@@ -62,6 +62,18 @@
 
         .select-none { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
+        /* Press-and-Hold Verbatim Scope of Work Targets */
+        .sow-hold-target {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            transition: box-shadow 0.16s ease, background-color 0.16s ease;
+        }
+        .sow-holding {
+            box-shadow: 0 0 0 2px rgba(245, 128, 37, 0.85) !important;
+            border-radius: 0.65rem;
+        }
+
         /* Smooth Accordion Expansion */
         .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.28s ease-out, opacity 0.2s ease-out; opacity: 0; }
         .accordion-content.open { max-height: 3200px; opacity: 1; }
@@ -603,6 +615,9 @@
                             <span id="badge-dept-sh" class="hidden bg-gs-orange text-white text-[10px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">0</span>
                         </button>
                     </div>
+                    <p class="text-[11px] sm:text-xs text-neutral-400 text-center leading-tight pt-0.5">
+                        <span class="text-gs-orange font-bold">Tip:</span> Press &amp; hold any service description for full Scope of Work.
+                    </p>
                 </div>
 
                 <!-- DYNAMICALLY RENDERED SERVICE PANES -->
@@ -998,6 +1013,28 @@
         </div>
     </div>
 
+    <!-- VERBATIM SCOPE OF WORK DETAIL MODAL (LAZY-LOADED ON PRESS & HOLD) -->
+    <div id="sow-detail-modal" onclick="if(event.target === this) closeSowDetailModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[88vh]">
+            <div class="bg-gs-black text-white p-4 sm:p-5 border-b-2 border-gs-orange shrink-0">
+                <div class="flex justify-between items-center gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="bg-gs-orange text-white text-[10.5px] font-black px-2 py-0.5 rounded uppercase tracking-wider">SCOPE OF WORK</span>
+                        <span id="sow-modal-portfolio" class="bg-gs-charcoal border border-neutral-700 text-neutral-200 text-[10.5px] font-extrabold px-2 py-0.5 rounded uppercase tracking-wider"></span>
+                    </div>
+                    <button type="button" aria-label="Close Scope of Work" onclick="closeSowDetailModal()" class="w-8 h-8 rounded-full bg-gs-charcoal hover:bg-neutral-700 text-neutral-200 font-bold flex items-center justify-center text-base cursor-pointer shrink-0">✕</button>
+                </div>
+                <h2 id="sow-modal-title" class="text-base sm:text-lg font-black tracking-tight mt-2 leading-snug"></h2>
+                <p id="sow-modal-meta" class="text-[11.5px] sm:text-xs font-mono text-orange-300/95 mt-1.5 leading-snug"></p>
+            </div>
+            <div id="sow-modal-switcher" class="hidden px-4 sm:px-5 py-2.5 bg-neutral-100 border-b border-neutral-200 shrink-0 space-y-1.5"></div>
+            <div id="sow-modal-body" class="overflow-y-auto overscroll-contain p-4 sm:p-5 space-y-3 flex-1 text-[13px] sm:text-sm text-neutral-800 leading-relaxed"></div>
+            <div class="p-3 sm:p-4 bg-neutral-50 border-t border-neutral-200 shrink-0">
+                <button type="button" onclick="closeSowDetailModal()" class="w-full py-2.5 sm:py-3 bg-gs-black hover:bg-neutral-800 text-white font-black text-sm uppercase tracking-wider rounded-xl shadow-md cursor-pointer transition active:scale-95">Close Scope of Work</button>
+            </div>
+        </div>
+    </div>
+
     <!-- EXTERNAL STATIC SERVICES CATALOG (SIDE-BY-SIDE IN SAME FOLDER) -->
     <script src="./services-data.js"></script>
 
@@ -1074,7 +1111,7 @@
             if (typeof maxQty === 'number') qtyMaxMap[key] = maxQty;
             return `
                 <div id="stepper-${key}" class="flex items-center justify-between gap-2 p-2.5 bg-white rounded-xl border border-neutral-200 ${isLockedByDefault ? 'opacity-60' : ''} transition-all">
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-0 flex-1 sow-hold-target" data-sow-key="${key}">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${title}</p>
                         <p class="text-xs text-neutral-500 leading-snug">${sub}</p>
                         ${lockReason ? `<p id="lock-hint-stepper-${key}" class="${isLockedByDefault ? '' : 'hidden'} text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
@@ -1114,7 +1151,7 @@
 
             return `
                 <div class="p-2.5 bg-white rounded-xl border border-neutral-200 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center justify-between gap-2 sow-hold-target" data-sow-key="tv:${st.tier}">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${st.title}</p>
                         <span id="qty-card-badge-${st.key}" class="hidden bg-gs-orange text-white text-[10.5px] font-black px-1.5 py-0.5 rounded-full leading-none shrink-0">x0</span>
                     </div>
@@ -1134,7 +1171,7 @@
             const fullId = `${prefix}${item.id}`;
             return `
                 <label id="row-${fullId}" class="flex items-center justify-between gap-3 p-2.5 bg-neutral-50/70 hover:bg-orange-50/40 rounded-xl border border-neutral-200 ${isGatedAddon ? 'opacity-60 cursor-not-allowed' : 'cursor-pointer'} transition">
-                    <div class="min-w-0 flex-1">
+                    <div class="min-w-0 flex-1 sow-hold-target" data-sow-key="${item.id}">
                         <p class="text-sm font-bold text-neutral-900 leading-snug">${item.name}</p>
                         <p class="text-xs text-neutral-500 leading-snug">${item.sub}</p>
                         ${lockReason ? `<p id="lock-hint-${fullId}" class="text-[11px] font-semibold text-amber-700 mt-0.5">🔒 ${lockReason}</p>` : ''}
@@ -1191,7 +1228,10 @@
                     const opts = SD[c.optionsKey] || [];
                     return `
                         <div class="space-y-1.5">
-                            <label class="text-xs font-bold uppercase text-neutral-500">${c.label}</label>
+                            <div class="flex items-center justify-between gap-2 sow-hold-target py-0.5" data-sow-select="${c.stateKey}">
+                                <label for="sel-${c.stateKey}" class="text-xs font-bold uppercase text-neutral-500 cursor-pointer">${c.label}</label>
+                                <span class="text-[10px] font-bold text-neutral-400 uppercase tracking-wide shrink-0">Hold for SOW</span>
+                            </div>
                             <select id="sel-${c.stateKey}" onchange="onSvcSelect('${c.stateKey}', this.value)" class="w-full bg-neutral-50 border border-neutral-300 rounded-xl px-3 py-2.5 text-sm font-bold outline-none focus:border-gs-orange">
                                 ${opts.map(o => `<option value="${o.value}">${o.label}</option>`).join('')}
                             </select>
@@ -1435,8 +1475,9 @@
             ];
             box.innerHTML = tiers.map(t => {
                 const active = selectedTvTier === t.key;
+                const sowAttr = t.key !== 'none' ? ` data-sow-key="tv:${t.key}"` : '';
                 return `
-                    <button type="button" onclick="setTvTier('${t.key}')" class="w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition ${active ? 'bg-gs-black text-white border-gs-black shadow-sm' : 'bg-white text-neutral-900 border-neutral-200 hover:border-gs-orange'}">
+                    <button type="button" onclick="setTvTier('${t.key}')"${sowAttr} class="w-full p-3 rounded-xl border text-left flex items-center justify-between gap-2 cursor-pointer transition ${t.key !== 'none' ? 'sow-hold-target ' : ''}${active ? 'bg-gs-black text-white border-gs-black shadow-sm' : 'bg-white text-neutral-900 border-neutral-200 hover:border-gs-orange'}">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-sm font-extrabold">${t.label}</span>
@@ -2374,7 +2415,7 @@
                     return `
                         <div class="p-3 rounded-xl border ${item.role === 'Parent' ? 'border-orange-300 bg-orange-50/30' : 'border-neutral-200 bg-white'} space-y-2">
                             <div class="flex items-start justify-between gap-2">
-                                <div class="min-w-0 flex-1">
+                                <div class="min-w-0 flex-1 sow-hold-target" data-sow-sku="${item.sku}">
                                     <div class="flex items-center gap-1 flex-wrap mb-1">
                                         <span class="${roleCls} text-[10px] font-black px-1.5 py-0.5 rounded uppercase">${item.role}</span>
                                         ${item.qty > 1 ? `<span class="bg-gs-black text-gs-orange text-[10.5px] font-black px-1.5 py-0.5 rounded normal-case">x${item.qty}</span>` : ''}
@@ -3027,18 +3068,326 @@
         }
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape') {
+                const sowModal = document.getElementById('sow-detail-modal');
+                if (sowModal && !sowModal.classList.contains('hidden')) closeSowDetailModal();
                 const introModal = document.getElementById('services-intro-modal');
                 if (introModal && !introModal.classList.contains('hidden')) dismissServicesIntroModal(false);
                 const advModal = document.getElementById('adv-demo-reminder-modal');
                 if (advModal && !advModal.classList.contains('hidden')) closeAdvDemoReminderModal();
+                const presModal = document.getElementById('presentation-modal');
+                if (presModal && !presModal.classList.contains('hidden')) closePresentationModal();
+                const bcModal = document.getElementById('pos-barcode-modal');
+                if (bcModal && !bcModal.classList.contains('hidden')) closePosBarcodeModal();
+                const promoModal = document.getElementById('promo-checkin-modal');
+                if (promoModal && !promoModal.classList.contains('hidden')) closePromoCheckInModal();
             }
         });
+
+        // ---------------------------------------------------------------------
+        // LAZY-LOADED VERBATIM SCOPE OF WORK MODAL (PRESS & HOLD — ZERO BOOT COST)
+        // ---------------------------------------------------------------------
+        let sowDetailsPromise = null;
+        let sowSuppressClickUntil = 0;
+        let sowHoldTriggered = false;
+        let sowActivePointerId = null;
+
+        const SOW_HEADING_RE = /^(?:Prepare|Perform|Present)\b|^(?:Service Includes the Following|Service Does Not Include|Device Category|Cannot be combined with|Cannot be used with|Stand Alone Service|Add On|Included with|Note on entitlement|Non-Refundable Estimate Fee|Priority Services Available|Applicable AI Platforms|When to use|Eligibility|Add-on Eligibility|Engagement Strategy|Not within Scope|Not In-Scope|AI Output and Client Responsibilities|Work to be performed by Agent|IMPORTANT - PLEASE READ):$/;
+
+        const SOW_SELECT_OPTIONS = {
+            projector: [
+                { key: 'proj:setup', label: 'Projector Setup' },
+                { key: 'proj:mount', label: 'Projector Setup & Mounting' }
+            ],
+            htUninstall: [
+                { key: 'htun:setup', label: 'TV Setup Uninstall' },
+                { key: 'htun:mount', label: 'TV Mounting Uninstall' }
+            ],
+            shUninstall: [
+                { key: 'shun:6350669', label: 'Door Lock' },
+                { key: 'shun:6350671', label: 'Doorbell' },
+                { key: 'shun:6350672', label: 'Sensors' },
+                { key: 'shun:6350674', label: 'Thermostat' },
+                { key: 'shun:6350675', label: 'Wi-Fi Cam' },
+                { key: 'shun:6350677', label: 'Wired Cam' },
+                { key: 'shun:6354320', label: 'Voice/Plug/Garage' },
+                { key: 'shun:6354322', label: 'Electrical*' }
+            ]
+        };
+
+        function loadSowDetails() {
+            if (window.SOW_DETAILS) return Promise.resolve(window.SOW_DETAILS);
+            if (sowDetailsPromise) return sowDetailsPromise;
+            sowDetailsPromise = new Promise((resolve, reject) => {
+                const s = document.createElement('script');
+                s.src = './sow-details.js';
+                s.async = true;
+                s.onload = () => {
+                    if (window.SOW_DETAILS) {
+                        resolve(window.SOW_DETAILS);
+                    } else {
+                        sowDetailsPromise = null;
+                        reject(new Error('SOW_DETAILS unavailable'));
+                    }
+                };
+                s.onerror = () => {
+                    sowDetailsPromise = null;
+                    reject(new Error('Failed to load ./sow-details.js'));
+                };
+                document.body.appendChild(s);
+            });
+            return sowDetailsPromise;
+        }
+
+        function escapeSowHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+        }
+
+        function formatSowBodyHtml(rawText) {
+            const lines = String(rawText || '').split('\n');
+            const out = [];
+            for (let i = 0; i < lines.length; i++) {
+                const raw = lines[i];
+                const trimmed = raw.trim();
+                if (!trimmed) continue;
+
+                // Indented numbered sub-item (e.g. "      1. One PC or laptop...")
+                const numMatch = raw.match(/^\s{2,}(\d+\.)\s+(.*)$/);
+                if (numMatch) {
+                    out.push(`<div class="pl-8 flex items-start gap-2 text-[12.5px] sm:text-[13px] text-neutral-600 leading-snug"><span class="text-gs-orange font-bold shrink-0">${escapeSowHtml(numMatch[1])}</span><span>${escapeSowHtml(numMatch[2])}</span></div>`);
+                }
+                // Level-3 nested bullet ("    • " or "      – ")
+                else if (/^\s{4,}(?:•|–|-)\s+/.test(raw)) {
+                    const txt = trimmed.replace(/^(?:•|–|-)\s+/, '');
+                    out.push(`<div class="pl-8 flex items-start gap-2 text-[12.5px] sm:text-[13px] text-neutral-600 leading-snug"><span class="text-neutral-400 shrink-0 mt-0.5">◦</span><span>${escapeSowHtml(txt)}</span></div>`);
+                }
+                // Level-2 sub-bullet ("  – " or "  - ")
+                else if (/^\s{2,}(?:–|-|•)\s+/.test(raw)) {
+                    const txt = trimmed.replace(/^(?:–|-|•)\s+/, '');
+                    out.push(`<div class="pl-4 flex items-start gap-2 text-[12.5px] sm:text-[13px] text-neutral-700 leading-snug"><span class="text-gs-orange/80 font-bold shrink-0">–</span><span>${escapeSowHtml(txt)}</span></div>`);
+                }
+                // Level-1 bullet ("• ")
+                else if (trimmed.startsWith('• ')) {
+                    const txt = trimmed.slice(2);
+                    out.push(`<div class="flex items-start gap-2 text-[13px] sm:text-sm text-neutral-800 leading-snug"><span class="text-gs-orange font-black shrink-0">•</span><span>${escapeSowHtml(txt)}</span></div>`);
+                }
+                // Whitelisted SOW section heading
+                else if (SOW_HEADING_RE.test(trimmed)) {
+                    const isWarn = /Not within Scope|Not In-Scope|Cannot be|Stand Alone|Service Does Not Include|IMPORTANT/i.test(trimmed);
+                    const cls = isWarn
+                        ? 'text-xs font-black uppercase tracking-wider text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg mt-2.5'
+                        : 'text-xs font-black uppercase tracking-wider text-gs-black bg-neutral-100 border-l-4 border-gs-orange px-2.5 py-1 rounded-r-lg mt-2.5';
+                    out.push(`<h3 class="${cls}">${escapeSowHtml(trimmed)}</h3>`);
+                }
+                // Plain narrative/sub-header line
+                else {
+                    out.push(`<p class="text-[13px] sm:text-sm font-semibold text-neutral-700 leading-snug">${escapeSowHtml(trimmed)}</p>`);
+                }
+            }
+            return out.join('');
+        }
+
+        function resolveSelectSowKey(stateKey) {
+            const val = svcSelects[stateKey];
+            if (stateKey === 'projector') return val === 'mount' ? 'proj:mount' : 'proj:setup';
+            if (stateKey === 'htUninstall') return val === 'setup' ? 'htun:setup' : 'htun:mount';
+            if (stateKey === 'shUninstall') return (val && val !== 'none') ? ('shun:' + val) : 'shun:6350669';
+            return stateKey; // pcData, shWifiCam, shPoeCam
+        }
+
+        function renderSowSelectSwitcher(selectKey, activeEntryKey) {
+            const switcher = document.getElementById('sow-modal-switcher');
+            if (!switcher) return;
+            const opts = selectKey ? SOW_SELECT_OPTIONS[selectKey] : null;
+            if (!opts || opts.length === 0) {
+                switcher.classList.add('hidden');
+                switcher.innerHTML = '';
+                return;
+            }
+            const isUnselected = !svcSelects[selectKey] || svcSelects[selectKey] === 'none';
+            const pillsHtml = opts.map(o => {
+                const active = o.key === activeEntryKey;
+                const cls = active
+                    ? 'bg-gs-orange text-white border-gs-orange font-black shadow-sm'
+                    : 'bg-white text-neutral-700 border-neutral-300 hover:border-gs-orange font-bold';
+                return `<button type="button" onclick="openSowDetailModal({ key: '${o.key}', selectKey: '${selectKey}' })" class="px-2.5 py-1 rounded-lg border text-[11px] leading-tight cursor-pointer transition ${cls}">${escapeSowHtml(o.label)}</button>`;
+            }).join('');
+            switcher.innerHTML = `
+                <p class="text-[10.5px] font-extrabold uppercase tracking-wider text-neutral-500">${isUnselected ? 'Dropdown Options — Tap to view each SOW:' : 'Switch Dropdown Option SOW:'}</p>
+                <div class="flex flex-wrap gap-1.5">${pillsHtml}</div>`;
+            switcher.classList.remove('hidden');
+        }
+
+        function openSowDetailModal(lookup) {
+            const modal = document.getElementById('sow-detail-modal');
+            const titleEl = document.getElementById('sow-modal-title');
+            const portEl = document.getElementById('sow-modal-portfolio');
+            const metaEl = document.getElementById('sow-modal-meta');
+            const bodyEl = document.getElementById('sow-modal-body');
+            if (!modal || !titleEl || !portEl || !metaEl || !bodyEl) return;
+
+            if (!window.SOW_DETAILS) {
+                titleEl.innerText = 'Loading Scope of Work…';
+                portEl.innerText = 'GEEK SQUAD';
+                metaEl.innerText = '';
+                renderSowSelectSwitcher('', '');
+                bodyEl.innerHTML = '<p class="text-sm text-neutral-500 py-6 text-center font-semibold">Loading verbatim Scope of Work…</p>';
+                modal.classList.remove('hidden');
+            }
+
+            loadSowDetails().then(sow => {
+                let entryKey = null;
+                if (lookup.sku) {
+                    entryKey = sow.bySku ? sow.bySku[String(lookup.sku)] : null;
+                } else if (lookup.key) {
+                    entryKey = lookup.key;
+                } else if (lookup.selectKey) {
+                    entryKey = resolveSelectSowKey(lookup.selectKey);
+                }
+                const entry = entryKey && sow.entries ? sow.entries[entryKey] : null;
+                if (!entry) {
+                    closeSowDetailModal();
+                    return;
+                }
+                titleEl.innerText = entry.title;
+                portEl.innerText = entry.portfolio || 'Services';
+                metaEl.innerText = entry.meta || '';
+                renderSowSelectSwitcher(lookup.selectKey || '', entryKey);
+                bodyEl.innerHTML = formatSowBodyHtml(entry.body);
+                bodyEl.scrollTop = 0;
+                modal.classList.remove('hidden');
+            }).catch(() => {
+                titleEl.innerText = 'Scope of Work Unavailable';
+                portEl.innerText = 'OFFLINE';
+                metaEl.innerText = '';
+                renderSowSelectSwitcher('', '');
+                bodyEl.innerHTML = '<p class="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-3 font-semibold">Could not load <code class="font-mono">./sow-details.js</code>. Ensure the file is present alongside <code class="font-mono">index.html</code>.</p>';
+                modal.classList.remove('hidden');
+            });
+        }
+
+        function closeSowDetailModal() {
+            const modal = document.getElementById('sow-detail-modal');
+            if (modal) modal.classList.add('hidden');
+            sowHoldTriggered = false;
+            sowActivePointerId = null;
+        }
+
+        function initSowPressAndHold() {
+            const root = document.getElementById('view-services-mode');
+            if (!root) return;
+
+            const HOLD_MS = 450;
+            const FEEDBACK_MS = 120;
+            const MOVE_TOLERANCE = 10;
+
+            let holdTimer = null;
+            let feedbackTimer = null;
+            let activeEl = null;
+            let startX = 0;
+            let startY = 0;
+
+            const clearHold = () => {
+                if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+                if (feedbackTimer) { clearTimeout(feedbackTimer); feedbackTimer = null; }
+                if (activeEl) {
+                    activeEl.classList.remove('sow-holding');
+                    activeEl = null;
+                }
+            };
+
+            const handlePointerRelease = (e) => {
+                if (sowActivePointerId !== null && e && typeof e.pointerId === 'number' && e.pointerId !== sowActivePointerId) return;
+                clearHold();
+                sowActivePointerId = null;
+                if (sowHoldTriggered) {
+                    sowHoldTriggered = false;
+                    sowSuppressClickUntil = Date.now() + 450;
+                }
+            };
+
+            const resetHoldState = () => {
+                clearHold();
+                sowHoldTriggered = false;
+                sowActivePointerId = null;
+            };
+
+            root.addEventListener('pointerdown', e => {
+                sowHoldTriggered = false;
+                sowActivePointerId = null;
+                if (e.pointerType === 'mouse' && e.button !== 0) return;
+                // Ignore interactive form inputs or stepper/barcode buttons unless button itself is a sow-hold-target (TV tier)
+                if (e.target.closest('input, select')) return;
+                const btn = e.target.closest('button');
+                const target = e.target.closest('[data-sow-key], [data-sow-sku], [data-sow-select]');
+                if (!target) return;
+                if (btn && btn !== target) return;
+
+                clearHold();
+                activeEl = target;
+                sowActivePointerId = typeof e.pointerId === 'number' ? e.pointerId : null;
+                startX = e.clientX;
+                startY = e.clientY;
+
+                const lookup = {
+                    key: target.getAttribute('data-sow-key') || '',
+                    sku: target.getAttribute('data-sow-sku') || '',
+                    selectKey: target.getAttribute('data-sow-select') || ''
+                };
+
+                feedbackTimer = setTimeout(() => {
+                    if (activeEl === target) target.classList.add('sow-holding');
+                }, FEEDBACK_MS);
+
+                holdTimer = setTimeout(() => {
+                    sowHoldTriggered = true;
+                    sowSuppressClickUntil = Date.now() + 1000;
+                    clearHold();
+                    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                        try { navigator.vibrate(15); } catch (_) {}
+                    }
+                    openSowDetailModal(lookup);
+                }, HOLD_MS);
+            }, { passive: true });
+
+            root.addEventListener('pointermove', e => {
+                if (!activeEl) return;
+                if (Math.abs(e.clientX - startX) > MOVE_TOLERANCE || Math.abs(e.clientY - startY) > MOVE_TOLERANCE) {
+                    clearHold();
+                }
+            }, { passive: true });
+
+            window.addEventListener('pointerup', handlePointerRelease, { passive: true });
+            window.addEventListener('pointercancel', handlePointerRelease, { passive: true });
+            window.addEventListener('blur', resetHoldState, { passive: true });
+            root.addEventListener('pointerleave', clearHold, { passive: true });
+            window.addEventListener('scroll', clearHold, { passive: true });
+            root.addEventListener('scroll', clearHold, { passive: true, capture: true });
+
+            // Suppress synthetic click after a press-and-hold regardless of how long the user holds before releasing
+            root.addEventListener('click', e => {
+                if (sowHoldTriggered || Date.now() < sowSuppressClickUntil) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                }
+            }, true);
+
+            // Prevent long-press context menu on SOW hold targets
+            root.addEventListener('contextmenu', e => {
+                if (e.target.closest('[data-sow-key], [data-sow-sku], [data-sow-select]')) {
+                    e.preventDefault();
+                }
+            });
+        }
 
         // BOOT (DOMContentLoaded — does not block on external images or deferred scripts)
         function bootApp() {
             checkKillSwitch();
             buildPartnerBrandsGrid();
             initPwaSupport();
+            initSowPressAndHold();
             if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncFooterPadding).observe(document.getElementById('sticky-results-footer'));
             window.addEventListener('resize', syncFooterPadding);
             calculate();

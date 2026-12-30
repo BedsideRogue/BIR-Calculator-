@@ -1,9 +1,9 @@
 // Smart Service Worker for Best Buy BIR Calculator + Services Calc
-// - Network-first (with cache fallback) for HTML, styles.css & services-data.js so promo/SOW updates appear immediately
+// - Network-first (with cache fallback) for HTML, styles.css, services-data.js & lazy sow-details.js so promo/SOW updates appear immediately
 // - Cache-first for immutable versioned CDN assets (JsBarcode) & PWA icons for instant repeat loads
 
 const STATIC_CACHE = 'bir-static-v2';
-const RUNTIME_CACHE = 'bir-runtime-v2';
+const RUNTIME_CACHE = 'bir-runtime-v3';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -50,10 +50,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first with offline cache fallback for same-origin app shell (index.html, styles.css, services-data.js)
+  // Network-first with HTTP cache revalidation & offline cache fallback for same-origin app shell (index.html, styles.css, services-data.js, sow-details.js)
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req, req.mode === 'navigate' ? { cache: 'no-cache' } : undefined)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
