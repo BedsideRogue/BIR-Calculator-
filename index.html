@@ -63,10 +63,14 @@
         .select-none { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 
         /* Press-and-Hold Verbatim Scope of Work Targets */
-        .sow-hold-target {
+        .sow-hold-target,
+        #sow-detail-modal,
+        #sow-detail-modal * {
             -webkit-touch-callout: none;
             -webkit-user-select: none;
             user-select: none;
+        }
+        .sow-hold-target {
             transition: box-shadow 0.16s ease, background-color 0.16s ease;
         }
         .sow-holding {
@@ -972,7 +976,7 @@
     </div>
 
     <!-- VERBATIM SCOPE OF WORK DETAIL MODAL (LAZY-LOADED ON PRESS & HOLD) -->
-    <div id="sow-detail-modal" onclick="if(event.target === this) closeSowDetailModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4">
+    <div id="sow-detail-modal" onclick="if(event.target === this) closeSowDetailModal()" class="hidden fixed inset-0 bg-black/80 backdrop-blur-md z-50 flex items-center justify-center p-3 sm:p-4 select-none">
         <div class="bg-white w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl border border-neutral-800 flex flex-col max-h-[88vh]">
             <div class="bg-gs-black text-white p-4 sm:p-5 border-b-2 border-gs-orange shrink-0">
                 <div class="flex justify-between items-center gap-2">
@@ -3132,6 +3136,15 @@
             switcher.classList.remove('hidden');
         }
 
+        function clearSowTextSelection() {
+            if (typeof window !== 'undefined' && typeof window.getSelection === 'function') {
+                try {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0) sel.removeAllRanges();
+                } catch (_) {}
+            }
+        }
+
         function openSowDetailModal(lookup) {
             const modal = document.getElementById('sow-detail-modal');
             const titleEl = document.getElementById('sow-modal-title');
@@ -3139,6 +3152,8 @@
             const metaEl = document.getElementById('sow-modal-meta');
             const bodyEl = document.getElementById('sow-modal-body');
             if (!modal || !titleEl || !portEl || !metaEl || !bodyEl) return;
+
+            clearSowTextSelection();
 
             if (!window.SOW_DETAILS) {
                 titleEl.innerText = 'Loading Scope of Work…';
@@ -3217,6 +3232,7 @@
                 if (sowHoldTriggered) {
                     sowHoldTriggered = false;
                     sowSuppressClickUntil = Date.now() + 450;
+                    clearSowTextSelection();
                 }
             };
 
@@ -3286,9 +3302,17 @@
                 }
             }, true);
 
-            // Prevent long-press context menu on SOW hold targets
-            root.addEventListener('contextmenu', e => {
-                if (e.target.closest('[data-sow-key], [data-sow-sku], [data-sow-select]')) {
+            // Prevent long-press text selection and context menu on SOW hold targets & inside the SOW modal
+            const getEventElement = (t) => (t && t.nodeType === 1 ? t : t && t.parentElement ? t.parentElement : null);
+            document.addEventListener('selectstart', e => {
+                const el = getEventElement(e.target);
+                if (sowHoldTriggered || Date.now() < sowSuppressClickUntil || (el && el.closest('#sow-detail-modal'))) {
+                    e.preventDefault();
+                }
+            });
+            document.addEventListener('contextmenu', e => {
+                const el = getEventElement(e.target);
+                if (sowHoldTriggered || Date.now() < sowSuppressClickUntil || (el && el.closest('[data-sow-key], [data-sow-sku], [data-sow-select], #sow-detail-modal'))) {
                     e.preventDefault();
                 }
             });
