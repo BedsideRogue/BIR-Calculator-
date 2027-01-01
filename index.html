@@ -161,8 +161,8 @@
                     <!-- Invisible Header Trigger Button for Employee Promo Check-In Modal -->
                     <button type="button" onclick="openPromoCheckInModal()" aria-label="Open Employee Promo Check-In" class="min-w-0 flex-1 text-left bg-transparent border-0 p-0 m-0 cursor-pointer focus:outline-none select-none active:opacity-90">
                         <span id="header-brand-badge" class="bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center">BIR Calculator</span>
-                        <span id="header-main-title" class="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight truncate">Year-End Sale</span>
-                        <span id="header-sub-title" class="block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide truncate">Deactivates: January 1, 2027 @ 12:00 AM Local Time</span>
+                        <span id="header-main-title" class="block text-lg sm:text-xl md:text-2xl lg:text-3xl font-bold tracking-tight leading-tight truncate">New year, new deals on tech</span>
+                        <span id="header-sub-title" class="block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium tracking-wide truncate">Deactivates: January 7, 2027 @ 12:00 AM Local Time</span>
                     </button>
                     <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                         <button id="pwa-install-btn" type="button" onclick="triggerPwaInstall()" class="hidden bg-bb-yellow hover:bg-yellow-300 text-slate-950 text-xs sm:text-sm md:text-base font-black py-1.5 px-2.5 md:px-3.5 rounded-lg transition-all shadow-sm cursor-pointer active:scale-95 items-center gap-1 whitespace-nowrap">
@@ -386,7 +386,7 @@
                                 <span class="text-lg">🎮</span>
                                 <div>
                                     <h3 class="text-sm lg:text-base font-bold text-slate-900">Gaming</h3>
-                                    <p class="text-xs text-slate-500 font-medium">$5 Gamers Beta & 20% 5-Game Package</p>
+                                    <p class="text-xs text-slate-500 font-medium">20% Back on 5 Select Video Games Package (Oct 20 – Jan 31)</p>
                                 </div>
                             </div>
                             <div class="flex items-center gap-2">
@@ -395,27 +395,6 @@
                             </div>
                         </button>
                         <div id="dept-gaming" class="accordion-content p-3 space-y-3 border-t border-slate-100">
-                            <div class="p-3 bg-violet-50/60 rounded-xl border border-violet-300">
-                                <label class="flex items-center justify-between cursor-pointer gap-3">
-                                    <div class="min-w-0 flex-1">
-                                        <div class="flex items-center gap-1.5 mb-0.5 flex-wrap">
-                                            <span class="bg-violet-700 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">🏆 $5 CERTIFICATE</span>
-                                            <span class="text-sm lg:text-base font-bold text-slate-900">Join Best Buy Gamers™ [BETA]</span>
-                                        </div>
-                                        <p class="text-xs text-violet-900 font-medium leading-snug">Free Gamers™ profile w/ My Best Buy™ account = $5 Direct Promo Certificate • 10/20 – 12/31</p>
-                                    </div>
-                                    <input id="toggle-gamers-beta" type="checkbox" class="shrink-0" onchange="calculate()">
-                                </label>
-                                <div id="gamers-beta-qr-container" class="hidden mt-3 pt-3 border-t border-violet-200/80 flex items-center justify-between gap-3 bg-white/90 p-2.5 rounded-xl border border-violet-100">
-                                    <div class="min-w-0 flex-1 space-y-0.5">
-                                        <span class="bg-violet-100 text-violet-800 text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">Customer Scan</span>
-                                        <p class="text-sm font-extrabold text-slate-900">Scan to Join Gamers™ [BETA]</p>
-                                        <p class="text-[11px] font-mono text-violet-700 font-bold">bestbuy.com/gamers</p>
-                                    </div>
-                                    <img id="gamers-qr-inline-img" data-src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" loading="lazy" decoding="async" alt="Best Buy Gamers QR Code" class="w-20 h-20 rounded-lg border border-slate-200 bg-white p-1 shrink-0">
-                                </div>
-                            </div>
-
                             <div class="p-3 bg-emerald-50/50 rounded-xl border border-emerald-200 space-y-1.5">
                                 <div class="flex justify-between items-start gap-2">
                                     <div class="min-w-0 flex-1">
@@ -498,23 +477,18 @@
                     <div id="view-mode-partner" class="hidden space-y-3">
                         <div class="bg-gradient-to-br from-amber-50/70 to-orange-50/50 p-3.5 rounded-xl border border-amber-200/80 flex items-center justify-between gap-2">
                             <div>
-                                <span id="partner-promo-badge" class="bg-blue-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">40% Off Select Brands</span>
+                                <span id="partner-promo-badge" class="bg-slate-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase">Standard Rate</span>
                                 <p class="text-sm lg:text-base font-bold text-amber-950 mt-1">Partner eGift Card Value</p>
-                                <p id="partner-rate-subdetail" class="text-xs text-amber-800 font-medium">300 pts = $5.00 promo • 500 pts = $5.00 standard</p>
+                                <p id="partner-rate-subdetail" class="text-xs text-amber-800 font-medium">500 pts = $5.00 standard partner redemption</p>
                             </div>
                             <div class="text-right shrink-0">
                                 <p id="redemption-partner-value" class="text-2xl lg:text-3xl font-black text-amber-800">$0.00</p>
-                                <p id="partner-value-sublabel" class="text-[10.5px] text-slate-500 font-bold uppercase">Promo Value (Up to)</p>
+                                <p id="partner-value-sublabel" class="text-[10.5px] text-slate-500 font-bold uppercase">Standard Value</p>
                             </div>
                         </div>
-                        <div id="partner-promo-cert-notice" class="hidden bg-amber-50/90 border border-amber-200 rounded-xl p-2.5 text-[13px] text-amber-900 flex items-start space-x-2">
-                            <span class="text-amber-700 font-bold text-base leading-none mt-0.5">⚠️</span>
-                            <p id="partner-promo-cert-text" class="leading-snug"></p>
-                        </div>
-                        <div id="partner-brands-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-2"></div>
-                        <div id="partner-promo-footer-banner" class="bg-gradient-to-r from-amber-50 via-orange-50 to-yellow-50 p-2.5 rounded-xl border border-amber-200/80 text-center">
-                            <p class="text-sm font-bold text-amber-950">🎁 40% Off Promo Includes Roblox, Ulta, Panera, Bloomin' & More!</p>
-                            <p class="text-xs text-amber-900 font-medium mt-0.5">60+ total brands available in member portal • Promo ends 12/30/26.</p>
+                        <div id="partner-brands-grid" class="grid grid-cols-2 gap-2"></div>
+                        <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-200 text-xs text-slate-600 text-center font-medium">
+                            70 partner eGift card brands available in the member portal (100 pts = $1.00 • card minimums vary by brand).
                         </div>
                     </div>
                 </div>
@@ -724,9 +698,6 @@
                     <div id="rewards-output-box" class="footer-metric-card bg-blue-50/70 p-2 sm:p-2.5 lg:p-3 rounded-xl text-center border border-blue-200 transition-all duration-300">
                         <p class="text-[10.5px] md:text-xs lg:text-sm uppercase font-bold text-blue-700 whitespace-nowrap">Combined Rewards</p>
                         <p id="output-rewards" class="text-xl md:text-3xl lg:text-4xl font-black text-bb-blue transition-all duration-300">$0.00</p>
-                        <div class="flex flex-col items-center gap-1 mt-1">
-                            <span id="gamers-5-callout-badge" class="hidden inline-block bg-violet-700 text-white text-[10.5px] font-black px-2 py-0.5 rounded-md uppercase shadow-sm">🏆 INCLUDES $5 GAMERS BETA CERT</span>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -782,18 +753,6 @@
                         <span class="text-sm text-slate-600 font-semibold">Total Value Earned:</span>
                         <span id="pres-rewards" class="text-4xl font-black text-bb-blue">$0.00</span>
                     </div>
-                    <div id="pres-bonus-badge" class="hidden pt-1">
-                        <span class="bg-violet-700 text-white text-[11px] font-black px-2.5 py-1 rounded-md uppercase inline-flex items-center gap-1">🏆 Includes $5 Best Buy Gamers™ Beta Cert</span>
-                    </div>
-                </div>
-
-                <div id="pres-gamers-qr-row" class="hidden p-3 bg-violet-50/80 rounded-2xl border border-violet-200 flex items-center justify-between gap-3">
-                    <div class="min-w-0 flex-1 space-y-0.5">
-                        <span class="text-[11px] font-extrabold text-violet-800 uppercase block">🏆 Claim Your $5 Certificate</span>
-                        <span class="text-sm font-bold text-slate-900 block">Scan to Join Best Buy Gamers™</span>
-                        <span class="text-xs text-violet-700 font-medium block">bestbuy.com/gamers</span>
-                    </div>
-                    <img id="gamers-qr-pres-img" data-src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Fwww.bestbuy.com%2Fgamers" loading="lazy" decoding="async" alt="Scan to Join Best Buy Gamers" class="w-16 h-16 rounded-xl border border-violet-200 bg-white p-1 shrink-0">
                 </div>
 
                 <div id="pres-financing-row" class="hidden p-3.5 bg-slate-900 text-white rounded-2xl border border-slate-800 flex justify-between items-center">
@@ -843,9 +802,9 @@
                 <div class="p-3 bg-slate-900 text-white rounded-2xl flex justify-between items-center">
                     <div>
                         <span class="text-[11px] font-extrabold text-bb-yellow uppercase block">Active Event Cycle</span>
-                        <span class="text-sm font-bold block mt-0.5">Year-End Sale</span>
+                        <span class="text-sm font-bold block mt-0.5">New year, new deals on tech</span>
                     </div>
-                    <div class="text-right"><span class="text-[10.5px] text-slate-400 uppercase block">Auto-Cutoff</span><span class="font-black text-blue-300">Jan 1, 2027</span></div>
+                    <div class="text-right"><span class="text-[10.5px] text-slate-400 uppercase block">Auto-Cutoff</span><span class="font-black text-blue-300">Jan 7, 2027</span></div>
                 </div>
                 <div class="p-3 bg-blue-50/60 rounded-2xl border border-blue-200 space-y-1.5">
                     <span class="text-xs font-extrabold text-blue-800 uppercase block">Member Rewards (Plus & Total)</span>
@@ -855,14 +814,13 @@
                     <p>• <strong>🎮 20% 5 Select Video Games Pack (Oct 20–Jan 31)</strong>.</p>
                 </div>
                 <div class="p-3 bg-emerald-50/70 rounded-2xl border border-emerald-200 space-y-1.5">
-                    <span class="text-xs font-extrabold text-emerald-800 uppercase block">Instant Savings & Certificates</span>
+                    <span class="text-xs font-extrabold text-emerald-800 uppercase block">Instant Savings</span>
                     <p>• <strong>🏷️ 50% Off 1st Yr My Best Buy Plus™ (Ends Jan 30):</strong> $15.00 off w/ Protection or AppleCare+.</p>
-                    <p>• <strong>🏆 Best Buy Gamers™ [BETA] (Oct 20–Dec 31):</strong> $5 Direct Promo Cert (bestbuy.com/gamers).</p>
                 </div>
                 <div class="p-3 bg-amber-50/70 rounded-2xl border border-amber-200 space-y-1.5">
                     <span class="text-xs font-extrabold text-amber-900 uppercase block">Credit Card & Partner Redemption</span>
                     <p>• <strong>Best Buy Credit Card:</strong> 10% First-Day New Approved (11% w/ Plus/Total) or 5% Existing on Standard Credit.</p>
-                    <p id="checkin-partner-promo-line">• <strong>40% Off Partner eGift Cards (Thru Dec 30):</strong> 300 pts = $5 on promo brands (500 pts standard).</p>
+                    <p>• <strong>Partner eGift Cards:</strong> Standard 500 pts = $5 redemption rate.</p>
                 </div>
                 <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200 space-y-1">
                     <span class="text-xs font-extrabold text-slate-600 uppercase block">💳 0% Financing Offers (4 Everyday)</span>
@@ -1093,14 +1051,14 @@
         ];
 
         const PARTNER_BRANDS = [
-            { name: 'Starbucks', icon: '☕', promo: true,  bg: 'bg-emerald-50/50 border-emerald-300', iconBg: 'bg-emerald-100 text-emerald-700', txt: 'text-emerald-700' },
-            { name: 'Sephora',   icon: 'S',  promo: true,  bg: 'bg-purple-50/50 border-purple-300',   iconBg: 'bg-slate-900 text-white',         txt: 'text-purple-800' },
-            { name: 'Xbox Cash', icon: '🎮', promo: true,  bg: 'bg-emerald-50/50 border-emerald-300', iconBg: 'bg-emerald-600 text-white',       txt: 'text-emerald-800' },
-            { name: 'AMC',       icon: 'AMC',promo: true,  bg: 'bg-red-50/50 border-red-300',         iconBg: 'bg-red-600 text-white',           txt: 'text-red-700' },
-            { name: 'Amazon',    icon: 'a',  promo: false, bg: 'bg-slate-50 border-slate-200',        iconBg: 'bg-orange-100 text-amber-700',    txt: 'text-amber-700' },
-            { name: 'Target',    icon: '◎',  promo: false, bg: 'bg-slate-50 border-slate-200',        iconBg: 'bg-red-100 text-red-600',         txt: 'text-red-600' },
-            { name: 'Walmart',   icon: '✹',  promo: false, bg: 'bg-slate-50 border-slate-200',        iconBg: 'bg-blue-100 text-blue-600',       txt: 'text-blue-600' },
-            { name: 'Home Depot',icon: '⌂',  promo: false, bg: 'bg-slate-50 border-slate-200',        iconBg: 'bg-orange-100 text-orange-600',   txt: 'text-orange-600' }
+            { name: 'Amazon',      icon: 'a',  min: 5,  iconBg: 'bg-orange-100 text-amber-700',  txt: 'text-amber-700' },
+            { name: 'Walmart',     icon: '✹',  min: 10, iconBg: 'bg-blue-100 text-blue-600',     txt: 'text-blue-600' },
+            { name: 'Target',      icon: '◎',  min: 10, iconBg: 'bg-red-100 text-red-600',       txt: 'text-red-600' },
+            { name: 'Starbucks',   icon: '☕', min: 5,  iconBg: 'bg-emerald-100 text-emerald-700', txt: 'text-emerald-700' },
+            { name: 'Home Depot',  icon: '⌂',  min: 20, iconBg: 'bg-orange-100 text-orange-600', txt: 'text-orange-600' },
+            { name: 'DoorDash',    icon: 'DD', min: 15, iconBg: 'bg-red-600 text-white',         txt: 'text-red-700' },
+            { name: 'Uber & Eats', icon: 'U',  min: 15, iconBg: 'bg-slate-900 text-white',       txt: 'text-slate-800' },
+            { name: 'Disney',      icon: 'D',  min: 15, iconBg: 'bg-blue-600 text-white',        txt: 'text-blue-700' }
         ];
 
         // ---------------------------------------------------------------------
@@ -1267,44 +1225,21 @@
 
         let servicePanesBuilt = false;
 
-        function isPartnerPromoActive() {
-            return new Date() < new Date(2026, 11, 31, 0, 0, 0);
-        }
-
         function buildPartnerBrandsGrid() {
             const grid = document.getElementById('partner-brands-grid');
             if (!grid) return;
-            const promoActive = isPartnerPromoActive();
 
-            const badge = document.getElementById('partner-promo-badge');
-            const sub = document.getElementById('partner-rate-subdetail');
-            const valLbl = document.getElementById('partner-value-sublabel');
-            const foot = document.getElementById('partner-promo-footer-banner');
-            const checkInLine = document.getElementById('checkin-partner-promo-line');
-
-            if (!promoActive) {
-                if (badge) {
-                    badge.className = 'bg-slate-600 text-white text-[10.5px] font-black px-1.5 py-0.5 rounded uppercase';
-                    badge.innerText = 'Standard Rate';
-                }
-                if (sub) sub.innerText = '500 pts = $5.00 standard partner redemption';
-                if (valLbl) valLbl.innerText = 'Standard Value';
-                if (foot) foot.classList.add('hidden');
-                if (checkInLine) checkInLine.innerHTML = '• <strong>Partner eGift Cards:</strong> Standard 500 pts = $5 redemption rate.';
-            }
-
-            grid.innerHTML = PARTNER_BRANDS.map(b => {
-                const isPromoCard = promoActive && b.promo;
-                return `
-                <div class="p-2.5 ${isPromoCard ? b.bg : 'bg-slate-50 border-slate-200'} rounded-xl border flex items-center space-x-2 relative">
-                    <span class="absolute top-1 right-1.5 ${isPromoCard ? 'bg-blue-600 text-white text-[9.5px] font-black px-1 rounded uppercase' : 'text-[10px] font-bold text-slate-400'}">${isPromoCard ? '40% OFF' : 'Std'}</span>
+            grid.innerHTML = PARTNER_BRANDS.map(b => `
+                <div class="p-2.5 bg-slate-50 border-slate-200 rounded-xl border flex items-center gap-2">
                     <div class="w-8 h-8 rounded-lg ${b.iconBg} flex items-center justify-center font-black text-sm shrink-0">${b.icon}</div>
                     <div class="min-w-0 flex-1">
-                        <p class="text-sm font-bold text-slate-900 truncate">${b.name}</p>
-                        <p class="text-xs font-extrabold ${b.txt} ${isPromoCard ? 'partner-card-denom-promo' : 'partner-card-denom-std'}">$0.00</p>
+                        <p class="text-sm font-bold text-slate-900 truncate leading-tight">${b.name}</p>
+                        <div class="flex items-baseline justify-between gap-1 mt-0.5">
+                            <p class="text-xs font-extrabold ${b.txt} partner-card-denom-std" data-min-dollars="${b.min}">$0.00</p>
+                            <span class="text-[10px] font-bold text-slate-400 shrink-0">$${b.min}+</span>
+                        </div>
                     </div>
-                </div>`;
-            }).join('');
+                </div>`).join('');
         }
 
         function ensureServicePanesBuilt() {
@@ -1534,7 +1469,7 @@
                 header.className = 'bg-bb-blue text-white py-2.5 sm:py-3 px-3 sm:px-4 md:px-6 shadow-md sticky top-0 z-30 transition-colors duration-300';
                 badge.className = 'bg-bb-yellow text-black text-[10.5px] md:text-xs font-black px-1.5 py-0.5 rounded uppercase tracking-wider inline-flex items-center';
                 badge.innerText = 'BIR Calculator';
-                title.innerText = 'Year-End Sale';
+                title.innerText = 'New year, new deals on tech';
                 sub.className = 'block text-[11px] sm:text-xs md:text-sm text-blue-200 mt-0.5 font-medium truncate';
                 resetBtn.className = 'bg-blue-800 hover:bg-blue-900 text-white text-xs sm:text-sm md:text-base font-bold py-1.5 px-2.5 sm:px-3 md:px-4 rounded-lg whitespace-nowrap cursor-pointer';
                 switchBar.className = 'bg-blue-950/50 p-1 rounded-xl grid grid-cols-2 gap-1 sm:gap-1.5 border border-white/15';
@@ -1761,7 +1696,7 @@
         // ---------------------------------------------------------------------
         function checkKillSwitch() {
             const now = new Date();
-            const cutoff = new Date(2027, 0, 1, 0, 0, 0);
+            const cutoff = new Date(2027, 0, 7, 0, 0, 0);
             if (FORCE_KILL || now >= cutoff) {
                 document.getElementById('app-content').classList.add('hidden');
                 document.getElementById('kill-switch-screen').classList.remove('hidden');
@@ -2641,19 +2576,9 @@
             const isPlusPromoChecked = document.getElementById('toggle-plus-promo').checked;
             const cardStatus = document.getElementById('global-card').value;
             let isFinancing = document.getElementById('global-financing').checked;
-            const hasGamersBeta = document.getElementById('toggle-gamers-beta').checked;
             const isSvcTotalMember = document.getElementById('svc-is-total-member')?.checked || false;
 
             document.getElementById('plus-discount-badge').classList.toggle('hidden', !isPlusPromoChecked);
-            document.getElementById('gamers-beta-qr-container').classList.toggle('hidden', !hasGamersBeta);
-            if (hasGamersBeta) {
-                ['gamers-qr-inline-img', 'gamers-qr-pres-img'].forEach(id => {
-                    const img = document.getElementById(id);
-                    if (img && !img.getAttribute('src') && img.dataset.src) {
-                        img.src = img.dataset.src;
-                    }
-                });
-            }
 
             // Section 1 Total Service Savings Pill
             const calcTotalBadge = document.getElementById('calc-total-svc-badge');
@@ -2737,10 +2662,10 @@
             }
 
             // Promo Count & Accordion Badges
-            let activePromos = (appliancesAmt > 0 ? 1 : 0) + (samsungSbAmt > 0 ? 1 : 0) + (hasGamersBeta ? 1 : 0) + (games5packAmt > 0 ? 1 : 0);
+            let activePromos = (appliancesAmt > 0 ? 1 : 0) + (samsungSbAmt > 0 ? 1 : 0) + (games5packAmt > 0 ? 1 : 0);
             document.getElementById('badge-dept-general').classList.toggle('hidden', !(appliancesAmt > 0));
             document.getElementById('badge-dept-hometheater').classList.toggle('hidden', !(samsungSbAmt > 0));
-            document.getElementById('badge-dept-gaming').classList.toggle('hidden', !(hasGamersBeta || games5packAmt > 0));
+            document.getElementById('badge-dept-gaming').classList.toggle('hidden', !(games5packAmt > 0));
             document.getElementById('active-promo-count-badge').innerText = `${activePromos} Promo${activePromos === 1 ? '' : 's'} Active`;
 
             document.getElementById('reward-general').innerText = `$${generalReward.toFixed(2)}`;
@@ -2748,9 +2673,7 @@
             document.getElementById('reward-samsung-sb').innerText = `$${samsungSbReward.toFixed(2)}`;
             document.getElementById('reward-games-5pack').innerText = `$${games5packReward.toFixed(2)}`;
 
-            const pointBasedRewards = generalReward + appliancesReward + samsungSbReward + games5packReward + servicesReward;
-            const directPromoCerts = hasGamersBeta ? 5.00 : 0;
-            const totalCombinedRewards = pointBasedRewards + directPromoCerts;
+            const totalCombinedRewards = generalReward + appliancesReward + samsungSbReward + games5packReward + servicesReward;
 
             const fmtSub = '$' + totalSubtotal.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
             const fmtRew = '$' + totalCombinedRewards.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -2759,30 +2682,26 @@
             document.getElementById('output-rewards').innerText = fmtRew;
             document.getElementById('rewards-output-box').classList.toggle('rewards-glow-active', totalCombinedRewards >= 30);
             document.getElementById('output-rewards').classList.toggle('rewards-text-pulse', totalCombinedRewards >= 30);
-            document.getElementById('gamers-5-callout-badge').classList.toggle('hidden', !hasGamersBeta);
 
-            const earnedPoints = Math.round(pointBasedRewards * 50);
+            const earnedPoints = Math.round(totalCombinedRewards * 50);
             const ptsFmt = `${earnedPoints.toLocaleString('en-US')} Points`;
             document.getElementById('redemption-points-badge').innerText = ptsFmt;
             document.getElementById('redemption-bb-value').innerText = fmtRew;
-            document.getElementById('redemption-bb-subdetail').innerText = directPromoCerts > 0
-                ? `$${pointBasedRewards.toFixed(2)} from points + $${directPromoCerts.toFixed(2)} Direct Promo Cert`
-                : `$0.02 / point • 250 points = $5.00`;
+            document.getElementById('redemption-bb-subdetail').innerText = `$0.02 / point • 250 points = $5.00`;
 
-            const partnerPromoActive = isPartnerPromoActive();
-            const partnerTopExact = (earnedPoints / (partnerPromoActive ? 300 : 500)) * 5;
-            const partnerPromoDenom = Math.floor(earnedPoints / 300) * 5;
+            const partnerTopExact = (earnedPoints / 500) * 5;
             const partnerStdDenom = Math.floor(earnedPoints / 500) * 5;
             document.getElementById('redemption-partner-value').innerText = '$' + partnerTopExact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            document.querySelectorAll('.partner-card-denom-promo').forEach(el => el.innerText = `$${partnerPromoDenom.toFixed(2)}`);
-            document.querySelectorAll('.partner-card-denom-std').forEach(el => el.innerText = `$${partnerStdDenom.toFixed(2)}`);
+            document.querySelectorAll('.partner-card-denom-std').forEach(el => {
+                const minDollars = parseFloat(el.dataset.minDollars) || 5;
+                const val = partnerStdDenom >= minDollars ? partnerStdDenom : 0;
+                el.innerText = `$${val.toFixed(2)}`;
+            });
 
             // Presentation Mode Sync
             document.getElementById('pres-subtotal').innerText = fmtSub;
             document.getElementById('pres-rewards').innerText = fmtRew;
             document.getElementById('pres-points-badge').innerText = ptsFmt;
-            document.getElementById('pres-bonus-badge').classList.toggle('hidden', !hasGamersBeta);
-            document.getElementById('pres-gamers-qr-row').classList.toggle('hidden', !hasGamersBeta);
 
             const presTotalRow = document.getElementById('pres-total-svc-row');
             if (resolvedTotalSavings > 0) {
@@ -2805,14 +2724,8 @@
                 presFinRow.classList.add('hidden');
             }
 
-            // Partner Promo Notice
-            const pNotice = document.getElementById('partner-promo-cert-notice');
-            pNotice.classList.toggle('hidden', !hasGamersBeta);
-            if (hasGamersBeta) document.getElementById('partner-promo-cert-text').innerHTML = `<strong>Promotional Certificate Notice:</strong> The $5 Best Buy Gamers™ Beta Cert is redeemable at Best Buy only (not eligible for Partner eGift Cards).`;
-
             // Reward Breakdown
             let parts = [];
-            if (hasGamersBeta) parts.push(`• 🏆 Gamers™ [BETA]: $5.00 Direct Promo Cert`);
             if (resolvedServicesTotal > 0) parts.push(`• 🛡️ Geek Squad Services ($${resolvedServicesTotal.toFixed(2)}): $${servicesReward.toFixed(2)} (${fmtRate(generalRate)})`);
             if (generalAmt > 0) parts.push(`• Storewide: $${generalReward.toFixed(2)} (${fmtRate(generalRate)})`);
             if (appliancesAmt > 0) parts.push(`• 🧺 Laundry Promo: $${appliancesReward.toFixed(2)} (${fmtRate(appliancesRate)})`);
@@ -2866,7 +2779,6 @@
             document.getElementById('toggle-plus-promo').checked = false;
             document.getElementById('global-financing').checked = false;
             ['amt-general', 'amt-appliances', 'amt-samsung-sb', 'amt-games-5pack'].forEach(id => document.getElementById(id).value = '');
-            document.getElementById('toggle-gamers-beta').checked = false;
             setCardStatus('none');
             setRedemptionMode('bb');
             clearServicesBasket();
