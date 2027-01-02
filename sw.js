@@ -1,9 +1,9 @@
 // Smart Service Worker for Best Buy BIR Calculator + Services Calc
-// - Network-first (with cache fallback) for HTML, styles.css, services-data.js & lazy sow-details.js so promo/SOW updates appear immediately
+// - Network-first (with cache fallback) for HTML, styles.css, promos-data.js, services-data.js & lazy sow-details.js so promo/SOW updates appear immediately
 // - Cache-first for immutable versioned CDN assets (JsBarcode) & PWA icons for instant repeat loads
 
-const STATIC_CACHE = 'bir-static-v2';
-const RUNTIME_CACHE = 'bir-runtime-v3';
+const STATIC_CACHE = 'bir-static-v3';
+const RUNTIME_CACHE = 'bir-runtime-v4';
 
 self.addEventListener('install', () => {
   self.skipWaiting();
@@ -37,9 +37,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       caches.open(STATIC_CACHE).then((cache) =>
         cache.match(req).then((cached) => {
-          if (cached) return cached;
+          if (cached && !(req.mode === 'cors' && cached.type === 'opaque')) return cached;
           return fetch(req).then((res) => {
-            if (res && (res.ok || res.type === 'opaque')) {
+            if (res && (res.ok || (res.type === 'opaque' && req.mode !== 'cors'))) {
               cache.put(req, res.clone());
             }
             return res;
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Network-first with HTTP cache revalidation & offline cache fallback for same-origin app shell (index.html, styles.css, services-data.js, sow-details.js)
+  // Network-first with HTTP cache revalidation & offline cache fallback for same-origin app shell (index.html, styles.css, promos-data.js, services-data.js, sow-details.js)
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req, { cache: 'no-cache' })
